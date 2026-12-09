@@ -146,4 +146,18 @@
       fsteps.forEach(function (s) { io3.observe(s); });
     }
   }
+
+  // analytics events -> GTM dataLayer
+  window.dataLayer = window.dataLayer || [];
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '', ev = null;
+    if (h.indexOf('wa.me') > -1) ev = 'whatsapp_click';
+    else if (h.indexOf('tel:') === 0) ev = 'phone_click';
+    else if (h.indexOf('mailto:') === 0) ev = 'email_click';
+    else if (/instagram\.com|linkedin\.com|youtube\.com|tiktok\.com/.test(h)) ev = 'social_click';
+    if (ev) dataLayer.push({ event: ev, link_url: h, link_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+  });
+  var cf = $('#contact-form');
+  if (cf) cf.addEventListener('submit', function () { dataLayer.push({ event: 'generate_lead', form_id: 'contact-form', page_path: location.pathname }); });
 })();
