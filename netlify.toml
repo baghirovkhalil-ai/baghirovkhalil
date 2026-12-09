@@ -1,0 +1,19 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "https://baghirovkhalil.netlify.app/*"
+  to = "https://baghirovkhalil.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.baghirovkhalil.com/*"
+  to = "https://baghirovkhalil.com/:splat"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
