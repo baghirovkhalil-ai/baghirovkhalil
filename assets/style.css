@@ -117,7 +117,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .portrait .ring{position:absolute;left:2%;top:5.6%;width:96%;height:auto;animation:spin 40s linear infinite;color:var(--muted)}
 .portrait .ring text{font:600 13.5px var(--f-mono);letter-spacing:3.2px;fill:currentColor;text-transform:uppercase}
 @keyframes spin{to{transform:rotate(360deg)}}
-.portrait .me{position:absolute;left:50%;bottom:0;height:94%;width:auto;max-width:none;transform:translateX(-50%);-webkit-mask:linear-gradient(#000 74%,transparent 96%);mask:linear-gradient(#000 74%,transparent 96%);filter:drop-shadow(0 24px 30px rgba(10,10,30,.28))}
+.portrait .me{position:absolute;left:50%;bottom:4%;width:96%;height:auto;max-width:none;transform:translateX(-50%);-webkit-mask:linear-gradient(#000 70%,transparent 94%);mask:linear-gradient(#000 70%,transparent 94%)}
 .namecard{position:absolute;left:7%;right:7%;bottom:3%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:var(--sh)}
 .namecard .av{width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 15px var(--f-display);flex:none}
 .namecard b{font:700 17px/1.15 var(--f-display);display:block;letter-spacing:-.02em}
