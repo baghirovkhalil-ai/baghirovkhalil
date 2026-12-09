@@ -95,17 +95,55 @@
     });
   }
 
-  // article: reading progress + toc highlight
+  // scroll progress (whole page) + toc highlight + header state
+  var bar = d.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden','true'); d.body.appendChild(bar);
+  var top = $('.top');
+  var links = $$('.toc a'), heads = links.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
   var art = $('.prose[data-article]');
-  if (art) {
-    var bar = d.createElement('div'); bar.className = 'progress'; d.body.appendChild(bar);
-    var links = $$('.toc a'), heads = links.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
-    var onScroll = function () {
-      var r = art.getBoundingClientRect(), h = r.height - innerHeight;
-      bar.style.width = Math.max(0, Math.min(100, (-r.top / (h > 0 ? h : 1)) * 100)) + '%';
-      var cur = -1; heads.forEach(function (h2, i) { if (h2 && h2.getBoundingClientRect().top < 140) cur = i; });
-      links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
-    };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var me = $('.hx-visual .me');
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = scrollY, H = d.documentElement.scrollHeight - innerHeight;
+    if (art) { var r = art.getBoundingClientRect(), h = r.height - innerHeight; bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, -r.top / (h > 0 ? h : 1))) + ')'; }
+    else bar.style.transform = 'scaleX(' + (H > 0 ? y / H : 0) + ')';
+    if (top) top.classList.toggle('scrolled', y > 8);
+    if (links.length) { var cur = -1; heads.forEach(function (h2, i) { if (h2 && h2.getBoundingClientRect().top < 150) cur = i; }); links.forEach(function (a, i) { a.classList.toggle('on', i === cur); }); }
+    if (me && y < innerHeight * 1.2) me.style.setProperty('--py', (y * 0.18).toFixed(1) + 'px');
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  // reveal on scroll
+  var rv = $$('[data-reveal]');
+  if (hasIO && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('in'); });
+
+  // count-up numbers
+  var nums = $$('[data-count]');
+  function countUp(el) {
+    var to = +el.getAttribute('data-count'), t0 = null, dur = 1400;
+    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if (hasIO && !reduce) {
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); io2.unobserve(e.target); } }); }, { threshold: .6 });
+    nums.forEach(function (n) { n.textContent = '0'; io2.observe(n); });
+  }
+
+  // funnel story: active step switches phone screen
+  var fsteps = $$('.fstep'), screens = $$('.screen');
+  if (fsteps.length && screens.length) {
+    function setStep(i) { fsteps.forEach(function (s, k) { s.classList.toggle('on', k === i); }); screens.forEach(function (s, k) { s.classList.toggle('on', k === i); }); }
+    setStep(0);
+    if (hasIO) {
+      var io3 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) setStep(fsteps.indexOf(e.target)); }); }, { rootMargin: '-45% 0px -45% 0px' });
+      fsteps.forEach(function (s) { io3.observe(s); });
+    }
   }
 })();
