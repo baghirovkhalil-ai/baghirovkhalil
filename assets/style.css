@@ -496,3 +496,22 @@ form.fm{padding:28px;display:grid;gap:16px}
 .wa-float svg{width:28px;height:28px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* bloq: güclü məqalə elementləri */
+.tldr{border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-radius:18px;padding:20px 24px;font-size:17px}
+.tldr>b{display:block;font:700 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.tldr ul{margin:0;padding-left:1.2em;display:grid;gap:.45em}
+.prose .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.prose table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.prose th,.prose td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.prose th{background:var(--sunk);font-weight:700;white-space:nowrap}
+.prose tr:last-child td{border-bottom:0}
+.prose .callout{padding:18px 22px;border-radius:14px;font-size:17px}
+.prose .callout.warn{background:color-mix(in srgb,#f5a524 12%,var(--surface));border:1px solid color-mix(in srgb,#f5a524 40%,var(--line))}
+.faq-mini{display:grid;gap:10px}
+.faq-mini details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--surface)}
+.faq-mini summary{cursor:pointer;font-weight:700;list-style:none}
+.faq-mini summary::-webkit-details-marker{display:none}
+.faq-mini summary::after{content:"+";float:right;color:var(--accent);font-weight:800}
+.faq-mini details[open] summary::after{content:"–"}
+.faq-mini p{margin-top:10px;font-size:17px}
+.author-line .upd{color:var(--ok)}
