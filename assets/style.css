@@ -515,3 +515,6 @@ form.fm{padding:28px;display:grid;gap:16px}
 .faq-mini details[open] summary::after{content:"–"}
 .faq-mini p{margin-top:10px;font-size:17px}
 .author-line .upd{color:var(--ok)}
+.layout>*{min-width:0}
+.prose .tbl{max-width:100%}
+@media (max-width:640px){.prose th{white-space:normal}.prose table{font-size:15px;min-width:520px}}
