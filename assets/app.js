@@ -8,7 +8,7 @@
   var t = stored(); if (t) root.setAttribute('data-theme', t);
   $$('[data-theme-toggle]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var cur = root.getAttribute('data-theme') || 'light';
       var nx = cur === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', nx);
       try { localStorage.setItem('xb-theme', nx); } catch (e) {}
