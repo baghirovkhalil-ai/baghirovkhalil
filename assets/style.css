@@ -899,3 +899,4 @@ a.case:hover .shot img{transform:scale(1.04)}
 @media (max-width:900px){.hero .wrap{align-items:start}.hero-art{width:min(100%,360px)}}
 @media (max-width:420px){.hero-art .receipt{margin-inline:8%}.hero-art .rc-in{padding:28px 14px 24px;font-size:12px}.hero-art .stamp{right:-10px;bottom:42px;font-size:17px}}
 @media (prefers-reduced-motion:reduce){.hero-art .me img{animation:none}}
+@media (min-width:901px) and (max-height:820px){.hero{padding-top:6px}.hero-art{width:min(100%,350px)}.hero-art .till{margin-top:-40px;height:52px}.hero-art .rc-in{padding:26px 18px 22px;font-size:12px}.hero-art .rc-top b{font-size:16px}.hero-art .rc-rows li{padding:3px 0}.hero-art .rc-total b{font-size:24px}.hero-art .rc-bar{height:24px;margin-top:10px}.hero-art .stamp{font-size:16px;bottom:40px}}
