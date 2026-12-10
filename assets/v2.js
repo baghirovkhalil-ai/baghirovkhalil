@@ -10,6 +10,26 @@
   function track(ev, o) { try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, o || {})); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  // ---------- müraciətin sayt bazasına yazılması ----------
+  var SRC = (function () {
+    var k = 'bk_src', st = null;
+    try { st = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
+    var qs = new URLSearchParams(location.search), utm = {};
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (x) { if (qs.get(x)) utm[x] = qs.get(x).slice(0, 120); });
+    if (!utm.utm_source && qs.get('fbclid')) { utm.utm_source = 'facebook'; utm.utm_medium = 'paid'; }
+    if (!utm.utm_source && qs.get('gclid')) { utm.utm_source = 'google'; utm.utm_medium = 'cpc'; }
+    var ref = d.referrer && d.referrer.indexOf(location.host) < 0 ? d.referrer.slice(0, 250) : '';
+    if (utm.utm_source || !st || (st.t && Date.now() - st.t > 30 * 864e5)) {
+      if (utm.utm_source || ref || !st) { st = Object.assign({ referrer: ref, t: Date.now() }, utm); try { localStorage.setItem(k, JSON.stringify(st)); } catch (e) {} }
+    }
+    return st || {};
+  })();
+  function saveLead(o) {
+    var body = Object.assign({ lang: LG, page: location.href.split('#')[0].slice(0, 250) }, SRC, o);
+    delete body.t;
+    try { return fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true, credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+
   // header
   var hdr = $('.hdr');
   function onScroll() { if (hdr) hdr.classList.toggle('scrolled', scrollY > 8); }
@@ -108,13 +128,14 @@
       { id: 'sec', q: t('Biznesiniz hansı sahədədir?', 'What industry is your business in?', 'В какой сфере ваш бизнес?'), opts: t(['Gözəllik', 'Təhsil', 'Turizm', 'Restoran və kafe', 'Tikinti', 'Onlayn mağaza', 'Avto xidmətlər', 'Digər'], ['Beauty', 'Education', 'Tourism', 'Restaurants and cafés', 'Construction', 'Online store', 'Auto services', 'Other'], ['Красота', 'Образование', 'Туризм', 'Рестораны и кафе', 'Строительство', 'Интернет-магазин', 'Автоуслуги', 'Другое']) },
       { id: 'goal', q: t('Əsas məqsədiniz nədir?', 'What is your main goal?', 'Какая у вас главная цель?'), opts: t(['Daha çox müraciət', 'Onlayn satış', 'Brendin tanınması', 'Satış sistemini qurmaq'], ['More leads', 'Online sales', 'Brand awareness', 'Building a sales system'], ['Больше заявок', 'Онлайн-продажи', 'Узнаваемость бренда', 'Построить систему продаж']) },
       { id: 'when', q: t('Nə vaxt başlamaq istəyirsiniz?', 'When would you like to start?', 'Когда хотите начать?'), opts: t(['Bu həftə', 'Bu ay', '1–3 ay ərzində', 'Hələlik məlumat toplayıram'], ['This week', 'This month', 'Within 1–3 months', 'Just researching for now'], ['На этой неделе', 'В этом месяце', 'В течение 1–3 месяцев', 'Пока собираю информацию']) },
-      { id: 'me', q: t('Sizi necə tanıyım?', 'How should I know you?', 'Как к вам обращаться?'), sub: t('Bu məlumatlar yalnız WhatsApp mesajına əlavə olunur.', 'This is only added to the WhatsApp message.', 'Эти данные добавляются только в сообщение WhatsApp.'), fields: [{ id: 'name', l: t('Adınız', 'Your name', 'Ваше имя'), ac: 'name' }, { id: 'biz', l: t('Biznesin adı və ya Instagram səhifəsi', 'Business name or Instagram page', 'Название бизнеса или Instagram') }, { id: 'note', l: t('Qısa qeyd (istəyə görə)', 'Short note (optional)', 'Короткий комментарий (по желанию)'), area: true }], last: true, cta: t('WhatsApp-da göndər', 'Send on WhatsApp', 'Отправить в WhatsApp') }
+      { id: 'me', q: t('Sizi necə tanıyım?', 'How should I know you?', 'Как к вам обращаться?'), sub: t('Məlumatlar yalnız sizinlə əlaqə üçün istifadə olunur.', 'Your details are only used to get back to you.', 'Данные используются только для связи с вами.'), fields: [{ id: 'name', l: t('Adınız', 'Your name', 'Ваше имя'), ac: 'name' }, { id: 'phone', l: t('Telefon (WhatsApp)', 'Phone (WhatsApp)', 'Телефон (WhatsApp)'), type: 'tel', ac: 'tel' }, { id: 'biz', l: t('Biznesin adı və ya Instagram səhifəsi', 'Business name or Instagram page', 'Название бизнеса или Instagram') }, { id: 'note', l: t('Qısa qeyd (istəyə görə)', 'Short note (optional)', 'Короткий комментарий (по желанию)'), area: true }], last: true, cta: t('WhatsApp-da göndər', 'Send on WhatsApp', 'Отправить в WhatsApp') }
     ];
     var bw = stepper(bd, BS, function (a, dl) {
       var L = t(['Salam Xəlil! Layihə üçün müraciət:', 'Xidmət', 'Sahə', 'Məqsəd', 'Başlama', 'Ad', 'Biznes', 'Qeyd'], ['Hi Khalil! A project request:', 'Service', 'Industry', 'Goal', 'Start', 'Name', 'Business', 'Note'], ['Здравствуйте, Халил! Заявка на проект:', 'Услуга', 'Сфера', 'Цель', 'Старт', 'Имя', 'Бизнес', 'Комментарий']);
       var lines = [L[0], L[1] + ': ' + ((a.svc || []).join(', ') || '-'), L[2] + ': ' + (a.sec || '-'), L[3] + ': ' + (a.goal || '-'), L[4] + ': ' + (a.when || '-')];
       if (a.name) lines.push(L[5] + ': ' + a.name); if (a.biz) lines.push(L[6] + ': ' + a.biz); if (a.note) lines.push(L[7] + ': ' + a.note);
       track('generate_lead', { method: 'brief_wizard', service: (a.svc || []).join(',') });
+      saveLead({ type: 'brief', service: (a.svc || []).join(', '), sector: a.sec || '', goal: a.goal || '', when: a.when || '', name: a.name || '', phone: a.phone || '', business: a.biz || '', message: a.note || '' });
       window.open(WA + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
       dl.close();
     });
@@ -151,9 +172,52 @@
     } });
     var tw = stepper(td, TS, function (a, dl) {
       track('generate_lead', { method: 'marketing_test', score: td._score });
+      saveLead({ type: 'test', score: td._score });
       window.open(WA + encodeURIComponent(t('Salam Xəlil! Marketinq testində ' + td._score + '% nəticə aldım. Pulsuz audit istəyirəm.', 'Hi Khalil! I scored ' + td._score + '% on the marketing test. I’d like a free audit.', 'Здравствуйте, Халил! В маркетинговом тесте у меня ' + td._score + '%. Хочу бесплатный аудит.')), '_blank', 'noopener');
       dl.close();
     });
     $$('[data-test]').forEach(function (b) { b.addEventListener('click', function () { tw.reset(); open(td); track('quiz_open'); }); });
   }
+
+  // ---------- kurs ön qeydiyyatı: əvvəl ad və telefon, sonra WhatsApp ----------
+  var cd = null;
+  function courseDialog(course, href) {
+    if (!cd) {
+      cd = d.createElement('dialog'); cd.className = 'md'; cd.id = 'dlg-course';
+      cd.innerHTML = '<form method="dialog" class="brief"><div class="md-h"><b></b><button class="ibtn" type="button" data-close aria-label="' + t('Bağla', 'Close', 'Закрыть') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+        '<div class="md-b"><p class="q">' + esc(t('Ön qeydiyyat', 'Pre-registration', 'Предварительная запись')) + '</p><p>' + esc(t('Məlumatlarınızı yazın, qrup açılanda ilk sizə xəbər verim.', 'Leave your details and I’ll let you know first when the group opens.', 'Оставьте данные — сообщу первым, когда откроется группа.')) + '</p>' +
+        '<div class="fld"><label for="c-name">' + esc(t('Adınız', 'Your name', 'Ваше имя')) + '</label><input id="c-name" autocomplete="name" required></div>' +
+        '<div class="fld"><label for="c-phone">' + esc(t('Telefon (WhatsApp)', 'Phone (WhatsApp)', 'Телефон (WhatsApp)')) + '</label><input id="c-phone" type="tel" autocomplete="tel" required></div>' +
+        '<div class="fld"><label for="c-note">' + esc(t('Sualınız (istəyə görə)', 'Your question (optional)', 'Ваш вопрос (по желанию)')) + '</label><textarea id="c-note" rows="2"></textarea></div>' +
+        '<input id="c-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"></div>' +
+        '<div class="md-f"><span></span><button class="cbtn cbtn-p cbtn-s" type="button" data-send>' + esc(t('Qeydiyyatdan keç', 'Register', 'Записаться')) + '</button></div></form>';
+      d.body.appendChild(cd);
+      $('[data-close]', cd).addEventListener('click', function () { cd.close(); });
+      cd.addEventListener('click', function (e) { if (e.target === cd) cd.close(); });
+      $('[data-send]', cd).addEventListener('click', function () {
+        var n = $('#c-name', cd), ph = $('#c-phone', cd), note = $('#c-note', cd).value.trim();
+        if (!n.value.trim()) { n.focus(); return; }
+        if ((ph.value.match(/\d/g) || []).length < 7) { ph.focus(); ph.setCustomValidity(t('Telefon nömrəsini yazın', 'Enter your phone number', 'Укажите номер телефона')); ph.reportValidity(); ph.setCustomValidity(''); return; }
+        saveLead({ type: 'course', course: cd._course, name: n.value.trim(), phone: ph.value.trim(), message: note, website: $('#c-web', cd).value });
+        track('generate_lead', { method: 'course_preregistration', course: cd._course });
+        var msg = cd._text + '\n' + t('Ad', 'Name', 'Имя') + ': ' + n.value.trim() + '\n' + t('Telefon', 'Phone', 'Телефон') + ': ' + ph.value.trim() + (note ? '\n' + note : '');
+        window.open('https://wa.me/994508756917?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        cd.close();
+      });
+    }
+    var txt = ''; try { txt = new URL(href).searchParams.get('text') || ''; } catch (e) {}
+    cd._course = course; cd._text = txt;
+    $('.md-h b', cd).textContent = course;
+    open(cd);
+    setTimeout(function () { $('#c-name', cd).focus(); }, 30);
+  }
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var txt = ''; try { txt = new URL(a.href).searchParams.get('text') || ''; } catch (x) { return; }
+    var m = txt.match(/X[əe]lil!\s*(.+?)\s+kursuna\s+ön\s+qeydiyyat/i);
+    if (!m) return;
+    e.preventDefault(); e.stopPropagation();
+    courseDialog(m[1], a.href);
+  }, true);
 })();

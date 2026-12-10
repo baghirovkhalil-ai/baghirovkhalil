@@ -29,3 +29,4 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://baghirovkhalil.com/sitemap.xml
+Sitemap: https://baghirovkhalil.com/sitemap-posts.xml

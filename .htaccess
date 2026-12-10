@@ -28,9 +28,25 @@ RewriteCond %{REQUEST_URI} ^/(.+)/$
 RewriteCond %{DOCUMENT_ROOT}/%1.html -f
 RewriteRule ^ /%1 [L,R=301]
 
-# Təmiz ünvanı .html faylına bağla (qovluq adı eyni olsa belə)
+# Admin panel və API (təmiz ünvanlar)
+RewriteRule ^admin/?$ admin/index.php [L]
+RewriteCond %{DOCUMENT_ROOT}/$1/$2.php -f
+RewriteRule ^(admin|api)/([a-z0-9-]+)$ $1/$2.php [L]
+RewriteRule ^(lib|bk-data)(/|$) - [F,L]
+
+# Paneldən yüklənən şəkillər və yeni yazıların sitemap-i
+RewriteRule ^m/([A-Za-z0-9._-]+)$ media.php?f=$1 [L]
+RewriteRule ^sitemap-posts\.xml$ sitemap-posts.php [L]
+
+# Bütün səhifələr render.php-dən keçir (admin paneldəki dəyişikliklər tətbiq olunur)
+RewriteRule ^$ render.php?p=index [L,QSA]
+RewriteRule ^(en|ru)/$ render.php?p=$1/index [L,QSA]
 RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.+)$ $1.html [L]
+RewriteRule ^(.+)$ render.php?p=$1 [L,QSA]
+# Yalnız paneldə yaradılmış yazılar (faylı yoxdur)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^((en|ru)/)?(bloq|dersler)/([a-z0-9-]+)$ render.php?p=$0 [L,QSA]
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
@@ -47,6 +63,6 @@ RewriteRule ^(.+)$ $1.html [L]
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain application/ld+json application/manifest+json
 </IfModule>
 
-<FilesMatch "^(README\.md|netlify\.toml)$">
+<FilesMatch "^(README\.md|netlify\.toml|.*\.sql|seed-.*\.json)$">
   Require all denied
 </FilesMatch>
