@@ -179,4 +179,35 @@
   });
   var cf = $('#contact-form');
   if (cf) cf.addEventListener('submit', function () { dataLayer.push({ event: 'generate_lead', form_id: 'contact-form', page_path: location.pathname }); });
+
+  // dərs yolları: keçilən dərslər (yalnız bu brauzerdə)
+  (function () {
+    var KEY = 'xb-done';
+    function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+    function put(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+    function paint() {
+      var done = get();
+      $$('[data-slug]').forEach(function (a) { a.classList.toggle('done', done.indexOf(a.getAttribute('data-slug')) > -1); });
+      $$('.lesson-row').forEach(function (r) { var sl = (r.getAttribute('href') || '').split('/').pop(); r.classList.toggle('done', done.indexOf(sl) > -1); });
+      $$('[data-done]').forEach(function (b) { b.setAttribute('aria-pressed', done.indexOf(b.getAttribute('data-done')) > -1 ? 'true' : 'false'); });
+      $$('.lpath').forEach(function (t) {
+        var links = $$('.tr-list [data-slug]', t), c = 0, next = null;
+        links.forEach(function (a) { if (done.indexOf(a.getAttribute('data-slug')) > -1) c++; else if (!next) next = a; });
+        var pr = $('[data-prog]', t); if (pr) pr.textContent = c;
+        var bar = $('.tr-bar i', t); if (bar) bar.style.setProperty('--p', Math.round(c / (links.length || 1) * 100) + '%');
+        var go = $('[data-go]', t);
+        if (go) { if (c === links.length && links.length) { go.textContent = 'Yol tamamlandı ✓'; go.setAttribute('href', links[0].getAttribute('href')); }
+          else if (c > 0 && next) { go.textContent = 'Davam et'; go.setAttribute('href', next.getAttribute('href')); } }
+      });
+    }
+    $$('[data-done]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var sl = b.getAttribute('data-done'), done = get(), i = done.indexOf(sl);
+        if (i > -1) done.splice(i, 1); else done.push(sl);
+        put(done); paint();
+        if (i < 0 && window.dataLayer) dataLayer.push({ event: 'lesson_done', lesson: sl });
+      });
+    });
+    paint();
+  })();
 })();
