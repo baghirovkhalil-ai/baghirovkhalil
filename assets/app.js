@@ -12,7 +12,7 @@
   if (!T) T = { copied: 'Kopyalandı', sel: 'Mətni seçib kopyalayın', link: 'Link kopyalandı', name: 'Adınızı yazın', hi: 'Salam Xəlil! Mən ', biz: 'Biznes: ', want: 'Maraqlandığım: ', budget: 'Büdcə: ', phone: 'Telefon: ', msg: 'Mesaj kopyalandı' };
   // theme toggle (kept per visitor)
   function stored() { try { return localStorage.getItem('xb-theme'); } catch (e) { return null; } }
-  var t = stored(); if (t) root.setAttribute('data-theme', t);
+  root.removeAttribute('data-theme');
   $$('[data-theme-toggle]').forEach(function (b) {
     b.addEventListener('click', function () {
       var cur = root.getAttribute('data-theme') || 'light';

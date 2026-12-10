@@ -63,8 +63,8 @@ p{margin:0}
 .nav .dd{position:relative}
 .nav .dd>button svg{width:14px;height:14px;transition:transform .2s}
 .nav .dd.open>button svg{transform:rotate(180deg)}
-.mega{position:absolute;left:50%;top:calc(100% + 10px);transform:translate(-50%,6px);width:640px;padding:12px;border-radius:var(--r-l);background:#fff;border:1px solid var(--line);box-shadow:var(--sh);display:grid;grid-template-columns:1fr 1fr;gap:4px;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}
-.dd.open .mega{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.mega{position:absolute;left:-12px;top:calc(100% + 10px);transform:translateY(6px);width:640px;padding:12px;border-radius:var(--r-l);background:#fff;border:1px solid var(--line);box-shadow:var(--sh);display:grid;grid-template-columns:1fr 1fr;gap:4px;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}
+.dd.open .mega{opacity:1;visibility:visible;transform:none}
 .mega a{display:grid;grid-template-columns:40px 1fr;gap:2px 12px;padding:12px;border-radius:12px;text-decoration:none}
 .mega a:hover{background:var(--bg-2)}
 .mega i{grid-row:span 2;width:40px;height:40px;border-radius:10px;background:var(--nar-soft);color:var(--nar);display:grid;place-items:center}
@@ -246,3 +246,14 @@ kbd{font:600 11px var(--f);border:1px solid var(--line);border-radius:6px;paddin
 .ftr li{font-size:15px}
 .head .h2{margin-top:0}
 [id]{scroll-margin-top:90px}
+/* faq */
+.faqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.faqw .lead{margin-top:14px}.faqw .link{margin-top:22px}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:18px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--nar);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;color:var(--slate);max-width:62ch}
+@media (max-width:900px){.faqw{grid-template-columns:1fr}}

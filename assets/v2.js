@@ -2,8 +2,11 @@
   var d = document;
   var $ = function (s, c) { return (c || d).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
-  var BASE = (d.querySelector('link[rel=stylesheet][href*="v2.css"]') || {}).getAttribute ? d.querySelector('link[rel=stylesheet][href*="v2.css"]').getAttribute('href').split('assets/')[0] : '';
+  var css = d.querySelector('link[rel=stylesheet][href*="chrome.css"]') || d.querySelector('link[rel=stylesheet][href*="v2.css"]');
+  var BASE = css ? css.getAttribute('href').split('assets/')[0] : '';
   var WA = 'https://wa.me/994508756917?text=';
+  var LG = (d.documentElement.lang || 'az').slice(0, 2);
+  function t(az, en, ru) { return LG === 'en' ? en : LG === 'ru' ? ru : az; }
   function track(ev, o) { try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, o || {})); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -46,12 +49,12 @@
   // ---------- search ----------
   var sd = $('#dlg-search'), idx = null;
   function norm(s) { return (s || '').toLowerCase().replace(/[əƏ]/g, 'e').replace(/ı/g, 'i').replace(/İ/g, 'i').replace(/[öÖ]/g, 'o').replace(/[üÜ]/g, 'u').replace(/[şŞ]/g, 's').replace(/[çÇ]/g, 'c').replace(/[ğĞ]/g, 'g'); }
-  function loadIdx() { if (idx) return Promise.resolve(idx); return fetch(BASE + 'assets/search.json').then(function (r) { return r.json(); }).then(function (j) { idx = j.map(function (x) { x.n = norm(x.t + ' ' + x.d + ' ' + x.k); x.nt = norm(x.t); return x; }); return idx; }); }
+  function loadIdx() { if (idx) return Promise.resolve(idx); return fetch(BASE + 'assets/search' + (LG === 'az' ? '' : '-' + LG) + '.json').then(function (r) { return r.json(); }).then(function (j) { idx = j.map(function (x) { x.n = norm(x.t + ' ' + x.d + ' ' + x.k); x.nt = norm(x.t); return x; }); return idx; }); }
   function render(q) {
     var ul = $('.s-res', sd), words = norm(q).split(/\s+/).filter(Boolean);
-    if (!words.length) { ul.innerHTML = '<li class="s-empty">Məsələn: “Meta reklam büdcəsi”, “SEO”, “Spark Ads”</li>'; return; }
+    if (!words.length) { ul.innerHTML = '<li class="s-empty">' + t('Məsələn: “Meta reklam büdcəsi”, “SEO”, “Spark Ads”', 'For example: “Meta ads budget”, “SEO”, “Google Ads”', 'Например: «бюджет рекламы», «SEO», «Google Ads»') + '</li>'; return; }
     var res = idx.map(function (x) { var s = 0; for (var i = 0; i < words.length; i++) { var w = words[i]; if (x.nt.indexOf(w) > -1) s += 3; else if (x.n.indexOf(w) > -1) s += 1; else return null; } return [s, x]; }).filter(Boolean).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 8);
-    ul.innerHTML = res.length ? res.map(function (r, i) { var x = r[1]; return '<li><a href="' + BASE + x.u + '"' + (i === 0 ? ' class="on"' : '') + '><b><span class="ty">' + esc(x.ty) + '</span>' + esc(x.t) + '</b><small>' + esc(x.d) + '</small></a></li>'; }).join('') : '<li class="s-empty">Heç nə tapılmadı. Başqa söz yoxlayın.</li>';
+    ul.innerHTML = res.length ? res.map(function (r, i) { var x = r[1]; return '<li><a href="' + BASE + x.u + '"' + (i === 0 ? ' class="on"' : '') + '><b><span class="ty">' + esc(x.ty) + '</span>' + esc(x.t) + '</b><small>' + esc(x.d) + '</small></a></li>'; }).join('') : '<li class="s-empty">' + t('Heç nə tapılmadı. Başqa söz yoxlayın.', 'Nothing found. Try another word.', 'Ничего не найдено. Попробуйте другое слово.') + '</li>';
   }
   function openSearch() { if (!sd) return; open(sd); var inp = $('input', sd); inp.value = ''; loadIdx().then(function () { render(''); }); setTimeout(function () { inp.focus(); }, 30); track('search_open'); }
   $$('[data-search]').forEach(function (b) { b.addEventListener('click', openSearch); });
@@ -88,7 +91,7 @@
         else { st.a[s.id] = o; draw(); if (s.auto !== false && st.i < steps.length - 1) setTimeout(go, 180); }
       }); });
       prev.style.visibility = st.i ? 'visible' : 'hidden';
-      next.textContent = s.cta || (st.i === steps.length - 1 ? 'Göndər' : 'Davam et');
+      next.textContent = s.cta || (st.i === steps.length - 1 ? t('Göndər', 'Send', 'Отправить') : t('Davam et', 'Continue', 'Далее'));
       next.disabled = s.opts && !s.multi && !st.a[s.id] && s.req !== false;
     }
     function go() { var s = steps[st.i]; if (s.last) { finish(st.a, dl); return; } if (st.i < steps.length - 1) { st.i++; draw(); } }
@@ -101,15 +104,16 @@
   var bd = $('#dlg-brief');
   if (bd) {
     var BS = [
-      { id: 'svc', q: 'Hansı xidmət lazımdır?', sub: 'Bir neçəsini seçə bilərsiniz.', multi: true, opts: ['Meta reklamı', 'Google Ads', 'TikTok reklamı', 'SMM', 'SEO', 'Veb sayt', 'AI marketinq', 'Hələ bilmirəm'] },
-      { id: 'sec', q: 'Biznesiniz hansı sahədədir?', opts: ['Gözəllik', 'Təhsil', 'Turizm', 'Restoran və kafe', 'Tikinti', 'Onlayn mağaza', 'Avto xidmətlər', 'Digər'] },
-      { id: 'goal', q: 'Əsas məqsədiniz nədir?', opts: ['Daha çox müraciət', 'Onlayn satış', 'Brendin tanınması', 'Satış sistemini qurmaq'] },
-      { id: 'when', q: 'Nə vaxt başlamaq istəyirsiniz?', opts: ['Bu həftə', 'Bu ay', '1–3 ay ərzində', 'Hələlik məlumat toplayıram'] },
-      { id: 'me', q: 'Sizi necə tanıyım?', sub: 'Bu məlumatlar yalnız WhatsApp mesajına əlavə olunur.', fields: [{ id: 'name', l: 'Adınız', ac: 'name' }, { id: 'biz', l: 'Biznesin adı və ya Instagram səhifəsi' }, { id: 'note', l: 'Qısa qeyd (istəyə görə)', area: true }], last: true, cta: 'WhatsApp-da göndər' }
+      { id: 'svc', q: t('Hansı xidmət lazımdır?', 'Which service do you need?', 'Какая услуга вам нужна?'), sub: t('Bir neçəsini seçə bilərsiniz.', 'You can pick several.', 'Можно выбрать несколько.'), multi: true, opts: t(['Meta reklamı', 'Google Ads', 'TikTok reklamı', 'SMM', 'SEO', 'Veb sayt', 'AI marketinq', 'Hələ bilmirəm'], ['Meta ads', 'Google Ads', 'TikTok ads', 'SMM', 'SEO', 'Website', 'AI marketing', 'Not sure yet'], ['Реклама в Meta', 'Google Ads', 'Реклама в TikTok', 'SMM', 'SEO', 'Сайт', 'AI-маркетинг', 'Пока не знаю']) },
+      { id: 'sec', q: t('Biznesiniz hansı sahədədir?', 'What industry is your business in?', 'В какой сфере ваш бизнес?'), opts: t(['Gözəllik', 'Təhsil', 'Turizm', 'Restoran və kafe', 'Tikinti', 'Onlayn mağaza', 'Avto xidmətlər', 'Digər'], ['Beauty', 'Education', 'Tourism', 'Restaurants and cafés', 'Construction', 'Online store', 'Auto services', 'Other'], ['Красота', 'Образование', 'Туризм', 'Рестораны и кафе', 'Строительство', 'Интернет-магазин', 'Автоуслуги', 'Другое']) },
+      { id: 'goal', q: t('Əsas məqsədiniz nədir?', 'What is your main goal?', 'Какая у вас главная цель?'), opts: t(['Daha çox müraciət', 'Onlayn satış', 'Brendin tanınması', 'Satış sistemini qurmaq'], ['More leads', 'Online sales', 'Brand awareness', 'Building a sales system'], ['Больше заявок', 'Онлайн-продажи', 'Узнаваемость бренда', 'Построить систему продаж']) },
+      { id: 'when', q: t('Nə vaxt başlamaq istəyirsiniz?', 'When would you like to start?', 'Когда хотите начать?'), opts: t(['Bu həftə', 'Bu ay', '1–3 ay ərzində', 'Hələlik məlumat toplayıram'], ['This week', 'This month', 'Within 1–3 months', 'Just researching for now'], ['На этой неделе', 'В этом месяце', 'В течение 1–3 месяцев', 'Пока собираю информацию']) },
+      { id: 'me', q: t('Sizi necə tanıyım?', 'How should I know you?', 'Как к вам обращаться?'), sub: t('Bu məlumatlar yalnız WhatsApp mesajına əlavə olunur.', 'This is only added to the WhatsApp message.', 'Эти данные добавляются только в сообщение WhatsApp.'), fields: [{ id: 'name', l: t('Adınız', 'Your name', 'Ваше имя'), ac: 'name' }, { id: 'biz', l: t('Biznesin adı və ya Instagram səhifəsi', 'Business name or Instagram page', 'Название бизнеса или Instagram') }, { id: 'note', l: t('Qısa qeyd (istəyə görə)', 'Short note (optional)', 'Короткий комментарий (по желанию)'), area: true }], last: true, cta: t('WhatsApp-da göndər', 'Send on WhatsApp', 'Отправить в WhatsApp') }
     ];
     var bw = stepper(bd, BS, function (a, dl) {
-      var lines = ['Salam Xəlil! Layihə üçün müraciət:', 'Xidmət: ' + ((a.svc || []).join(', ') || '-'), 'Sahə: ' + (a.sec || '-'), 'Məqsəd: ' + (a.goal || '-'), 'Başlama: ' + (a.when || '-')];
-      if (a.name) lines.push('Ad: ' + a.name); if (a.biz) lines.push('Biznes: ' + a.biz); if (a.note) lines.push('Qeyd: ' + a.note);
+      var L = t(['Salam Xəlil! Layihə üçün müraciət:', 'Xidmət', 'Sahə', 'Məqsəd', 'Başlama', 'Ad', 'Biznes', 'Qeyd'], ['Hi Khalil! A project request:', 'Service', 'Industry', 'Goal', 'Start', 'Name', 'Business', 'Note'], ['Здравствуйте, Халил! Заявка на проект:', 'Услуга', 'Сфера', 'Цель', 'Старт', 'Имя', 'Бизнес', 'Комментарий']);
+      var lines = [L[0], L[1] + ': ' + ((a.svc || []).join(', ') || '-'), L[2] + ': ' + (a.sec || '-'), L[3] + ': ' + (a.goal || '-'), L[4] + ': ' + (a.when || '-')];
+      if (a.name) lines.push(L[5] + ': ' + a.name); if (a.biz) lines.push(L[6] + ': ' + a.biz); if (a.note) lines.push(L[7] + ': ' + a.note);
       track('generate_lead', { method: 'brief_wizard', service: (a.svc || []).join(',') });
       window.open(WA + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
       dl.close();
@@ -121,33 +125,33 @@
   var td = $('#dlg-test');
   if (td) {
     var Q = [
-      ['Reklam hesablarınız (Meta, Google) biznesin adınadır?', 'Reklam hesablarını biznesin adına keçirin', 'dersler/meta-reklam-kabineti-acmaq'],
-      ['Saytda və ya reklamda Pixel və konversiya ölçməsi qurulub?', 'Pixel və konversiya ölçməsini qurun', 'dersler/meta-pixel-nedir'],
-      ['Ayda neçə müraciət gəldiyini və neçəsinin satışa çevrildiyini bilirsiniz?', 'Müraciət və satışı hər ay ölçün', 'dersler/ctr-cpc-cpm'],
-      ['Bir müştərinin sizə neçəyə başa gəldiyini bilirsiniz?', 'Müştəri əldə etmə xərcini hesablayın', 'bloq/reklam-budcesi-nece-hesablanir'],
-      ['Müraciətlərə 15 dəqiqə ərzində cavab verilir?', 'Müraciətlərə tez cavab üçün hazır cavablar qurun', 'bloq/lead-gelir-satis-yoxdur'],
-      ['Müraciətlər CRM-də və ya cədvəldə qeyd olunur?', 'Müraciətləri CRM-də izləyin', 'bloq/lead-gelir-satis-yoxdur'],
-      ['Google Biznes profiliniz var və müştəri rəyləri toplanır?', 'Google Biznes profilini qurun və rəy toplayın', 'bloq/google-xeriteye-biznes-elave-etmek'],
-      ['Saytınız telefonda tez (3 saniyəyə qədər) açılır?', 'Saytın sürətini və mobil versiyasını yaxşılaşdırın', 'bloq/landing-page-nedir'],
-      ['Ayda ən azı 8 dəfə kontent (post, Reels) paylaşırsınız?', 'Aylıq kontent planı qurun', 'bloq/smm-kontent-plani'],
-      ['Reklamda müxtəlif kreativləri test edirsiniz?', 'Fərqli kreativləri test edin', 'dersler/meta-reklam-kreativi']
+      [t('Reklam hesablarınız (Meta, Google) biznesin adınadır?', 'Are your ad accounts (Meta, Google) in the business’s name?', 'Рекламные кабинеты (Meta, Google) оформлены на ваш бизнес?'), t('Reklam hesablarını biznesin adına keçirin', 'Move ad accounts into the business’s name', 'Переоформите рекламные кабинеты на бизнес'), 'dersler/meta-reklam-kabineti-acmaq'],
+      [t('Saytda və ya reklamda Pixel və konversiya ölçməsi qurulub?', 'Is a Pixel and conversion tracking set up?', 'Настроены Pixel и отслеживание конверсий?'), t('Pixel və konversiya ölçməsini qurun', 'Set up the Pixel and conversion tracking', 'Настройте Pixel и отслеживание конверсий'), 'dersler/meta-pixel-nedir'],
+      [t('Ayda neçə müraciət gəldiyini və neçəsinin satışa çevrildiyini bilirsiniz?', 'Do you know how many leads you get per month and how many become sales?', 'Знаете, сколько заявок приходит в месяц и сколько из них становятся продажами?'), t('Müraciət və satışı hər ay ölçün', 'Measure leads and sales every month', 'Ежемесячно считайте заявки и продажи'), 'dersler/ctr-cpc-cpm'],
+      [t('Bir müştərinin sizə neçəyə başa gəldiyini bilirsiniz?', 'Do you know how much one customer costs you?', 'Знаете, во сколько вам обходится один клиент?'), t('Müştəri əldə etmə xərcini hesablayın', 'Calculate your customer acquisition cost', 'Посчитайте стоимость привлечения клиента'), 'bloq/reklam-budcesi-nece-hesablanir'],
+      [t('Müraciətlərə 15 dəqiqə ərzində cavab verilir?', 'Do you reply to leads within 15 minutes?', 'Отвечаете на заявки в течение 15 минут?'), t('Müraciətlərə tez cavab üçün hazır cavablar qurun', 'Set up quick replies to answer leads fast', 'Настройте быстрые ответы на заявки'), 'bloq/lead-gelir-satis-yoxdur'],
+      [t('Müraciətlər CRM-də və ya cədvəldə qeyd olunur?', 'Are leads logged in a CRM or spreadsheet?', 'Заявки фиксируются в CRM или таблице?'), t('Müraciətləri CRM-də izləyin', 'Track leads in a CRM', 'Ведите заявки в CRM'), 'bloq/lead-gelir-satis-yoxdur'],
+      [t('Google Biznes profiliniz var və müştəri rəyləri toplanır?', 'Do you have a Google Business Profile collecting reviews?', 'Есть профиль компании в Google и собираются отзывы?'), t('Google Biznes profilini qurun və rəy toplayın', 'Set up a Google Business Profile and collect reviews', 'Создайте профиль в Google и собирайте отзывы'), 'bloq/google-xeriteye-biznes-elave-etmek'],
+      [t('Saytınız telefonda tez (3 saniyəyə qədər) açılır?', 'Does your website load fast on mobile (under 3 seconds)?', 'Сайт быстро открывается на телефоне (до 3 секунд)?'), t('Saytın sürətini və mobil versiyasını yaxşılaşdırın', 'Improve site speed and the mobile version', 'Ускорьте сайт и улучшите мобильную версию'), 'bloq/landing-page-nedir'],
+      [t('Ayda ən azı 8 dəfə kontent (post, Reels) paylaşırsınız?', 'Do you post content (posts, Reels) at least 8 times a month?', 'Публикуете контент (посты, Reels) не реже 8 раз в месяц?'), t('Aylıq kontent planı qurun', 'Build a monthly content plan', 'Составьте контент-план на месяц'), 'bloq/smm-kontent-plani'],
+      [t('Reklamda müxtəlif kreativləri test edirsiniz?', 'Do you test different ad creatives?', 'Тестируете разные рекламные креативы?'), t('Fərqli kreativləri test edin', 'Test different creatives', 'Тестируйте разные креативы'), 'dersler/meta-reklam-kreativi']
     ];
-    var A = ['Bəli', 'Qismən', 'Xeyr'], PTS = { 'Bəli': 2, 'Qismən': 1, 'Xeyr': 0 };
-    var TS = Q.map(function (q, i) { return { id: 'q' + i, q: q[0], sub: 'Sual ' + (i + 1) + ' / ' + Q.length, opts: A }; });
-    TS.push({ id: 'res', q: 'Nəticəniz', last: true, cta: 'Pulsuz audit istə', html: function (a) {
+    var A = t(['Bəli', 'Qismən', 'Xeyr'], ['Yes', 'Partly', 'No'], ['Да', 'Частично', 'Нет']), PTS = {}; PTS[A[0]] = 2; PTS[A[1]] = 1; PTS[A[2]] = 0;
+    var TS = Q.map(function (q, i) { return { id: 'q' + i, q: q[0], sub: t('Sual ', 'Question ', 'Вопрос ') + (i + 1) + ' / ' + Q.length, opts: A }; });
+    TS.push({ id: 'res', q: t('Nəticəniz', 'Your result', 'Ваш результат'), last: true, cta: t('Pulsuz audit istə', 'Request a free audit', 'Запросить бесплатный аудит'), html: function (a) {
       var sum = 0; Q.forEach(function (_, i) { sum += PTS[a['q' + i]] || 0; });
       var p = Math.round(sum / (Q.length * 2) * 100);
-      var lvl = p >= 70 ? 'Güclü təməl: indi böyüməyə fokuslanmaq olar.' : p >= 40 ? 'Orta: təməl var, amma pul itən yerlər var.' : 'Zəif təməl: reklama pul xərcləmədən əvvəl sistemi qurmaq lazımdır.';
+      var lvl = p >= 70 ? t('Güclü təməl: indi böyüməyə fokuslanmaq olar.', 'Strong foundation: you can focus on growth now.', 'Крепкая база: можно сосредоточиться на росте.') : p >= 40 ? t('Orta: təməl var, amma pul itən yerlər var.', 'Average: there is a foundation, but money is leaking.', 'Средне: база есть, но деньги где-то теряются.') : t('Zəif təməl: reklama pul xərcləmədən əvvəl sistemi qurmaq lazımdır.', 'Weak foundation: build the system before spending on ads.', 'Слабая база: сначала выстройте систему, потом тратьте на рекламу.');
       var recs = Q.map(function (q, i) { return [PTS[a['q' + i]] || 0, q]; }).filter(function (x) { return x[0] < 2; }).sort(function (x, y) { return x[0] - y[0]; }).slice(0, 3);
       td._score = p;
       track('quiz_complete', { score: p });
       return '<div class="score" style="margin-top:16px"><div class="ring" style="--p:' + p + '"><b>' + p + '%</b></div><p><strong>' + esc(lvl) + '</strong></p></div>' +
-        (recs.length ? '<p style="margin-top:18px;font-weight:600">İlk növbədə bunlarla başlayın:</p><ol class="recs">' + recs.map(function (r) { return '<li><a href="' + BASE + r[1][2] + '">' + esc(r[1][1]) + '</a></li>'; }).join('') + '</ol>' : '<p style="margin-top:16px">Bütün əsas addımlar qurulub. Növbəti addım: miqyası artırmaq.</p>') +
-        '<p class="sum">Hesabınıza baxıb ən vacib 3 düzəlişi yazılı göndərə bilərəm. Bu pulsuzdur.</p>';
+        (recs.length ? '<p style="margin-top:18px;font-weight:600">' + t('İlk növbədə bunlarla başlayın:', 'Start with these first:', 'Начните с этого:') + '</p><ol class="recs">' + recs.map(function (r) { return '<li><a href="' + BASE + r[1][2] + '">' + esc(r[1][1]) + '</a></li>'; }).join('') + '</ol>' : '<p style="margin-top:16px">' + t('Bütün əsas addımlar qurulub. Növbəti addım: miqyası artırmaq.', 'All the basics are in place. Next step: scale.', 'Все основы на месте. Следующий шаг — масштабирование.') + '</p>') +
+        '<p class="sum">' + t('Hesabınıza baxıb ən vacib 3 düzəlişi yazılı göndərə bilərəm. Bu pulsuzdur.', 'I can review your accounts and send the 3 most important fixes in writing, for free.', 'Могу посмотреть ваши кабинеты и бесплатно прислать 3 главные правки письменно.') + '</p>';
     } });
     var tw = stepper(td, TS, function (a, dl) {
       track('generate_lead', { method: 'marketing_test', score: td._score });
-      window.open(WA + encodeURIComponent('Salam Xəlil! Marketinq testində ' + td._score + '% nəticə aldım. Pulsuz audit istəyirəm.'), '_blank', 'noopener');
+      window.open(WA + encodeURIComponent(t('Salam Xəlil! Marketinq testində ' + td._score + '% nəticə aldım. Pulsuz audit istəyirəm.', 'Hi Khalil! I scored ' + td._score + '% on the marketing test. I’d like a free audit.', 'Здравствуйте, Халил! В маркетинговом тесте у меня ' + td._score + '%. Хочу бесплатный аудит.')), '_blank', 'noopener');
       dl.close();
     });
     $$('[data-test]').forEach(function (b) { b.addEventListener('click', function () { tw.reset(); open(td); track('quiz_open'); }); });

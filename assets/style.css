@@ -963,3 +963,34 @@ a.case:hover .shot img{transform:scale(1.04)}
 .ck-box p{margin:6px 0 0!important;font-size:15px;color:var(--night-mut)}
 .tr-ck{font-size:14px;font-weight:600;color:var(--nar-t);text-decoration:underline;text-underline-offset:3px}
 .prose .ck-box a.btn-wa,:root[data-theme="dark"] .prose .ck-box a.btn-wa{color:var(--wa-ink);text-decoration:none}
+
+/* ===== v2 korporativ qat: bütün daxili səhifələr ===== */
+:root,:root[data-theme="dark"]{
+  --paper:#FFFFFF; --surface:#FFFFFF; --sunk:#F4F6F9; --ink:#121A2F; --muted:#5B6275; --line:#E3E6EC;
+  --nar:#D51D35; --nar-2:#B5152A; --nar-t:#D51D35; --nar-soft:#FDECEE; --saffron:#D51D35;
+  --night:#0F1626; --night-2:#1A2236; --night-3:#26304A; --night-ink:#EEF0F5; --night-mut:#A9B0C2;
+  --f-display:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:16px; --r-l:24px; --max:1240px; color-scheme:light;
+  --sh:0 1px 2px rgba(18,26,47,.06),0 12px 32px -16px rgba(18,26,47,.18);
+}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.03em;line-height:1.1}
+h3,h4{letter-spacing:-.015em;line-height:1.2}
+.card{border-color:var(--line);box-shadow:none}
+.card:hover{box-shadow:var(--sh)}
+.page-hero h1,.article-hero h1{font-weight:700}
+.eyebrow{color:var(--nar)}
+.sec:nth-of-type(even):not(.dark){background:transparent}
+/* xidmətlər səhifəsi: şəkilli bloklar */
+.svc.pc{padding:0;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.svc.pc .pc-img{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--sunk)}
+.svc.pc .pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.svc.pc:hover .pc-img img{transform:scale(1.05)}
+.svc.pc .ic{position:absolute;top:14px;left:14px;margin:0;background:#fff;box-shadow:0 4px 14px -6px rgba(18,26,47,.35)}
+.svc.pc h2,.svc.pc p,.svc.pc .foot{margin-left:20px;margin-right:20px}
+.svc.pc h2{margin-top:18px}
+.svc.pc .foot{margin-bottom:20px}
+.svc.pc-cta{background:var(--nar);color:#fff;border-color:var(--nar);justify-content:flex-end;min-height:100%}
+.svc.pc-cta .ic{position:static;margin:22px 20px auto;background:rgba(255,255,255,.18);color:#fff;box-shadow:none}
+.svc.pc-cta p,.svc.pc-cta .muted{color:rgba(255,255,255,.85)!important}
+.svc.pc-cta .arr{border-color:rgba(255,255,255,.4);color:#fff}
+.svc.pc{display:flex!important;flex-direction:column;padding:0!important}
