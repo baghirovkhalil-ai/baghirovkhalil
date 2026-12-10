@@ -957,3 +957,9 @@ a.case:hover .shot img{transform:scale(1.04)}
 .done-btn .d1{display:none}
 .done-btn[aria-pressed="true"]{background:var(--nar);border-color:var(--nar);color:#fff}
 .done-btn[aria-pressed="true"] .d0{display:none}.done-btn[aria-pressed="true"] .d1{display:inline}
+.ck-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:28px;padding:22px 24px;border-radius:var(--r);background:var(--night);color:var(--night-ink)}
+.ck-box>div{flex:1 1 320px}
+.ck-box b{display:block;font:800 19px/1.2 var(--f-display);color:#fff}
+.ck-box p{margin:6px 0 0!important;font-size:15px;color:var(--night-mut)}
+.tr-ck{font-size:14px;font-weight:600;color:var(--nar-t);text-decoration:underline;text-underline-offset:3px}
+.prose .ck-box a.btn-wa,:root[data-theme="dark"] .prose .ck-box a.btn-wa{color:var(--wa-ink);text-decoration:none}
