@@ -17,9 +17,11 @@
 
   // mobile drawer
   var drawer = $('#drawer');
-  $$('[data-menu-open]').forEach(function (b) { b.addEventListener('click', function () { drawer.hidden = false; d.body.style.overflow = 'hidden'; b.setAttribute('aria-expanded', 'true'); }); });
-  $$('[data-menu-close]').forEach(function (b) { b.addEventListener('click', function () { drawer.hidden = true; d.body.style.overflow = ''; }); });
-  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer && !drawer.hidden) { drawer.hidden = true; d.body.style.overflow = ''; } });
+  var opener = $('[data-menu-open]');
+  function closeDrawer() { if (!drawer || drawer.hidden) return; drawer.hidden = true; d.body.style.overflow = ''; if (opener) { opener.setAttribute('aria-expanded', 'false'); opener.focus(); } }
+  $$('[data-menu-open]').forEach(function (b) { b.addEventListener('click', function () { drawer.hidden = false; d.body.style.overflow = 'hidden'; b.setAttribute('aria-expanded', 'true'); var c = $('[data-menu-close]', drawer); if (c) c.focus(); }); });
+  $$('[data-menu-close]').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
 
   // toast
   var toastEl;
@@ -97,10 +99,10 @@
 
   // scroll progress (whole page) + toc highlight + header state
   var bar = d.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden','true'); d.body.appendChild(bar);
-  var top = $('.top');
+  var top = $('.top'), waf = $('.wa-float'), foot = $('.site-foot');
   var links = $$('.toc a'), heads = links.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
   var art = $('.prose[data-article]');
-  var me = $('.hx-visual .me');
+  var me = $('.arch img');
   var ticking = false;
   function onScroll() {
     ticking = false;
@@ -108,8 +110,9 @@
     if (art) { var r = art.getBoundingClientRect(), h = r.height - innerHeight; bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, -r.top / (h > 0 ? h : 1))) + ')'; }
     else bar.style.transform = 'scaleX(' + (H > 0 ? y / H : 0) + ')';
     if (top) top.classList.toggle('scrolled', y > 8);
+    if (waf) waf.classList.toggle('hide', y < 420 || (foot && foot.getBoundingClientRect().top < innerHeight - 40));
     if (links.length) { var cur = -1; heads.forEach(function (h2, i) { if (h2 && h2.getBoundingClientRect().top < 150) cur = i; }); links.forEach(function (a, i) { a.classList.toggle('on', i === cur); }); }
-    if (me && y < innerHeight * 1.2) me.style.setProperty('--py', (y * 0.18).toFixed(1) + 'px');
+    if (me && y < innerHeight * 1.2) me.style.setProperty('--py', (y * 0.08).toFixed(1) + 'px');
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
@@ -131,13 +134,22 @@
     function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
+  var heroNums = $$('.ledger [data-count]');
+  if (!reduce) { heroNums.forEach(function (n) { n.textContent = '0'; }); setTimeout(function () { heroNums.forEach(countUp); }, 1150); }
+  nums = nums.filter(function (n) { return heroNums.indexOf(n) < 0; });
   if (hasIO && !reduce) {
     var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); io2.unobserve(e.target); } }); }, { threshold: .6 });
     nums.forEach(function (n) { n.textContent = '0'; io2.observe(n); });
   }
 
   // funnel story: active step switches phone screen
-  var fsteps = $$('.fstep'), screens = $$('.screen');
+  var fsteps = $$('.fstep'), screens = $$('.stick .screen');
+  fsteps.forEach(function (st, i) {
+    if (!screens[i]) return;
+    var mp = d.createElement('div'); mp.className = 'mini-phone'; mp.setAttribute('aria-hidden', 'true');
+    var cl = screens[i].cloneNode(true); cl.classList.add('on'); $$('img', cl).forEach(function (im) { im.loading = 'lazy'; });
+    mp.appendChild(cl); st.insertBefore(mp, st.firstChild);
+  });
   if (fsteps.length && screens.length) {
     function setStep(i) { fsteps.forEach(function (s, k) { s.classList.toggle('on', k === i); }); screens.forEach(function (s, k) { s.classList.toggle('on', k === i); }); }
     setStep(0);
