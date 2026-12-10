@@ -138,11 +138,11 @@
   var nums = $$('[data-count]');
   function countUp(el) {
     var to = +el.getAttribute('data-count'), t0 = null, dur = 1400;
-    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
+    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur); el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3)))).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); if (p < 1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
-  var heroNums = $$('.ledger [data-count]');
-  if (!reduce) { heroNums.forEach(function (n) { n.textContent = '0'; }); setTimeout(function () { heroNums.forEach(countUp); }, 1150); }
+  var heroNums = $$('.receipt [data-count]');
+  if (!reduce) { heroNums.forEach(function (n) { n.textContent = '0'; }); setTimeout(function () { heroNums.forEach(countUp); }, 900); }
   nums = nums.filter(function (n) { return heroNums.indexOf(n) < 0; });
   if (hasIO && !reduce) {
     var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); io2.unobserve(e.target); } }); }, { threshold: .6 });
