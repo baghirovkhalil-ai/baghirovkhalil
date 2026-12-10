@@ -3,6 +3,13 @@
   var $ = function (s, c) { return (c || d).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
 
+  var L = (document.documentElement.lang || 'az').slice(0, 2);
+  var T = {
+    az: { copied: 'Kopyalandı', sel: 'Mətni seçib kopyalayın', link: 'Link kopyalandı', name: 'Adınızı yazın', hi: 'Salam Xəlil! Mən ', biz: 'Biznes: ', want: 'Maraqlandığım: ', budget: 'Büdcə: ', phone: 'Telefon: ', msg: 'Mesaj kopyalandı' },
+    en: { copied: 'Copied', sel: 'Select the text and copy it', link: 'Link copied', name: 'Please enter your name', hi: 'Hi Khalil! I am ', biz: 'Business: ', want: 'Interested in: ', budget: 'Budget: ', phone: 'Phone: ', msg: 'Message copied' },
+    ru: { copied: 'Скопировано', sel: 'Выделите текст и скопируйте', link: 'Ссылка скопирована', name: 'Укажите ваше имя', hi: 'Здравствуйте, Халил! Меня зовут ', biz: 'Бизнес: ', want: 'Интересует: ', budget: 'Бюджет: ', phone: 'Телефон: ', msg: 'Сообщение скопировано' }
+  }[L] || null;
+  if (!T) T = { copied: 'Kopyalandı', sel: 'Mətni seçib kopyalayın', link: 'Link kopyalandı', name: 'Adınızı yazın', hi: 'Salam Xəlil! Mən ', biz: 'Biznes: ', want: 'Maraqlandığım: ', budget: 'Büdcə: ', phone: 'Telefon: ', msg: 'Mesaj kopyalandı' };
   // theme toggle (kept per visitor)
   function stored() { try { return localStorage.getItem('xb-theme'); } catch (e) { return null; } }
   var t = stored(); if (t) root.setAttribute('data-theme', t);
@@ -32,11 +39,11 @@
   }
   function copy(text, okMsg) {
     try {
-      navigator.clipboard.writeText(text).then(function () { toast(okMsg || 'Kopyalandı'); }, function () { toast('Mətni seçib kopyalayın'); });
-    } catch (e) { toast('Mətni seçib kopyalayın'); }
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg || T.copied); }, function () { toast(T.sel); });
+    } catch (e) { toast(T.sel); }
   }
   $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b.getAttribute('data-copy')); }); });
-  $$('[data-copy-url]').forEach(function (b) { b.addEventListener('click', function () { copy(b.getAttribute('data-copy-url'), 'Link kopyalandı'); }); });
+  $$('[data-copy-url]').forEach(function (b) { b.addEventListener('click', function () { copy(b.getAttribute('data-copy-url'), T.link); }); });
 
   // filters (blog, portfolio, lessons)
   $$('[data-filter-group]').forEach(function (g) {
@@ -82,17 +89,17 @@
     fm.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = $('#f-name'), phone = $('#f-phone');
-      if (!name.value.trim()) { name.focus(); name.setCustomValidity('Adınızı yazın'); name.reportValidity(); name.setCustomValidity(''); return; }
-      var msg = 'Salam Xəlil! Mən ' + name.value.trim() + '.' +
-        ($('#f-biz').value.trim() ? '\nBiznes: ' + $('#f-biz').value.trim() : '') +
-        '\nMaraqlandığım: ' + $('#f-svc').value +
-        ($('#f-budget').value ? '\nBüdcə: ' + $('#f-budget').value : '') +
-        (phone.value.trim() ? '\nTelefon: ' + phone.value.trim() : '') +
+      if (!name.value.trim()) { name.focus(); name.setCustomValidity(T.name); name.reportValidity(); name.setCustomValidity(''); return; }
+      var msg = T.hi + name.value.trim() + '.' +
+        ($('#f-biz').value.trim() ? '\n' + T.biz + $('#f-biz').value.trim() : '') +
+        '\n' + T.want + $('#f-svc').value +
+        ($('#f-budget').value ? '\n' + T.budget + $('#f-budget').value : '') +
+        (phone.value.trim() ? '\n' + T.phone + phone.value.trim() : '') +
         ($('#f-msg').value.trim() ? '\n\n' + $('#f-msg').value.trim() : '');
       var out = $('#f-out'); out.hidden = false;
       $('pre', out).textContent = msg;
       $('#f-wa').href = 'https://wa.me/' + fm.getAttribute('data-wa') + '?text=' + encodeURIComponent(msg);
-      $('#f-copy').onclick = function () { copy(msg, 'Mesaj kopyalandı'); };
+      $('#f-copy').onclick = function () { copy(msg, T.msg); };
       out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   }

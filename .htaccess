@@ -14,6 +14,10 @@ RewriteRule ^ https://baghirovkhalil.com%{REQUEST_URI} [L,R=301]
 # /index.html və /index -> /
 RewriteRule ^index(\.html)?$ / [L,R=301]
 
+# Dil versiyaları: /en və /en/index -> /en/
+RewriteRule ^(en|ru)$ /$1/ [L,R=301]
+RewriteRule ^(en|ru)/index(\.html)?$ /$1/ [L,R=301]
+
 # .html ilə açılan ünvanları təmiz ünvana yönləndir (canonical ilə eyni)
 RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?] [NC]
 RewriteRule ^ /%1 [L,R=301]

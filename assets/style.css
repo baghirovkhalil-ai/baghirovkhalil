@@ -781,3 +781,27 @@ a.case:hover .shot img{transform:scale(1.04)}
   .grid.g3>.case:last-child:nth-child(3n+1) .shot{grid-row:1/span 2;aspect-ratio:16/9;margin:10px}
   .grid.g3>.case:last-child:nth-child(3n+1) .hd{padding-top:22px}
 }
+/* language switcher */
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--surface);flex:none}
+.lang a{font:700 12.5px/1 var(--f-body);letter-spacing:.02em;text-decoration:none;color:var(--muted);padding:9px 8px;border-radius:8px;min-width:32px;text-align:center;transition:color .2s,background .2s}
+.lang a:hover{color:var(--ink);background:var(--sunk)}
+.lang a[aria-current="true"]{background:var(--ink);color:var(--paper)}
+@media (max-width:480px){.top .lang{display:none}}
+.drawer nav.lang{display:flex;grid-template-columns:none;align-self:flex-start;margin-top:18px;background:transparent;border-color:rgba(238,239,246,.2)}
+.drawer .lang a{color:var(--night-mut);font-size:14px;padding:10px 12px}
+.drawer .lang a[aria-current="true"]{background:var(--night-ink);color:var(--night)}
+.lang-note{margin-top:14px;font-size:14.5px;color:var(--muted);border-left:3px solid var(--saffron);padding:4px 0 4px 12px;max-width:60ch}
+@media (max-width:860px){.svc-row .pr{white-space:normal;text-align:right;max-width:130px;line-height:1.15}.svc-row .pr small{display:block;margin-top:2px}}
+/* Google Maps block (portfolio) */
+.map-stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin:-6px 0 26px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.map-stats b{font:800 clamp(30px,3.6vw,44px)/1 var(--f-display);letter-spacing:-.04em;color:var(--nar-t);display:block}
+.map-stats small{color:var(--muted);font-size:14px}
+.grid.mapgrid{display:block;columns:4 230px;column-gap:16px}
+.mapgrid .mapgrp{break-inside:avoid;margin-bottom:16px;display:block}
+.mapgrp{padding:20px 20px 14px}
+.mapgrp h3{font-size:18px;letter-spacing:-.02em;margin-bottom:10px}
+.mapgrp ul{list-style:none;padding:0;margin:0;display:grid}
+.mapgrp a{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;font-size:15px;line-height:1.35;color:var(--ink)}
+.mapgrp a svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--nar-t)}
+.mapgrp a:hover span{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.map-stats{gap:10px 28px}.grid.mapgrid{column-gap:12px}.mapgrid .mapgrp{margin-bottom:12px}}
