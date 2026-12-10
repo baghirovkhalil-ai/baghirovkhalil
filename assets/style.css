@@ -876,3 +876,26 @@ a.case:hover .shot img{transform:scale(1.04)}
 [data-theme="dark"] .rc-in{background:#F4F4F7}
 [data-theme="dark"] .receipt{filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
 @media (prefers-reduced-motion:reduce){.till{opacity:1}.rc-in{transform:none}.stamp{opacity:.94;transform:rotate(-14deg)}}
+
+/* hero: Xəlil kassanın arxasında */
+.hero .wrap{align-items:end}
+.hero-copy{align-self:center}
+.hero-art{width:min(100%,440px);padding:0 0 10px}
+.hero-art .me{position:relative;z-index:1;margin:0 7%}
+.hero-art .me img{display:block;width:100%;height:auto;animation:meIn 1s .05s var(--ease) both}
+@keyframes meIn{from{opacity:0;transform:translateY(28px)}}
+.hero-art .till{margin-top:-50px;height:60px}
+.hero-art .receipt{margin:-20px 13% 0}
+.hero-art .rc-in{padding:30px 20px 26px;font-size:12.8px}
+.hero-art .rc-top{padding-bottom:10px}
+.hero-art .rc-top svg{width:16px;height:22px;margin-bottom:4px}
+.hero-art .rc-top b{font-size:18px}
+.hero-art .rc-rows{padding:8px 0 4px}
+.hero-art .rc-rows li{padding:4px 0}
+.hero-art .rc-total{padding-top:9px}
+.hero-art .rc-total b{font-size:28px}
+.hero-art .rc-bar{height:30px;margin-top:12px}
+.hero-art .stamp{bottom:46px;font-size:19px}
+@media (max-width:900px){.hero .wrap{align-items:start}.hero-art{width:min(100%,360px)}}
+@media (max-width:420px){.hero-art .receipt{margin-inline:8%}.hero-art .rc-in{padding:28px 14px 24px;font-size:12px}.hero-art .stamp{right:-10px;bottom:42px;font-size:17px}}
+@media (prefers-reduced-motion:reduce){.hero-art .me img{animation:none}}
