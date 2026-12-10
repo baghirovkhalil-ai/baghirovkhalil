@@ -994,3 +994,7 @@ h3,h4{letter-spacing:-.015em;line-height:1.2}
 .svc.pc-cta p,.svc.pc-cta .muted{color:rgba(255,255,255,.85)!important}
 .svc.pc-cta .arr{border-color:rgba(255,255,255,.4);color:#fff}
 .svc.pc{display:flex!important;flex-direction:column;padding:0!important}
+/* xidmət səhifəsi: hero şəkli */
+.buy .buy-ph{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.svc.pc h3{margin:18px 20px 0}
+.progress{z-index:60}
