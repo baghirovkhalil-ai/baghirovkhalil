@@ -476,7 +476,8 @@ ul,ol{margin:0}
 .author-line small{color:var(--muted);font-size:13.5px}
 .author-line .upd{color:var(--ok)}
 .cover{border-radius:var(--r-l);overflow:hidden;margin-top:24px;border:1px solid var(--line)}
-.cover img{width:100%;aspect-ratio:1200/630;object-fit:cover}
+.cover img{width:100%;aspect-ratio:21/9;object-fit:cover}
+@media (max-width:640px){.cover img{aspect-ratio:16/10}}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:56px;margin-top:40px;align-items:start}
 .layout>*{min-width:0}
 @media (max-width:1000px){.layout{grid-template-columns:1fr;gap:28px;margin-top:28px}.aside{order:2}}
