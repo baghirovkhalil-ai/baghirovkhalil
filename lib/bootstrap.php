@@ -45,10 +45,21 @@ function setting_set(string $k, string $v): void {
     q('INSERT INTO settings (k,v) VALUES (?,?) ON DUPLICATE KEY UPDATE v=VALUES(v)', [$k, $v]);
 }
 
+/**
+ * Ziyarətçinin real IP-si. Sayt Hostinger CDN arxasındadır: CDN real IP-ni X-Forwarded-For siyahısının SONUNA əlavə edir.
+ * Siyahının əvvəlini istənilən adam özü yaza bilər, ona görə yalnız sağdan ilk ictimai IP götürülür
+ * (əks halda hücumçu hər sorğuda saxta IP göndərib giriş limitini keçə bilərdi).
+ */
 function client_ip(): string {
-    $ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
-    $ip = trim(explode(',', $ip)[0]);
-    return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '';
+    $remote = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    $xff = (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? '');
+    if ($xff !== '') {
+        $parts = array_reverse(array_map('trim', explode(',', $xff)));
+        foreach ($parts as $ip) {
+            if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) return $ip;
+        }
+    }
+    return filter_var($remote, FILTER_VALIDATE_IP) ? $remote : '';
 }
 
 /** Azərbaycan hərflərini latın slug-a çevirir. */

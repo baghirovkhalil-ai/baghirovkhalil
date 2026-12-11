@@ -45,8 +45,12 @@ function require_login(): array {
 }
 
 function login_blocked(string $ip): bool {
+    // 1) Bir IP-dən 15 dəqiqədə 5 uğursuz cəhd
     $n = (int)q('SELECT COUNT(*) FROM login_attempts WHERE ip=? AND ok=0 AND created_at > (NOW() - INTERVAL 15 MINUTE)', [$ip])->fetchColumn();
-    return $n >= 5;
+    if ($n >= 5) return true;
+    // 2) Bütün IP-lərdən cəmi 15 dəqiqədə 30 uğursuz cəhd (çox IP-dən paylanmış şifrə sınamasına qarşı)
+    $all = (int)q('SELECT COUNT(*) FROM login_attempts WHERE ok=0 AND created_at > (NOW() - INTERVAL 15 MINUTE)')->fetchColumn();
+    return $all >= 30;
 }
 
 function attempt_login(string $email, string $pass): bool {
@@ -55,6 +59,7 @@ function attempt_login(string $email, string $pass): bool {
     $u = q('SELECT * FROM users WHERE email=?', [mb_strtolower(trim($email))])->fetch();
     $ok = $u && password_verify($pass, $u['pass_hash']);
     q('INSERT INTO login_attempts (ip, ok) VALUES (?,?)', [$ip, $ok ? 1 : 0]);
+    if (random_int(1, 50) === 1) q('DELETE FROM login_attempts WHERE created_at < (NOW() - INTERVAL 30 DAY)');
     if (!$ok) { usleep(400000); return false; }
     if (password_needs_rehash($u['pass_hash'], PASSWORD_DEFAULT)) q('UPDATE users SET pass_hash=? WHERE id=?', [password_hash($pass, PASSWORD_DEFAULT), $u['id']]);
     admin_session();

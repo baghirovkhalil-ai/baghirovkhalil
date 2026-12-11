@@ -62,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 [$n['kind'], $n['lang'], $n['slug'], $n['title'], $n['seo_title'], $n['description'], $n['tag'], $n['cover'], $n['content'], $n['read_min'], $n['status'], $n['published_at']]);
             $newId = (int)db()->lastInsertId();
         }
+        if ($n['status'] === 'published') indexnow_ping([post_url($n), BK_SITE . '/' . ($n['lang'] === 'az' ? '' : $n['lang'] . '/') . BK_KIND_DIR[$n['kind']]]);
         flash($n['status'] === 'published' ? 'Yadda saxlanıldı və saytda yayımlandı.' : 'Qaralama kimi saxlanıldı (saytda görünmür).');
         redirect('/admin/post?id=' . $newId);
     }

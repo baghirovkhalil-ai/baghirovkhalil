@@ -51,6 +51,13 @@ RewriteRule ^((en|ru)/)?(bloq|dersler)/([a-z0-9-]+)$ render.php?p=$0 [L,QSA]
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Təhlükəsizlik: yalnız HTTPS, başqa saytın içində açılmasın (clickjacking), lazımsız brauzer icazələri bağlı
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
   <FilesMatch "\.(css|js|webp|jpg|jpeg|png|svg|ico|woff2)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
@@ -62,6 +69,12 @@ RewriteRule ^((en|ru)/)?(bloq|dersler)/([a-z0-9-]+)$ render.php?p=$0 [L,QSA]
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain application/ld+json application/manifest+json
 </IfModule>
+
+# Gizli fayllar (.git, .env və s.) və ehtiyat nüsxələr kənardan açılmasın
+RedirectMatch 403 (^|/)\.(?!well-known/)
+<FilesMatch "\.(bak|old|orig|swp|log|ini|sh|zip|tar|gz|sql)$">
+  Require all denied
+</FilesMatch>
 
 <FilesMatch "^(README\.md|netlify\.toml|.*\.sql|seed-.*\.json)$">
   Require all denied

@@ -339,3 +339,25 @@ function import_portfolio_seed(): int {
     }
     return count($seed);
 }
+
+/**
+ * IndexNow: yeni və ya dəyişmiş səhifəni Bing, Yandex və digərlərinə dərhal bildirir.
+ * ChatGPT axtarışı və Copilot Bing indeksindən istifadə edir, ona görə yeni yazı AI cavablarına daha tez düşür.
+ * Açar faylı saytın kökündədir: /86df929e77ce663e93817170e5df3276.txt
+ */
+const BK_INDEXNOW_KEY = '86df929e77ce663e93817170e5df3276';
+function indexnow_ping(array $urls): void {
+    $urls = array_values(array_unique(array_filter($urls)));
+    if (!$urls || !function_exists('curl_init')) return;
+    $body = json_encode(['host' => parse_url(BK_SITE, PHP_URL_HOST), 'key' => BK_INDEXNOW_KEY,
+        'keyLocation' => BK_SITE . '/' . BK_INDEXNOW_KEY . '.txt', 'urlList' => $urls], JSON_UNESCAPED_SLASHES);
+    try {
+        $ch = curl_init('https://api.indexnow.org/indexnow');
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 4, CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_HTTPHEADER => ['Content-Type: application/json; charset=utf-8']]);
+        curl_exec($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        if ($code >= 400) error_log('indexnow: HTTP ' . $code);
+    } catch (Throwable $e) { error_log('indexnow: ' . $e->getMessage()); }
+}
