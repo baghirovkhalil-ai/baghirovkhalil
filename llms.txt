@@ -56,6 +56,9 @@
 - [TikTok Pixel və Events API: nəticəni ölçmək](https://baghirovkhalil.com/dersler/tiktok-pixel): TikTok Pixel və Events API: sayta quraşdırma, Tag Manager ilə qurulum, əsas hadisələr (ViewContent, SubmitForm, CompletePayment), test və tez-tez edilən səhvlər.
 ## Bloq: praktik bələdçilər
 
+- [Kurs mərkəzləri üçün reklam: müraciət çoxdur, qeydiyyat azdır](https://baghirovkhalil.com/bloq/kurs-merkezi-reklami): Instagram reklamından çox mesaj gəlir, amma tələbə yazılmır? Kurs mərkəzləri üçün 6 əsas səbəb, cavab şablonu və müraciəti qeydiyyata çevirən sistem.
+- [Turizm şirkətləri üçün reklam: tur satan 7 qayda](https://baghirovkhalil.com/bloq/turizm-sirketi-reklami): Turizm agentliyi üçün Instagram və Google reklamı necə qurulur? Tur təklifi, sezon planı, kreativ, WhatsApp satışı və ölçmə üçün 7 praktik qayda.
+- [Kiçik biznes üçün CRM: müraciətləri itirməmək üçün bələdçi](https://baghirovkhalil.com/bloq/kicik-biznes-ucun-crm): CRM nədir və kiçik biznesə nə vaxt lazımdır? Müraciətləri bir yerdə toplamaq, satış hunisi, xatırlatmalar və Bitrix24-də ilk qurulum addım-addım.
 - [Rəqəmsal marketinq nədir? Kiçik biznes üçün tam bələdçi](https://baghirovkhalil.com/bloq/reqemsal-marketinq-nedir): Rəqəmsal marketinq nədir, hansı kanallardan ibarətdir və kiçik biznes haradan başlamalıdır? SMM, reklam, SEO, sayt və CRM — Bakı bazarı üçün praktik bələdçi.
 - [Instagram reklamı necə verilir? Addım-addım bələdçi](https://baghirovkhalil.com/bloq/instagram-reklami-nece-verilir): Instagram reklamı necə verilir: "Tanıt" düyməsi ilə Ads Manager arasında fərq, kampaniya məqsədi, auditoriya, büdcə, kreativ və ödəniş. Bakı bizneslərinə praktik bələdçi.
 - [Google Xəritəyə biznes necə əlavə olunur? Google Biznes Profili bələdçisi](https://baghirovkhalil.com/bloq/google-xeriteye-biznes-elave-etmek): Biznesinizi Google Xəritəyə necə əlavə etmək olar: Google Biznes Profilinin açılması, təsdiqi, kateqoriya, foto, rəylər və xəritədə yuxarı çıxmaq üçün 10 qayda.
