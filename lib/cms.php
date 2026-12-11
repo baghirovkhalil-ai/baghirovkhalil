@@ -21,6 +21,8 @@ function div_close_pos(string $s, int $start): int {
     return -1;
 }
 
+/** Schema.org üçün tarix: saat qurşağı ilə (Bakı, UTC+4). */
+function ld_date(?string $d): ?string { if (!$d) return null; $d = substr($d, 0, 10); return preg_match('~^\d{4}-\d{2}-\d{2}$~', $d) ? $d . 'T09:00:00+04:00' : null; }
 function lang_of_path(string $p): string { return preg_match('~^(en|ru)/~', $p, $m) ? $m[1] : 'az'; }
 function post_path(array $p): string { return ($p['lang'] === 'az' ? '' : $p['lang'] . '/') . BK_KIND_DIR[$p['kind']] . '/' . $p['slug']; }
 function post_url(array $p): string { return BK_SITE . '/' . post_path($p); }
@@ -201,7 +203,7 @@ function post_jsonld(array $p): string {
     $listName = ['az' => ['blog' => 'Bloq', 'lesson' => 'Dərslər'], 'en' => ['blog' => 'Blog', 'lesson' => 'Lessons'], 'ru' => ['blog' => 'Блог', 'lesson' => 'Уроки']][$p['lang']][$p['kind']];
     $g = ['@context' => 'https://schema.org', '@graph' => [
         ['@type' => 'BlogPosting', 'headline' => $p['title'], 'description' => $p['description'], 'image' => $img, 'inLanguage' => $p['lang'],
-         'datePublished' => $p['published_at'], 'dateModified' => substr((string)($p['updated_at'] ?: $p['published_at']), 0, 10),
+         'datePublished' => ld_date($p['published_at']), 'dateModified' => ld_date($p['updated_at'] ?: $p['published_at']),
          'author' => ['@id' => BK_SITE . '/#xelil'], 'publisher' => ['@id' => BK_SITE . '/#biznes'],
          'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $url], 'articleSection' => $p['tag'],
          'wordCount' => str_word_count(strip_tags((string)$p['content']))],
@@ -277,7 +279,7 @@ function render_edited_static(string $html, array $p): string {
         $j = json_decode($m[1], true);
         if (!is_array($j) || empty($j['@graph'])) return $m[0];
         foreach ($j['@graph'] as &$n) {
-            if (($n['@type'] ?? '') === 'BlogPosting') { $n['headline'] = $p['title']; $n['description'] = $p['description']; if ($p['updated_at']) $n['dateModified'] = substr($p['updated_at'], 0, 10); }
+            if (($n['@type'] ?? '') === 'BlogPosting') { $n['headline'] = $p['title']; $n['description'] = $p['description']; if ($p['updated_at']) $n['dateModified'] = ld_date($p['updated_at']); }
         }
         return '<script type="application/ld+json">' . json_encode($j, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . '</script>';
     }, $html, 1);
