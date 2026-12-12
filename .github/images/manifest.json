@@ -551,5 +551,51 @@
   ],
   "title": "Kənd təsərrüfatı şirkəti üçün reklam",
   "eyebrow": "Reklam"
+ },
+ {
+  "name": "en-bloq-digital-marketing-azerbaijan",
+  "query": "baku city",
+  "alt": [
+   "baku azerbaijan",
+   "city skyline"
+  ],
+  "title": "Digital marketing in Azerbaijan: a practical guide for foreign companies",
+  "eyebrow": "Blog"
+ },
+ {
+  "name": "en-bloq-google-ads-azerbaijan",
+  "query": "google search laptop",
+  "alt": [
+   "laptop search"
+  ],
+  "title": "Google Ads in Azerbaijan: how to set up campaigns that bring leads",
+  "eyebrow": "Blog"
+ },
+ {
+  "name": "en-bloq-facebook-instagram-ads-azerbaijan",
+  "query": "instagram phone",
+  "alt": [
+   "smartphone social media"
+  ],
+  "title": "Facebook and Instagram ads in Azerbaijan: a playbook that brings messages and sales",
+  "eyebrow": "Blog"
+ },
+ {
+  "name": "en-bloq-hire-digital-marketing-agency-baku",
+  "query": "business meeting handshake",
+  "alt": [
+   "business meeting"
+  ],
+  "title": "How to choose a digital marketing agency or freelancer in Baku",
+  "eyebrow": "Blog"
+ },
+ {
+  "name": "en-reklam",
+  "query": "small business owner shop",
+  "alt": [
+   "market stall"
+  ],
+  "title": "Advertising for businesses in Azerbaijan: choose your industry",
+  "eyebrow": "Advertising"
  }
 ]
