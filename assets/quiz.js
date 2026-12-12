@@ -28,7 +28,7 @@
     '.qz-streak{display:inline-block;margin-left:6px;font-size:13px;color:#b7791f}' +
     '.tr-quiz{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.tr-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:#fff6dc;color:#8a5a00;font-size:13px;font-weight:700}' +
     '.qz-modal{position:fixed;inset:0;z-index:200;background:rgba(25,26,46,.55);display:flex;align-items:center;justify-content:center;padding:16px}.qz-modal .qz{width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;margin:0}' +
-    '.qz-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#f3f0f7;font-size:20px;cursor:pointer;line-height:1}' +
+    '.qz-modal .qz-top{padding-right:40px}.qz-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#f3f0f7;font-size:20px;cursor:pointer;line-height:1}' +
     '@media (prefers-reduced-motion:reduce){.qz *{transition:none!important;animation:none!important}}';
   var st = el('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -109,7 +109,7 @@
       var nextA = document.querySelector('.pager .nx');
       var box = el('div', 'qz'); box.setAttribute('aria-live', 'polite');
       var intro = hd.nextElementSibling; if (intro && intro.tagName === 'P') intro.textContent = 'Dərsi nə qədər mənimsədiyinizi oyunla yoxlayın: hər sual üçün 10 xal, ardıcıl düz cavaba bonus. Hamısını düz tapsanız, dərs avtomatik keçilmiş sayılır.';
-      mini.parentNode.insertBefore(box, mini); mini.hidden = true;
+      mini.parentNode.insertBefore(box, mini); mini.hidden = true; mini.style.display = 'none';
       var best = load('xb-quiz', {});
       var start = function () {
         game(box, qs, {
