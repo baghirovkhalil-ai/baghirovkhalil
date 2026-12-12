@@ -10,9 +10,9 @@
  },
  {
   "name": "bloq-ai-ile-musteri-xidmeti",
-  "query": "smartphone chat",
+  "query": "customer service headset",
   "alt": [
-   "business laptop"
+   "call center"
   ],
   "title": "AI ilə müştəri xidməti: WhatsApp və Instagram-da avtomatik cavab",
   "eyebrow": "Bloq"
@@ -74,9 +74,9 @@
  },
  {
   "name": "bloq-gozellik-salonu-reklami",
-  "query": "beauty salon",
+  "query": "hairdresser",
   "alt": [
-   "business laptop"
+   "manicure"
   ],
   "title": "Gözəllik salonları üçün reklam: boş saatları doldurmaq",
   "eyebrow": "Bloq"
@@ -228,9 +228,9 @@
  },
  {
   "name": "bloq-remarketinq-nedir",
-  "query": "shopping cart",
+  "query": "online shopping",
   "alt": [
-   "business laptop"
+   "shopping bags"
   ],
   "title": "Remarketinq: saytı tərk edən müştərini geri qaytarmaq",
   "eyebrow": "Bloq"
@@ -255,10 +255,9 @@
  },
  {
   "name": "bloq-satis-hunisi-nedir",
-  "query": "funnel",
+  "query": "business meeting chart",
   "alt": [
-   "sales chart",
-   "business laptop"
+   "sales chart"
   ],
   "title": "Satış hunisi nədir? Reklamdan ödənişə qədər 5 mərhələ",
   "eyebrow": "Bloq"
@@ -436,9 +435,9 @@
  },
  {
   "name": "reklam",
-  "query": "small business owner shop",
+  "query": "coffee shop owner",
   "alt": [
-   "shop owner"
+   "shop counter"
   ],
   "title": "Azərbaycanda biznesiniz üçün reklam: sahənizi seçin",
   "eyebrow": "Reklam"
@@ -491,9 +490,9 @@
  },
  {
   "name": "reklam-tikinti-temir",
-  "query": "construction site",
+  "query": "painting wall renovation",
   "alt": [
-   "apartment renovation"
+   "house renovation"
   ],
   "title": "Tikinti və təmir şirkəti üçün reklam",
   "eyebrow": "Reklam"
