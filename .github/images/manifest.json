@@ -597,5 +597,59 @@
   ],
   "title": "Advertising for businesses in Azerbaijan: choose your industry",
   "eyebrow": "Advertising"
+ },
+ {
+  "name": "bloq-youtube-reklami",
+  "query": "video camera filming",
+  "alt": [
+   "YouTube reklamı üçün video çəkilişi"
+  ],
+  "title": "YouTube reklamı necə verilir: formatlar, hədəfləmə və video",
+  "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-roas-ve-roi",
+  "query": "business growth chart",
+  "alt": [
+   "Reklam gəlirliliyi qrafiki"
+  ],
+  "title": "ROAS və ROI: reklamın qazandırıb-qazandırmadığını hesablamaq",
+  "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-google-analytics-4",
+  "query": "analytics dashboard laptop",
+  "alt": [
+   "Google Analytics 4 hesabatı"
+  ],
+  "title": "Google Analytics 4: başlanğıc üçün bələdçi",
+  "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-instagram-profil-auditi",
+  "query": "smartphone social media",
+  "alt": [
+   "Instagram profilinin auditi"
+  ],
+  "title": "Instagram profil auditi: 20 sualla hesabınızı yoxlayın",
+  "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-kend-teserrufati-texnikasi-marketinqi",
+  "query": "tractor field",
+  "alt": [
+   "Kənd təsərrüfatı texnikası, sahədə traktor"
+  ],
+  "title": "Kənd təsərrüfatı texnikası marketinqi: fermerə necə çatmaq",
+  "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-dasinmaz-emlak-reklami",
+  "query": "apartment building",
+  "alt": [
+   "Yeni tikili yaşayış binası"
+  ],
+  "title": "Daşınmaz əmlak reklamı: mənzil satışı üçün kampaniya qurmaq",
+  "eyebrow": "Bloq"
  }
 ]
