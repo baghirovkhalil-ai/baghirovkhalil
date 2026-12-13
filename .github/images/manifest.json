@@ -647,9 +647,11 @@
  },
  {
   "name": "bloq-dasinmaz-emlak-reklami",
-  "query": "apartment building",
+  "query": "modern residential building",
   "alt": [
-   "Yeni tikili yaşayış binası"
+   "modern apartment",
+   "skyscraper residential",
+   "apartment interior"
   ],
   "title": "Daşınmaz əmlak reklamı: mənzil satışı üçün kampaniya qurmaq",
   "eyebrow": "Bloq"
