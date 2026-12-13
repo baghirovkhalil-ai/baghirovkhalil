@@ -609,18 +609,20 @@
  },
  {
   "name": "bloq-roas-ve-roi",
-  "query": "business growth chart",
+  "query": "calculator money",
   "alt": [
-   "Reklam gəlirliliyi qrafiki"
+   "coins",
+   "financial report"
   ],
   "title": "ROAS və ROI: reklamın qazandırıb-qazandırmadığını hesablamaq",
   "eyebrow": "Bloq"
  },
  {
   "name": "bloq-google-analytics-4",
-  "query": "analytics dashboard laptop",
+  "query": "laptop statistics",
   "alt": [
-   "Google Analytics 4 hesabatı"
+   "computer screen data",
+   "laptop"
   ],
   "title": "Google Analytics 4: başlanğıc üçün bələdçi",
   "eyebrow": "Bloq"
