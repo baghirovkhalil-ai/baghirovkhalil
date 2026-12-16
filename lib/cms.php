@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/bootstrap.php';
 
-const BK_POST_RE = '~^(?:(en|ru)/)?(bloq|dersler)/([a-z0-9-]+)$~';
+const BK_POST_RE = '~^(?:(en|ru|tr|de)/)?(bloq|dersler)/([a-z0-9-]+)$~';
 const BK_KIND_DIR = ['blog' => 'bloq', 'lesson' => 'dersler'];
 
 /* ---------------- köməkçilər ---------------- */
@@ -23,13 +23,13 @@ function div_close_pos(string $s, int $start): int {
 
 /** Schema.org üçün tarix: saat qurşağı ilə (Bakı, UTC+4). */
 function ld_date(?string $d): ?string { if (!$d) return null; $d = substr($d, 0, 10); return preg_match('~^\d{4}-\d{2}-\d{2}$~', $d) ? $d . 'T09:00:00+04:00' : null; }
-function lang_of_path(string $p): string { return preg_match('~^(en|ru)/~', $p, $m) ? $m[1] : 'az'; }
+function lang_of_path(string $p): string { return preg_match('~^(en|ru|tr|de)/~', $p, $m) ? $m[1] : 'az'; }
 function post_path(array $p): string { return ($p['lang'] === 'az' ? '' : $p['lang'] . '/') . BK_KIND_DIR[$p['kind']] . '/' . $p['slug']; }
 function post_url(array $p): string { return BK_SITE . '/' . post_path($p); }
 
 function read_label(int $min, string $lang, string $kind = 'blog'): string {
-    if ($kind === 'lesson') return $min . ($lang === 'en' ? ' min' : ($lang === 'ru' ? ' мин' : ' dəq'));
-    return $min . ($lang === 'en' ? ' min read' : ($lang === 'ru' ? ' мин чтения' : ' dəq oxu'));
+    if ($kind === 'lesson') return $min . (['en' => ' min', 'ru' => ' мин', 'tr' => ' dk', 'de' => ' Min.'][$lang] ?? ' dəq');
+    return $min . (['en' => ' min read', 'ru' => ' мин чтения', 'tr' => ' dk okuma', 'de' => ' Min. Lesezeit'][$lang] ?? ' dəq oxu');
 }
 
 const ICO_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
@@ -111,12 +111,12 @@ function post_card(array $p): string {
 function lesson_row(array $p, int $n): string {
     return '<a class="card lesson-row" href="/' . h(post_path($p)) . '" data-cat="' . h($p['tag']) . '"><span class="n">' . sprintf('%02d', $n) . '</span><span><h3>' . h($p['title']) . '</h3>'
         . '<span class="meta"><span>' . ICO_CLOCK . h(read_label((int)$p['read_min'], $p['lang'], 'lesson')) . '</span></span></span><span class="go">'
-        . ($p['lang'] === 'en' ? 'Read →' : ($p['lang'] === 'ru' ? 'Читать →' : 'Oxu →')) . '</span></a>';
+        . (['en' => 'Read →', 'ru' => 'Читать →', 'tr' => 'Oku →', 'de' => 'Lesen →'][$p['lang']] ?? 'Oxu →') . '</span></a>';
 }
 
 /** bloq və dersler siyahılarına bazadakı yeni yazıları əlavə edir, redaktə/gizlədilmiş statik yazıları yeniləyir. */
 function apply_post_lists(string $html, string $page): string {
-    if (!preg_match('~^(?:(en|ru)/)?(bloq|dersler)$~', $page, $m)) {
+    if (!preg_match('~^(?:(en|ru|tr|de)/)?(bloq|dersler)$~', $page, $m)) {
         return apply_static_card_edits($html);
     }
     $lang = $m[1] ?: 'az';
@@ -189,7 +189,7 @@ function post_meta_line(array $p): string {
     $l = $p['lang'];
     $s = '<time datetime="' . h((string)$p['published_at']) . '">' . h(date_human($p['published_at'], $l)) . '</time> · ' . h(read_label((int)$p['read_min'], $l));
     if ($p['updated_at'] && $p['published_at'] && substr($p['updated_at'], 0, 10) > $p['published_at']) {
-        $lbl = $l === 'en' ? 'Updated: ' : ($l === 'ru' ? 'Обновлено: ' : 'Yenilənib: ');
+        $lbl = ['en' => 'Updated: ', 'ru' => 'Обновлено: ', 'tr' => 'Güncellendi: ', 'de' => 'Aktualisiert: '][$l] ?? 'Yenilənib: ';
         $s .= ' · <span class="upd">' . $lbl . h(date_human(substr($p['updated_at'], 0, 10), $l)) . '</span>';
     }
     return $s;
@@ -200,7 +200,7 @@ function post_jsonld(array $p): string {
     $home = BK_SITE . '/' . ($p['lang'] === 'az' ? '' : $p['lang'] . '/');
     $list = BK_SITE . '/' . ($p['lang'] === 'az' ? '' : $p['lang'] . '/') . BK_KIND_DIR[$p['kind']];
     $img = $p['cover'] ? BK_SITE . asset_abs($p['cover']) : BK_SITE . '/assets/img/xelil-bagirov.webp';
-    $listName = ['az' => ['blog' => 'Bloq', 'lesson' => 'Dərslər'], 'en' => ['blog' => 'Blog', 'lesson' => 'Lessons'], 'ru' => ['blog' => 'Блог', 'lesson' => 'Уроки']][$p['lang']][$p['kind']];
+    $listName = ['az' => ['blog' => 'Bloq', 'lesson' => 'Dərslər'], 'en' => ['blog' => 'Blog', 'lesson' => 'Lessons'], 'ru' => ['blog' => 'Блог', 'lesson' => 'Уроки'], 'tr' => ['blog' => 'Blog', 'lesson' => 'Dersler'], 'de' => ['blog' => 'Blog', 'lesson' => 'Lektionen']][$p['lang']][$p['kind']];
     $g = ['@context' => 'https://schema.org', '@graph' => [
         ['@type' => 'BlogPosting', 'headline' => $p['title'], 'description' => $p['description'], 'image' => $img, 'inLanguage' => $p['lang'],
          'datePublished' => ld_date($p['published_at']), 'dateModified' => ld_date($p['updated_at'] ?: $p['published_at']),
@@ -208,7 +208,7 @@ function post_jsonld(array $p): string {
          'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $url], 'articleSection' => $p['tag'],
          'wordCount' => str_word_count(strip_tags((string)$p['content']))],
         ['@type' => 'BreadcrumbList', 'itemListElement' => [
-            ['@type' => 'ListItem', 'position' => 1, 'name' => $p['lang'] === 'en' ? 'Home' : ($p['lang'] === 'ru' ? 'Главная' : 'Ana səhifə'), 'item' => $home],
+            ['@type' => 'ListItem', 'position' => 1, 'name' => ['en' => 'Home', 'ru' => 'Главная', 'tr' => 'Ana sayfa', 'de' => 'Startseite'][$p['lang']] ?? 'Ana səhifə', 'item' => $home],
             ['@type' => 'ListItem', 'position' => 2, 'name' => $listName, 'item' => $list],
             ['@type' => 'ListItem', 'position' => 3, 'name' => $p['title'], 'item' => $url]]],
     ]];
@@ -218,7 +218,7 @@ function post_jsonld(array $p): string {
 function related_html(array $p): string {
     $rows = q("SELECT * FROM posts WHERE kind=? AND lang=? AND status='published' AND id<>? AND cover<>'' ORDER BY (tag=?) DESC, published_at DESC LIMIT 3", [$p['kind'], $p['lang'], $p['id'], $p['tag']])->fetchAll();
     if (!$rows) return '';
-    $t = ['az' => ['Oxumağa davam', 'Əlaqəli yazılar'], 'en' => ['Keep reading', 'Related posts'], 'ru' => ['Читайте также', 'Похожие статьи']][$p['lang']];
+    $t = ['az' => ['Oxumağa davam', 'Əlaqəli yazılar'], 'en' => ['Keep reading', 'Related posts'], 'ru' => ['Читайте также', 'Похожие статьи'], 'tr' => ['Okumaya devam', 'İlgili yazılar'], 'de' => ['Weiterlesen', 'Ähnliche Artikel']][$p['lang']];
     $cards = '';
     foreach ($rows as $r) $cards .= post_card($r);
     return '<section class="sec"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">' . $t[0] . '</span><h2>' . $t[1] . '</h2></div></div><div class="grid g3">' . $cards . '</div></div></section>';
@@ -232,14 +232,14 @@ function render_db_post(array $p): string {
     $url = post_url($p);
     $hreflang = '<link rel="alternate" hreflang="' . $p['lang'] . '" href="' . h($url) . '">' . ($p['lang'] === 'az' ? '<link rel="alternate" hreflang="x-default" href="' . h($url) . '">' : '');
     $dir = BK_KIND_DIR[$p['kind']];
-    $lng = ['az' => '/' . $dir, 'en' => '/en/' . ($p['kind'] === 'blog' ? 'bloq' : 'dersler'), 'ru' => '/ru/' . ($p['kind'] === 'blog' ? 'bloq' : 'dersler')];
+    $lng = ['az' => '/' . $dir, 'en' => '/en/' . ($p['kind'] === 'blog' ? 'bloq' : 'dersler'), 'ru' => '/ru/' . ($p['kind'] === 'blog' ? 'bloq' : 'dersler'), 'tr' => '/tr/' . $dir, 'de' => '/de/' . $dir];
     $lng[$p['lang']] = '/' . post_path($p);
     $img = $p['cover'] ? BK_SITE . asset_abs($p['cover']) : BK_SITE . '/assets/img/xelil-bagirov.webp';
     $map = [
         '{{SEO_TITLE}}' => h(($p['seo_title'] ?: $p['title']) . ' | ' . ($p['lang'] === 'az' ? 'Xəlil Bağırov' : 'Khalil Baghirov')),
         '{{HREFLANG}}' => $hreflang, '{{JSONLD}}' => post_jsonld($p), '{{URL}}' => h($url),
         '{{OG_IMAGE}}' => h($img), '{{COVER}}' => h($p['cover'] ? asset_abs($p['cover']) : '/assets/img/xelil-bagirov.webp'),
-        '{{LNG_AZ}}' => $lng['az'], '{{LNG_EN}}' => $lng['en'], '{{LNG_RU}}' => $lng['ru'],
+        '{{LNG_AZ}}' => $lng['az'], '{{LNG_EN}}' => $lng['en'], '{{LNG_RU}}' => $lng['ru'], '{{LNG_TR}}' => $lng['tr'], '{{LNG_DE}}' => $lng['de'],
         '{{DESC}}' => h($p['description']), '{{TITLE}}' => h($p['title']), '{{TAG}}' => h($p['tag']),
         '{{META}}' => post_meta_line($p), '{{TOC}}' => $toc, '{{RELATED}}' => related_html($p),
     ];
@@ -313,7 +313,7 @@ function parse_static_post(string $file, string $kind, string $lang, string $slu
 /** Statik yazıları bazaya əlavə edir. Artıq olanlara toxunmur. */
 function import_static_posts(): array {
     $added = 0; $skipped = 0;
-    foreach (['az' => '', 'en' => 'en/', 'ru' => 'ru/'] as $lang => $pre) {
+    foreach (['az' => '', 'en' => 'en/', 'ru' => 'ru/', 'tr' => 'tr/', 'de' => 'de/'] as $lang => $pre) {
         foreach (BK_KIND_DIR as $kind => $dir) {
             foreach (glob(BK_ROOT . '/' . $pre . $dir . '/*.html') ?: [] as $f) {
                 $slug = basename($f, '.html');

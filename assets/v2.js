@@ -6,7 +6,10 @@
   var BASE = css ? css.getAttribute('href').split('assets/')[0] : '';
   var WA = 'https://wa.me/994508756917?text=';
   var LG = (d.documentElement.lang || 'az').slice(0, 2);
-  function t(az, en, ru) { return LG === 'en' ? en : LG === 'ru' ? ru : az; }
+  // tr/de: assets/i18n.js (açar ingiliscə mətndir; rəqəmli cümlədə rəqəm əvəzinə #)
+  var DICT = (window.BK_I18N || {})[LG];
+  function tx(s) { if (DICT[s] !== undefined) return DICT[s]; var n = String(s).match(/\d+/), k = n && DICT[String(s).replace(/\d+/, '#')]; return k ? k.replace('#', n[0]) : s; }
+  function t(az, en, ru) { if (DICT) return Array.isArray(en) ? en.map(tx) : tx(en); return LG === 'en' ? en : LG === 'ru' ? ru : az; }
   function track(ev, o) { try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, o || {})); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -44,6 +47,12 @@
     dd.addEventListener('mouseleave', function () { t = setTimeout(function () { set(false); }, 150); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     d.addEventListener('click', function (e) { if (!dd.contains(e.target)) set(false); });
+  });
+
+  // dil seçimi
+  $$('.lngd').forEach(function (x) {
+    d.addEventListener('click', function (e) { if (!x.contains(e.target)) x.open = false; });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && x.open) { x.open = false; $('summary', x).focus(); } });
   });
 
   // drawer
@@ -167,7 +176,7 @@
       td._score = p;
       track('quiz_complete', { score: p });
       return '<div class="score" style="margin-top:16px"><div class="ring" style="--p:' + p + '"><b>' + p + '%</b></div><p><strong>' + esc(lvl) + '</strong></p></div>' +
-        (recs.length ? '<p style="margin-top:18px;font-weight:600">' + t('İlk növbədə bunlarla başlayın:', 'Start with these first:', 'Начните с этого:') + '</p><ol class="recs">' + recs.map(function (r) { return '<li><a href="' + BASE + r[1][2] + '">' + esc(r[1][1]) + '</a></li>'; }).join('') + '</ol>' : '<p style="margin-top:16px">' + t('Bütün əsas addımlar qurulub. Növbəti addım: miqyası artırmaq.', 'All the basics are in place. Next step: scale.', 'Все основы на месте. Следующий шаг — масштабирование.') + '</p>') +
+        (recs.length ? '<p style="margin-top:18px;font-weight:600">' + t('İlk növbədə bunlarla başlayın:', 'Start with these first:', 'Начните с этого:') + '</p><ol class="recs">' + recs.map(function (r) { return (DICT ? '<li>' + esc(r[1][1]) + '</li>' : '<li><a href="' + BASE + r[1][2] + '">' + esc(r[1][1]) + '</a></li>'); }).join('') + '</ol>' : '<p style="margin-top:16px">' + t('Bütün əsas addımlar qurulub. Növbəti addım: miqyası artırmaq.', 'All the basics are in place. Next step: scale.', 'Все основы на месте. Следующий шаг — масштабирование.') + '</p>') +
         '<p class="sum">' + t('Hesabınıza baxıb ən vacib 3 düzəlişi yazılı göndərə bilərəm. Bu pulsuzdur.', 'I can review your accounts and send the 3 most important fixes in writing, for free.', 'Могу посмотреть ваши кабинеты и бесплатно прислать 3 главные правки письменно.') + '</p>';
     } });
     var tw = stepper(td, TS, function (a, dl) {
@@ -216,8 +225,9 @@
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var txt = ''; try { txt = new URL(a.href).searchParams.get('text') || ''; } catch (x) { return; }
     var m = txt.match(/X[əe]lil!\s*(.+?)\s+kursuna\s+ön\s+qeydiyyat/i);
-    if (!m) return;
+    var crs = a.getAttribute('data-course') || (m && m[1]);
+    if (!crs) return;
     e.preventDefault(); e.stopPropagation();
-    courseDialog(m[1], a.href);
+    courseDialog(crs, a.href);
   }, true);
 })();

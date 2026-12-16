@@ -40,7 +40,7 @@ try {
     if ($recent >= 15) out(429, ['ok' => false]);
 
     $lang = $str('lang', 2);
-    if (!in_array($lang, ['az', 'en', 'ru'], true)) $lang = 'az';
+    if (!in_array($lang, ['az', 'en', 'ru', 'tr', 'de'], true)) $lang = 'az';
     $score = $in['score'] ?? null;
     $score = is_numeric($score) ? max(0, min(100, (int)$score)) : null;
     $row = [

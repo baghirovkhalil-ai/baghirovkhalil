@@ -75,11 +75,13 @@ const BK_MONTHS = [
     'az' => ['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],
     'en' => ['January','February','March','April','May','June','July','August','September','October','November','December'],
     'ru' => ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+    'tr' => ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],
+    'de' => ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
 ];
 function date_human(?string $ymd, string $lang = 'az'): string {
     if (!$ymd) return '';
     $t = strtotime($ymd); if (!$t) return '';
-    return (int)date('j', $t) . ' ' . BK_MONTHS[$lang][(int)date('n', $t) - 1] . ' ' . date('Y', $t);
+    return (int)date('j', $t) . ($lang === 'de' ? '. ' : ' ') . BK_MONTHS[$lang][(int)date('n', $t) - 1] . ' ' . date('Y', $t);
 }
 
 /** Yüklənmiş media faylının ictimai ünvanı. */

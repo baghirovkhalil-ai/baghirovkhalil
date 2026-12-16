@@ -7,7 +7,9 @@
   var T = {
     az: { copied: 'Kopyalandı', sel: 'Mətni seçib kopyalayın', link: 'Link kopyalandı', name: 'Adınızı yazın', hi: 'Salam Xəlil! Mən ', biz: 'Biznes: ', want: 'Maraqlandığım: ', budget: 'Büdcə: ', phone: 'Telefon: ', msg: 'Mesaj kopyalandı' },
     en: { copied: 'Copied', sel: 'Select the text and copy it', link: 'Link copied', name: 'Please enter your name', hi: 'Hi Khalil! I am ', biz: 'Business: ', want: 'Interested in: ', budget: 'Budget: ', phone: 'Phone: ', msg: 'Message copied' },
-    ru: { copied: 'Скопировано', sel: 'Выделите текст и скопируйте', link: 'Ссылка скопирована', name: 'Укажите ваше имя', hi: 'Здравствуйте, Халил! Меня зовут ', biz: 'Бизнес: ', want: 'Интересует: ', budget: 'Бюджет: ', phone: 'Телефон: ', msg: 'Сообщение скопировано' }
+    ru: { copied: 'Скопировано', sel: 'Выделите текст и скопируйте', link: 'Ссылка скопирована', name: 'Укажите ваше имя', hi: 'Здравствуйте, Халил! Меня зовут ', biz: 'Бизнес: ', want: 'Интересует: ', budget: 'Бюджет: ', phone: 'Телефон: ', msg: 'Сообщение скопировано' },
+    tr: { copied: 'Kopyalandı', sel: 'Metni seçip kopyalayın', link: 'Bağlantı kopyalandı', name: 'Lütfen adınızı yazın', hi: 'Merhaba Khalil! Ben ', biz: 'İşletme: ', want: 'İlgilendiğim: ', budget: 'Bütçe: ', phone: 'Telefon: ', msg: 'Mesaj kopyalandı' },
+    de: { copied: 'Kopiert', sel: 'Text markieren und kopieren', link: 'Link kopiert', name: 'Bitte geben Sie Ihren Namen ein', hi: 'Hallo Khalil! Ich bin ', biz: 'Unternehmen: ', want: 'Interesse an: ', budget: 'Budget: ', phone: 'Telefon: ', msg: 'Nachricht kopiert' }
   }[L] || null;
   if (!T) T = { copied: 'Kopyalandı', sel: 'Mətni seçib kopyalayın', link: 'Link kopyalandı', name: 'Adınızı yazın', hi: 'Salam Xəlil! Mən ', biz: 'Biznes: ', want: 'Maraqlandığım: ', budget: 'Büdcə: ', phone: 'Telefon: ', msg: 'Mesaj kopyalandı' };
   // theme toggle (kept per visitor)
@@ -196,8 +198,8 @@
         var pr = $('[data-prog]', t); if (pr) pr.textContent = c;
         var bar = $('.tr-bar i', t); if (bar) bar.style.setProperty('--p', Math.round(c / (links.length || 1) * 100) + '%');
         var go = $('[data-go]', t);
-        if (go) { if (c === links.length && links.length) { go.textContent = 'Yol tamamlandı ✓'; go.setAttribute('href', links[0].getAttribute('href')); }
-          else if (c > 0 && next) { go.textContent = 'Davam et'; go.setAttribute('href', next.getAttribute('href')); } }
+        if (go) { if (c === links.length && links.length) { go.textContent = { en: 'Path completed ✓', ru: 'Путь пройден ✓', tr: 'Yol tamamlandı ✓', de: 'Pfad abgeschlossen ✓' }[L] || 'Yol tamamlandı ✓'; go.setAttribute('href', links[0].getAttribute('href')); }
+          else if (c > 0 && next) { go.textContent = { en: 'Continue', ru: 'Продолжить', tr: 'Devam et', de: 'Weiter' }[L] || 'Davam et'; go.setAttribute('href', next.getAttribute('href')); } }
       });
     }
     $$('[data-done]').forEach(function (b) {

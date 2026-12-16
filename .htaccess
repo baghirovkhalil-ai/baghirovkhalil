@@ -16,8 +16,8 @@ RewriteRule ^ https://baghirovkhalil.com%{REQUEST_URI} [L,R=301]
 RewriteRule ^index(\.html)?$ / [L,R=301]
 
 # Dil versiyaları: /en və /en/index -> /en/
-RewriteRule ^(en|ru)$ /$1/ [L,R=301]
-RewriteRule ^(en|ru)/index(\.html)?$ /$1/ [L,R=301]
+RewriteRule ^(en|ru|tr|de)$ /$1/ [L,R=301]
+RewriteRule ^(en|ru|tr|de)/index(\.html)?$ /$1/ [L,R=301]
 
 # .html ilə açılan ünvanları təmiz ünvana yönləndir (canonical ilə eyni)
 RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?] [NC]
@@ -40,13 +40,13 @@ RewriteRule ^sitemap-posts\.xml$ sitemap-posts.php [L]
 
 # Bütün səhifələr render.php-dən keçir (admin paneldəki dəyişikliklər tətbiq olunur)
 RewriteRule ^$ render.php?p=index [L,QSA]
-RewriteRule ^(en|ru)/$ render.php?p=$1/index [L,QSA]
+RewriteRule ^(en|ru|tr|de)/$ render.php?p=$1/index [L,QSA]
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)$ render.php?p=$1 [L,QSA]
 # Yalnız paneldə yaradılmış yazılar (faylı yoxdur)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^((en|ru)/)?(bloq|dersler)/([a-z0-9-]+)$ render.php?p=$0 [L,QSA]
+RewriteRule ^((en|ru|tr|de)/)?(bloq|dersler)/([a-z0-9-]+)$ render.php?p=$0 [L,QSA]
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"

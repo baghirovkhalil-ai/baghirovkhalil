@@ -4,7 +4,7 @@ require_once __DIR__ . '/auth.php';
 
 const LEAD_TYPES = ['brief' => 'Layihə müraciəti', 'test' => 'Marketinq testi', 'course' => 'Kurs qeydiyyatı', 'contact' => 'Əlaqə'];
 const LEAD_STATUS = ['new' => 'Yeni', 'contacted' => 'Əlaqə saxlanılıb', 'qualified' => 'Danışıqda', 'won' => 'Müştəri oldu', 'lost' => 'Alınmadı'];
-const LANGS = ['az' => 'AZ', 'en' => 'EN', 'ru' => 'RU'];
+const LANGS = ['az' => 'AZ', 'en' => 'EN', 'ru' => 'RU', 'tr' => 'TR', 'de' => 'DE'];
 
 function ico(string $n): string {
     $p = [
