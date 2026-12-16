@@ -49,6 +49,23 @@
     d.addEventListener('click', function (e) { if (!dd.contains(e.target)) set(false); });
   });
 
+  // ---------- cookie icazəsi (Aİ, Böyük Britaniya, İsveçrə, Türkiyə və alman səhifələri) ----------
+  var CK = window.BK_CK, pv = $$('a[href$="mexfilik"]').pop();
+  function cookieBar() {
+    if (!CK || $('#ck')) return;
+    var b = d.createElement('div'); b.id = 'ck'; b.className = 'ck'; b.setAttribute('role', 'region');
+    b.setAttribute('aria-label', t('Cookie icazəsi', 'Cookie consent', 'Согласие на cookie'));
+    b.innerHTML = '<p>' + esc(t('Saytın necə istifadə olunduğunu anlamaq üçün statistika cookie-lərindən istifadə etmək istəyirəm. Onlar yalnız siz icazə versəniz işləyir.', 'I’d like to use analytics cookies to see how the site is used. They only run if you agree.', 'Хочу использовать cookie для статистики, чтобы понимать, как используется сайт. Они работают только с вашего согласия.')) +
+      (pv ? ' <a href="' + pv.getAttribute('href') + '">' + esc(t('Məxfilik siyasəti', 'Privacy policy', 'Политика конфиденциальности')) + '</a>' : '') + '</p><div><button type="button" class="cbtn cbtn-o cbtn-s" data-ck="0">' + esc(t('İmtina et', 'Decline', 'Отклонить')) + '</button><button type="button" class="cbtn cbtn-o cbtn-s" data-ck="1">' + esc(t('Qəbul et', 'Accept', 'Принять')) + '</button></div>';
+    d.body.appendChild(b);
+    $$('[data-ck]', b).forEach(function (x) { x.addEventListener('click', function () { CK.set(x.getAttribute('data-ck') === '1'); b.remove(); }); });
+  }
+  if (CK && CK.need && CK.get() === null) cookieBar();
+  if (CK && pv) {
+    var ckl = d.createElement('button'); ckl.type = 'button'; ckl.className = 'ckl'; ckl.textContent = t('Cookie ayarları', 'Cookie settings', 'Настройки cookie');
+    ckl.addEventListener('click', cookieBar); pv.parentNode.insertBefore(ckl, pv.nextSibling);
+  }
+
   // dil seçimi
   $$('.lngd').forEach(function (x) {
     d.addEventListener('click', function (e) { if (!x.contains(e.target)) x.open = false; });

@@ -86,7 +86,13 @@ window.BK_I18N={
 "Your question (optional)": "Sorunuz (isteğe bağlı)",
 "Register": "Kaydol",
 "Enter your phone number": "Telefon numaranızı yazın",
-"Phone": "Telefon"
+"Phone": "Telefon",
+"Cookie consent": "Çerez izni",
+"I’d like to use analytics cookies to see how the site is used. They only run if you agree.": "Sitenin nasıl kullanıldığını görmek için istatistik çerezleri kullanmak istiyorum. Yalnızca izin verirseniz çalışırlar.",
+"Privacy policy": "Gizlilik politikası",
+"Decline": "Reddet",
+"Accept": "Kabul et",
+"Cookie settings": "Çerez ayarları"
 },
 "de": {
 "For example: “Meta ads budget”, “SEO”, “Google Ads”": "Zum Beispiel: „Werbebudget“, „SEO“, „Google Ads“",
@@ -174,6 +180,12 @@ window.BK_I18N={
 "Your question (optional)": "Ihre Frage (optional)",
 "Register": "Anmelden",
 "Enter your phone number": "Geben Sie Ihre Telefonnummer ein",
-"Phone": "Telefon"
+"Phone": "Telefon",
+"Cookie consent": "Cookie-Einwilligung",
+"I’d like to use analytics cookies to see how the site is used. They only run if you agree.": "Ich möchte Statistik-Cookies einsetzen, um zu sehen, wie die Website genutzt wird. Sie werden nur mit Ihrer Einwilligung aktiv.",
+"Privacy policy": "Datenschutzerklärung",
+"Decline": "Ablehnen",
+"Accept": "Akzeptieren",
+"Cookie settings": "Cookie-Einstellungen"
 }
 };
