@@ -85,6 +85,27 @@
     rv.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('in'); });
 
+  // count-up
+  var cnt = $$('[data-count]'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !rm) {
+    var ioc = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting) return; ioc.unobserve(e.target);
+      var el = e.target, to = +el.getAttribute('data-count'), suf = el.getAttribute('data-suf') || '', t0 = null;
+      function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = v + suf; if (k < 1) requestAnimationFrame(step); }
+      el.textContent = '0' + suf; requestAnimationFrame(step);
+    }); }, { threshold: .6 });
+    cnt.forEach(function (el) { ioc.observe(el); });
+  }
+
+  // horizontal scrollers
+  $$('[data-sc]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sec = b.closest('section'), row = sec && $('[data-scroller]', sec); if (!row) return;
+      var card = row.firstElementChild, w = card ? card.getBoundingClientRect().width + 16 : 300;
+      row.scrollBy({ left: (+b.getAttribute('data-sc')) * w * (innerWidth > 900 ? 2 : 1), behavior: 'smooth' });
+    });
+  });
+
   // dialogs
   function open(dl) { closeDr(); if (dl.showModal) dl.showModal(); else dl.setAttribute('open', ''); }
   $$('dialog.md').forEach(function (dl) {
