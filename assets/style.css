@@ -1019,3 +1019,22 @@ h3,h4{letter-spacing:-.015em;line-height:1.2}
 @media (max-width:560px){.steps::before{display:block;top:33px;bottom:33px;left:32px;right:auto;width:2px;height:auto}.steps::after{display:block;top:33px;bottom:33px;left:32px;right:auto;width:2px;height:auto;transform-origin:top;transform:scaleY(var(--ln,1))}.steps .step{background:transparent}.steps .step:hover{transform:none;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.js .steps[data-reveal] .step{opacity:1;transform:none}.js .steps[data-reveal]{--ln:1}}
 .steps .step:hover{z-index:3}
+/* v17: haqqımda və digər daxili səhifələr üçün canlı detallar */
+.stat b i{font-style:normal}
+.xp{position:relative;border-top:0}
+.xp::before{content:"";position:absolute;left:7px;top:30px;bottom:30px;width:2px;background:linear-gradient(180deg,var(--nar),var(--line))}
+.xp li{position:relative;padding:24px 16px 24px 40px;border-radius:var(--r);border-bottom:1px solid var(--line);transition:background .3s}
+.xp li::before{content:"";position:absolute;left:0;top:30px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--nar);box-shadow:0 0 0 5px var(--nar-soft);transition:background .3s,transform .3s var(--ease)}
+.xp li:hover{background:var(--surface)}
+.xp li:hover::before{background:var(--nar);transform:scale(1.15)}
+.grid>.card.step{overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.grid>.card.step::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--nar),#FF8A99);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.grid>.card.step:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.grid>.card.step:hover::after{transform:none}
+.pillset span{transition:border-color .25s,color .25s,background .25s,transform .25s var(--ease);cursor:default}
+.pillset span:hover{border-color:var(--nar);color:var(--nar-t);background:var(--nar-soft);transform:translateY(-2px)}
+.cta-band::after{animation:ctaf 7s ease-in-out infinite alternate}
+.cta-band::before{animation:ctaf 9s ease-in-out infinite alternate-reverse}
+@keyframes ctaf{to{transform:translate(-14px,-18px)}}
+.band::before{animation:ctaf 10s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.cta-band::after,.cta-band::before,.band::before{animation:none}}
