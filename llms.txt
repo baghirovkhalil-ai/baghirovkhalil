@@ -24,6 +24,7 @@
 - [Süni intellektlə marketinq: ChatGPT reklamları və AI-da görünmək](https://baghirovkhalil.com/xidmetler/suni-intellekt-marketinq): Süni intellekt marketinq xidməti: ChatGPT, Gemini və Google AI Overviews cavablarında görünmək (GEO), ChatGPT reklamları və AI ilə kontent, mesaj və hesabat avtomatlaşdırması. Pulsuz AI görünmə yoxlanışı.
 - [TikTok reklam xidməti: TikTok Ads idarəetməsi](https://baghirovkhalil.com/xidmetler/tiktok-reklam): Bakıda TikTok reklam xidməti: video ssenariləri, TikTok Pixel, Spark Ads, Lead Form və kreativ testləri. Məqsəd baxış yox, müraciət və satışdır. Pulsuz audit.
 - [Sayt hazırlanması: müştəri gətirən veb sayt](https://baghirovkhalil.com/xidmetler/veb-sayt): Bakıda veb sayt hazırlanması: landing page, korporativ sayt və onlayn mağaza. Mobil uyğun, sürətli, SEO və AI axtarışına hazır, WhatsApp və analitika ilə. Domen sizin adınıza. Fərdi təklif.
+- [Xaricdə biznes reklamı: Türkiyə, Almaniya, Rusiya, Dubay](https://baghirovkhalil.com/xidmetler/xaricde-reklam): Xaricdə yaşayan azərbaycanlı sahibkarlar üçün reklam: Türkiyə, Almaniya, Rusiya, Gürcüstan, Dubay və digər ölkələr. Restoran, market, karqo, salon, təmir üçün Meta, Google və TikTok reklamı. Hesab sizin adınıza. Pulsuz ilkin baxış.
 ## Biznes növlərinə görə reklam
 
 - [Turizm şirkəti və otel üçün reklam](https://baghirovkhalil.com/reklam/turizm-otel): Tur şirkətləri, otellər, villa və istirahət mərkəzləri üçün daxili və xarici bazara reklam. Kanallar, reklam ideyaları, hazırlıq siyahısı və pulsuz audit.
@@ -79,6 +80,11 @@
 - [TikTok Pixel və Events API: nəticəni ölçmək](https://baghirovkhalil.com/dersler/tiktok-pixel): TikTok Pixel və Events API: sayta quraşdırma, Tag Manager ilə qurulum, əsas hadisələr (ViewContent, SubmitForm, CompletePayment), test və tez-tez edilən səhvlər.
 ## Bloq: praktik bələdçilər
 
+- [Xaricdə reklam necə verilir: Türkiyə, Almaniya, Rusiya, Gürcüstan, Dubay üzrə bələdçi](https://baghirovkhalil.com/bloq/xaricde-biznes-reklami-olkeler): Xaricdə biznesi olan azərbaycanlılar üçün ölkə-ölkə reklam bələdçisi: Türkiyədə, Almaniyada, Rusiyada, Gürcüstanda, Dubayda hansı platforma işləyir, hansı dil və qaydalar var.
+- [Xaricdə azərbaycanlı müştəri necə tapılır: dil, yer və icma hədəfləməsi](https://baghirovkhalil.com/bloq/diaspora-auditoriyasi-hedefleme): Xaricdə yaşayan azərbaycanlılara reklam necə göstərilir: Meta-da dil hədəfləməsi, şəhər və radius, maraqlar, icma səhifələri, Lookalike və Google-da nə etmək olar.
+- [Xaricdə Azərbaycan restoranı, marketi və karqosu üçün reklam](https://baghirovkhalil.com/bloq/xaricde-azerbaycan-restorani-reklami): Xaricdə Azərbaycan restoranı, halal market, karqo və aviabilet biznesi üçün reklam: hansı kanal, hansı kreativ, mövsümi kampaniyalar və WhatsApp ilə satış.
+- [Xaricdə yerli müştəri cəlb etmək: salon, təmir, avto servis və xidmət biznesləri üçün](https://baghirovkhalil.com/bloq/xaricde-yerli-musteri-cekmek): Xaricdə gözəllik salonu, təmir, avto servis, hüquq, əmlak və kurs biznesi olan azərbaycanlılar üçün: Google Xəritə, yerli dildə axtarış reklamı, rəylər və radius reklamı.
+- [Xaricdəki biznes üçün uzaqdan marketoloqla işləmək: ödəniş, hesablar, hesabat](https://baghirovkhalil.com/bloq/uzaqdan-marketoloqla-islemek): Xaricdə biznesi olan azərbaycanlı üçün Bakıdakı marketoloqla uzaqdan iş: reklam büdcəsi necə ödənilir, hesablar kimin adına olur, saat fərqi, hesabat və etibar.
 - [Threads biznes üçün: mətnlə satmaq mümkündürmü?](https://baghirovkhalil.com/bloq/threads-biznes-ucun): Threads biznes üçün necə istifadə olunur? Hansı post formatı işləyir, Threads reklamı necə qoşulur, Instagram ilə əlaqə və 4 həftəlik başlanğıc planı.
 - [Google Tag Manager: proqramçısız ölçmə sistemi qurmaq](https://baghirovkhalil.com/bloq/google-tag-manager): Google Tag Manager ilə GA4, Meta Pixel və Google Ads kodlarını proqramçısız idarə etmək: teq, trigger, dəyişən, WhatsApp kliki və önizləmə rejimi.
 - [YouTube Shorts biznes üçün: Reels videonuzu ikinci dəfə işlədin](https://baghirovkhalil.com/bloq/youtube-shorts-biznes): YouTube Shorts biznesə necə müştəri gətirir: kanal ayarları, axtarış üçün başlıq, 30 ideyalıq bank, Shorts-dan uzun videoya keçid və ən çox edilən səhvlər.
@@ -193,6 +199,7 @@
 
 
 ## Русский: маркетинг и реклама в Азербайджане
+- [Реклама бизнеса за рубежом для азербайджанцев](https://baghirovkhalil.com/ru/xidmetler/xaricde-reklam): Реклама для азербайджанских предпринимателей в России, Казахстане, Грузии, Турции, Германии и ОАЭ: Meta, Google, TikTok, Яндекс. Аккаунт на ваше имя.
 - [Когда Google отвечает с помощью ИИ, где окажется ваш сайт? AI Overviews и SEO](https://baghirovkhalil.com/ru/bloq/google-ai-overviews-seo): Google AI Overviews и AI Mode меняют поиск. Тест из 7 вопросов, структура текста и технические шаги, чтобы сайт стал источником в ответах ИИ.
 - [Видеореклама с ИИ: съёмка на телефон, аватары и генеративное видео](https://baghirovkhalil.com/ru/bloq/ai-video-reklam): Как делать видеорекламу с ИИ? Сравниваем съёмку на телефон, ИИ-аватары и генеративное видео: когда что работает, правила платформ и сценарий на 30 секунд.
 - [Воронка продаж в Битрикс24: путь лида шаг за шагом](https://baghirovkhalil.com/ru/bloq/bitrix24-satis-hunisi): Как построить воронку продаж в Битрикс24: лиды и сделки, стадии, подключение WhatsApp и Instagram, автоматизация роботами и отчёты.

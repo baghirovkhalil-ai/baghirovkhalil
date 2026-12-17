@@ -842,5 +842,172 @@
   ],
   "title": "Threads biznes üçün: mətnlə satmaq mümkündürmü?",
   "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-xaricde-biznes-reklami-olkeler",
+  "query": "world map travel planning",
+  "alt": [
+   "airport departure board",
+   "globe on desk",
+   "city skyline night"
+  ],
+  "title": "Xaricdə biznes reklamı: ölkə bələdçisi",
+  "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-diaspora-auditoriyasi-hedefleme",
+  "query": "crowd of people city street",
+  "alt": [
+   "people walking street",
+   "smartphone in hand",
+   "busy street people"
+  ],
+  "title": "Xaricdə azərbaycanlı müştəri necə tapılır",
+  "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-xaricde-azerbaycan-restorani-reklami",
+  "query": "kebab grill restaurant",
+  "alt": [
+   "restaurant food table",
+   "grilled meat skewers",
+   "bread bakery oven"
+  ],
+  "title": "Xaricdə Azərbaycan restoranı, marketi və karqosu üçün reklam",
+  "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-xaricde-yerli-musteri-cekmek",
+  "query": "small business shop owner",
+  "alt": [
+   "barber shop",
+   "storefront small business",
+   "shop owner counter"
+  ],
+  "title": "Xaricdə yerli müştəri cəlb etmək",
+  "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-uzaqdan-marketoloqla-islemek",
+  "query": "video call laptop meeting",
+  "alt": [
+   "remote work laptop",
+   "laptop coffee work",
+   "online meeting computer"
+  ],
+  "title": "Uzaqdan marketoloqla işləmək: ödəniş, hesablar, hesabat",
+  "eyebrow": "Bloq"
+ },
+ {
+  "name": "xidmet-xaricde-reklam",
+  "query": "airplane wing sky",
+  "alt": [
+   "airport terminal",
+   "world map",
+   "airplane flying"
+  ],
+  "title": "Xaricdə biznes reklamı: azərbaycanlı sahibkarlar üçün",
+  "eyebrow": "Xidmət",
+  "cover": false
+ },
+ {
+  "name": "dia-restoran",
+  "query": "restaurant dining table food",
+  "alt": [
+   "restaurant interior",
+   "food on table"
+  ],
+  "title": "",
+  "og": false
+ },
+ {
+  "name": "dia-market",
+  "query": "grocery store shelves",
+  "alt": [
+   "market produce",
+   "grocery shop"
+  ],
+  "title": "",
+  "og": false
+ },
+ {
+  "name": "dia-karqo",
+  "query": "cardboard boxes warehouse",
+  "alt": [
+   "parcel boxes",
+   "delivery boxes"
+  ],
+  "title": "",
+  "og": false
+ },
+ {
+  "name": "dia-turizm",
+  "query": "airport travel suitcase",
+  "alt": [
+   "airplane window",
+   "travel luggage"
+  ],
+  "title": "",
+  "og": false
+ },
+ {
+  "name": "dia-salon",
+  "query": "barber shop haircut",
+  "alt": [
+   "hair salon",
+   "hairdresser"
+  ],
+  "title": "",
+  "og": false
+ },
+ {
+  "name": "dia-tikinti",
+  "query": "construction worker renovation",
+  "alt": [
+   "house renovation",
+   "construction tools"
+  ],
+  "title": "",
+  "og": false
+ },
+ {
+  "name": "dia-avto",
+  "query": "car mechanic garage",
+  "alt": [
+   "auto repair",
+   "car engine repair"
+  ],
+  "title": "",
+  "og": false
+ },
+ {
+  "name": "dia-huquq",
+  "query": "office desk documents",
+  "alt": [
+   "lawyer office",
+   "paperwork desk"
+  ],
+  "title": "",
+  "og": false
+ },
+ {
+  "name": "dia-emlak",
+  "query": "apartment building exterior",
+  "alt": [
+   "house keys",
+   "modern apartment"
+  ],
+  "title": "",
+  "og": false
+ },
+ {
+  "name": "dia-kurs",
+  "query": "classroom students learning",
+  "alt": [
+   "children classroom",
+   "teacher class"
+  ],
+  "title": "",
+  "og": false
  }
 ]
