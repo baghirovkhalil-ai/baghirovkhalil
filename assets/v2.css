@@ -260,3 +260,5 @@ p{margin:0}
 /* mobile hero: text first in view */
 @media (max-width:900px){.hero-photo{width:min(58%,250px)}.fchip{font-size:12.5px;padding:7px 11px}.fchip.c3{display:none}.fchip.c1{left:-18%}.fchip.c2{right:-18%}.fchip.c4{right:-12%}}
 @media (prefers-reduced-motion:reduce){.hero-photo .orb,.fchip,.cta-glow{animation:none}.fb::before,.tl-line i,.tl-card,.tl-node{transition:none!important}.fb::before,.tl-line i{transform:none}.tl-card,.fb span,.fb em{opacity:1;transform:none}}
+.fb span{white-space:nowrap}.fb[style*="42%"]{--w:50%!important}
+.sec.sectors{padding-top:clamp(24px,4vw,56px)}
