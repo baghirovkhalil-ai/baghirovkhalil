@@ -44,7 +44,7 @@
 - [Marketinqdə Süni İntellekt](https://baghirovkhalil.com/kurslar/ai-marketinq-kursu): Pulsuz süni intellekt kursu: ChatGPT, Canva AI və digər alətlərlə marketinq kontentini sürətlə hazırlamağı öyrən. 24 dərs.
 - [Google Ads sıfırdan](https://baghirovkhalil.com/kurslar/google-ads-kursu): Google Ads kursu Azərbaycan dilində: açar söz araşdırması, axtarış kampaniyası, Performance Max, YouTube və GA4. 40 dərs.
 - [Meta Ads Pro](https://baghirovkhalil.com/kurslar/meta-ads-kursu): Meta Ads kursu: Facebook və Instagram reklamlarını sıfırdan peşəkar səviyyəyə qədər öyrən. Pixel, auditoriya, kreativ test. 36 dərs.
-- [SMM Menecer kursu](https://baghirovkhalil.com/kurslar/smm-kursu): SMM kursu onlayn: sıfırdan SMM menecer ol. Kontent plan, Reels, Canva dizayn, hesabat və ilk müştərini tapmaq. 48 dərs.
+- [SMM kursu: sıfırdan SMM menecer kursu onlayn](https://baghirovkhalil.com/kurslar/smm-kursu): SMM kursu onlayn: sıfırdan SMM menecer olun. Kontent plan, Reels çəkiliş və montaj, Canva dizayn, hesabat və ilk müştərini tapmaq. 5 modul, 48 dərs, 12 ay giriş, sertifikat.
 ## Pulsuz dərslər
 
 - [Google Search Console: saytı qoşmaq və səhifəni indeksə göndərmək](https://baghirovkhalil.com/dersler/search-console-qosmaq): Google Search Console-a saytı qoşun: Domain və ya URL prefix təsdiqi, sitemap göndərmək, URL Inspection ilə indeksləmə sorğusu və Pages hesabatı. Pulsuz dərs.
