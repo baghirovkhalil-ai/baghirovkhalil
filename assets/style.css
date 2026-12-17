@@ -1038,3 +1038,4 @@ h3,h4{letter-spacing:-.015em;line-height:1.2}
 @keyframes ctaf{to{transform:translate(-14px,-18px)}}
 .band::before{animation:ctaf 10s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.cta-band::after,.cta-band::before,.band::before{animation:none}}
+.xp::before{z-index:1}.xp li::before{z-index:2}
