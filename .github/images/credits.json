@@ -1,4 +1,20 @@
 {
+ "_rejected-bloq-demand-gen-kampaniyasi": {
+  "author": "Startup Stock Photos",
+  "desc": "Business Team",
+  "id": "0d52356f-cf5d-412b-b96d-6077720a6656",
+  "license": "CC0",
+  "page": "https://stocksnap.io/photo/business-team-Q1OSKR7D42",
+  "source": "stocksnap"
+ },
+ "_rejected-bloq-google-ai-overviews-seo": {
+  "author": "OwenBlacker",
+  "desc": "Biscuits on a laptop",
+  "id": "88280116-dbbb-41ce-8c1f-316600a3fa2a",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=41837825",
+  "source": "wikimedia"
+ },
  "bloq-ai-axtarisda-gorunmek": {
   "author": "Bango Renders",
   "desc": "Idea Brain",
@@ -63,14 +79,6 @@
   "page": "https://stocksnap.io/photo/architecture-buildings-S866QK4GXI",
   "source": "stocksnap"
  },
- "bloq-demand-gen-kampaniyasi": {
-  "author": "Startup Stock Photos",
-  "desc": "Business Team",
-  "id": "0d52356f-cf5d-412b-b96d-6077720a6656",
-  "license": "CC0",
-  "page": "https://stocksnap.io/photo/business-team-Q1OSKR7D42",
-  "source": "stocksnap"
- },
  "bloq-direktde-satis": {
   "author": "Burst",
   "desc": "Woman Holding",
@@ -94,14 +102,6 @@
   "license": "CC0",
   "page": "https://stocksnap.io/photo/team-meeting-VQXYE2ZEHC",
   "source": "stocksnap"
- },
- "bloq-google-ai-overviews-seo": {
-  "author": "OwenBlacker",
-  "desc": "Biscuits on a laptop",
-  "id": "88280116-dbbb-41ce-8c1f-316600a3fa2a",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/w/index.php?curid=41837825",
-  "source": "wikimedia"
  },
  "bloq-google-analytics-4": {
   "author": "Negative Space",

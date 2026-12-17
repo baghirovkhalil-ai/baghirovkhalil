@@ -97,9 +97,12 @@ def main():
         if not (need_ph or need_c):
             continue
         hit = photo = None
-        for q in [e['query']] + e.get('alt', []):
+        qs = [e['query']] + e.get('alt', [])
+        # əvvəl bütün sorğular üzrə yalnız StockSnap (keyfiyyətli müasir foto), sonra digər mənbələr
+        tries = [(q, {'source': 'stocksnap'}) for q in qs] + [(q, {}) for q in qs]
+        for q, extra in tries:
             try:
-                hit = search(q, used)
+                hit = _search(q, used, extra)
                 if hit:
                     photo = Image.open(io.BytesIO(get(hit['src']))); photo.load()
                     break
