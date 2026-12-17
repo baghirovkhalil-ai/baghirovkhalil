@@ -820,5 +820,27 @@
   ],
   "title": "Reklam atribusiyası: satışı hansı reklam gətirdi?",
   "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-google-tag-manager",
+  "query": "web developer code laptop",
+  "alt": [
+   "programming code screen",
+   "laptop code",
+   "computer screen code"
+  ],
+  "title": "Google Tag Manager: proqramçısız ölçmə sistemi qurmaq",
+  "eyebrow": "Bloq"
+ },
+ {
+  "name": "bloq-threads-biznes-ucun",
+  "query": "person typing on smartphone",
+  "alt": [
+   "smartphone in hand",
+   "social media phone",
+   "mobile phone texting"
+  ],
+  "title": "Threads biznes üçün: mətnlə satmaq mümkündürmü?",
+  "eyebrow": "Bloq"
  }
 ]
