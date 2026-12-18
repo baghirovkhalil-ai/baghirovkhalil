@@ -147,6 +147,7 @@
 - [Gözəllik salonları üçün reklam: boş saatları doldurmaq](https://baghirovkhalil.com/bloq/gozellik-salonu-reklami): Gözəllik salonu reklamı ilə həftə içi boş saatları doldurun: doluluq cədvəli, xidmət seçimi, Instagram mesaj reklamı, radius və rəqəmli hesablama.
 - [Google Search Console: biznes sahibi üçün sadə bələdçi](https://baghirovkhalil.com/bloq/google-search-console-istifadesi): Google Search Console necə istifadə olunur? Hansı hesabata baxmalı, rəqəmləri necə oxumalı və onlardan hansı qərarları çıxarmalı: həftəlik 15 dəqiqəlik plan.
 - [Google reklamı neçəyə başa gəlir? Klik qiymətini nə müəyyən edir](https://baghirovkhalil.com/bloq/google-reklami-qiymeti): Google reklam qiyməti necə yaranır: auksion, Ad Rank, keyfiyyət xalı və rəqabət. Klik qiymətini əvvəlcədən öyrənmək və büdcəni hesablamaq üçün addımlar.
+- [Google Ads nədir? Google reklamı necə verilir: addım-addım bələdçi (2026)](https://baghirovkhalil.com/bloq/google-ads-nedir): Google Ads nədir, necə işləyir və Google reklamı necə verilir? Kampaniya növləri, açar və mənfi sözlər, büdcə və Azərbaycan üçün addım-addım bələdçi.
 - [Google Ads hesabının auditi: 15 yoxlama ilə büdcəni yoxlayın](https://baghirovkhalil.com/bloq/google-ads-hesab-auditi): Google Ads audit: konversiya, məkan, şəbəkə, axtarış terminləri, mənfi sözlər, assetlər və büdcə üzrə 15 yoxlama. Boşa gedən pulu özünüz tapın.
 - [Direktdə satış: "qiymət?" sualına cavab skriptləri](https://baghirovkhalil.com/bloq/direktde-satis): Instagram direkt satış üçün "qiymət?" sualına hazır cavab skriptləri, "bahadır" və "fikirləşim" etirazına cavablar, cavab sürəti və ölçmə qaydası.
 - [CAC və LTV: bir müştəri sizə neçəyə başa gəlir və nə qədər qazandırır](https://baghirovkhalil.com/bloq/cac-ve-ltv): CAC nədir, LTV nədir və necə hesablanır: hansı xərclər daxildir, LTV:CAC nisbəti nə deməkdir. Gözəllik salonu, təmir və onlayn mağaza nümunələri ilə.
@@ -161,6 +162,7 @@
 - [Google Xəritəyə biznes necə əlavə olunur? Google Biznes Profili bələdçisi](https://baghirovkhalil.com/bloq/google-xeriteye-biznes-elave-etmek): Biznesinizi Google Xəritəyə necə əlavə etmək olar: Google Biznes Profilinin açılması, təsdiqi, kateqoriya, foto, rəylər və xəritədə yuxarı çıxmaq üçün 10 qayda.
 - [TikTok reklamı necə verilir? Azərbaycanda başlamaq üçün bələdçi](https://baghirovkhalil.com/bloq/tiktok-reklami-nece-verilir): TikTok reklamı necə verilir: Promote ilə TikTok Ads Manager fərqi, Spark Ads, lead forması, video qaydaları və TikTok-un kimə uyğun olduğu.
 - [Target reklam nədir? Targetoloq kimdir və qiyməti (2026)](https://baghirovkhalil.com/bloq/target-reklam-nedir): Target reklam nədir, necə işləyir və neçəyədir? Targetoloq kimdir, retarget, lookalike, Advantage+ və Azərbaycan bazarına uyğun praktik bələdçi.
+- [Target reklam qiyməti 2026: Bakıda Instagram reklamı neçəyədir?](https://baghirovkhalil.com/bloq/target-reklam-qiymeti): Target reklam neçəyədir? Reklam büdcəsi və xidmət haqqı, Bakıda açıq qiymətlər, büdcə hesablama nümunəsi, 50 manatlıq reklamın fərqi və qırmızı bayraqlar.
 - [ChatGPT reklamları nədir? Bizneslər üçün yeni kanal](https://baghirovkhalil.com/bloq/chatgpt-reklamlari): ChatGPT reklamları nədir, kim görür və Azərbaycandan necə başlamaq olar? Uyğun sahələr, GEO ilə pulsuz görünmə və ilk test planı.
 - [Google Ads yoxsa Meta Ads? Biznesiniz üçün hansı daha sərfəlidir](https://baghirovkhalil.com/bloq/google-ads-yoxsa-meta-ads): Google Ads yoxsa Meta Ads? Hansı sahəyə hansı uyğundur, büdcəni necə bölmək və 30 günlük test planı — Bakı bazarı üçün praktik müqayisə.
 - [Instagram-da izləyici necə artırılır: reklamsız 10 üsul](https://baghirovkhalil.com/bloq/instagram-izleyici-artirmaq): Instagram-da reklamsız və alınmış izləyicisiz real auditoriya toplamağın 10 üsulu: profil, Reels, Collab, yerli strategiya və satış.
@@ -179,6 +181,7 @@
 - [Süni intellektlə marketinq: işi 2 dəfə sürətləndirən 8 alət](https://baghirovkhalil.com/bloq/suni-intellekt-marketinq-aletleri): Süni intellektlə marketinq: mətn, dizayn, video, səs, analiz və avtomatlaşdırma üçün 8 alət kateqoriyası, prompt şablonu və səhvlər.
 
 ## English: marketing and advertising in Azerbaijan
+- [How Much Do Facebook and Instagram Ads Cost in Azerbaijan? (2026)](https://baghirovkhalil.com/en/bloq/target-reklam-qiymeti): What Meta ads really cost in Baku: ad budget vs management fee, publicly listed prices, a budget calculation, red flags and payment tips for 2026.
 - [Advertising for businesses in Azerbaijan: choose your industry](https://baghirovkhalil.com/en/reklam): Advertising for shops, salons, restaurants, clinics, construction, real estate, car rental, education, tourism, gyms and agriculture in Azerbaijan. What works for each.
 - [Digital marketing in Azerbaijan: a practical guide for foreign companies](https://baghirovkhalil.com/en/bloq/digital-marketing-azerbaijan): How digital marketing works in Azerbaijan: which channels people use, languages, payments, local search and how to launch ads in Baku without wasting budget.
 - [Google Ads in Azerbaijan: how to set up campaigns that bring leads](https://baghirovkhalil.com/en/bloq/google-ads-azerbaijan): How to run Google Ads in Azerbaijan: keywords in Azerbaijani, Russian and English, location settings, negative keywords, call and WhatsApp tracking.
@@ -204,6 +207,8 @@
 
 
 ## Русский: маркетинг и реклама в Азербайджане
+- [Сколько стоит таргет в Баку в 2026: цена рекламы в Instagram](https://baghirovkhalil.com/ru/bloq/target-reklam-qiymeti): Сколько стоит таргет в Баку: рекламный бюджет и оплата таргетолога, открытые цены, расчёт бюджета, реклама за 50 манат и тревожные сигналы.
+- [Что такое Google Ads и как запустить рекламу в Google: гайд (2026)](https://baghirovkhalil.com/ru/bloq/google-ads-nedir): Что такое Google Ads, как работает аукцион и как запустить рекламу в Google: типы кампаний, ключевые и минус-слова, бюджет и особенности Азербайджана.
 - [Реклама бизнеса за рубежом для азербайджанцев](https://baghirovkhalil.com/ru/xidmetler/xaricde-reklam): Реклама для азербайджанских предпринимателей в России, Казахстане, Грузии, Турции, Германии и ОАЭ: Meta, Google, TikTok, Яндекс. Аккаунт на ваше имя.
 - [Реклама в России для азербайджанского бизнеса: Яндекс, VK, маркировка](https://baghirovkhalil.com/ru/xidmetler/rusiyada-reklam): Законная реклама для азербайджанского бизнеса в России: Яндекс Директ, VK, 2ГИС, Авито. Маркировка рекламы (ERID), запрет рекламы в Instagram, штрафы. Общение на русском и азербайджанском.
 - [Реклама в Грузии для азербайджанского бизнеса: Марнеули, Тбилиси](https://baghirovkhalil.com/ru/xidmetler/gurcustanda-reklam): Реклама для азербайджанского бизнеса в Грузии: Facebook, Instagram, Google Карты, местные сайты объявлений. Марнеули, Болниси, Гардабани и Тбилиси, на азербайджанском, грузинском и русском.
@@ -229,8 +234,10 @@
 ## Türkçe: Azerbaycan'da pazarlama ve reklam
 - [Dijital pazarlama blogu](https://baghirovkhalil.com/tr/bloq): Dijital pazarlama blogu: Azerbaycan'da Meta ve Google reklamları, SEO, satış ve ajans seçimi üzerine pratik yazılar.
 - [Azerbaycan'da dijital pazarlama: yabancı şirketler için pratik rehber](https://baghirovkhalil.com/tr/bloq/digital-marketing-azerbaijan): Azerbaycan'da dijital pazarlama nasıl işler: kullanılan kanallar, diller, ödemeler, yerel arama ve bütçeyi boşa harcamadan Bakü'de reklama başlamak.
+- [Azerbaycan'a Online Satış: Türk Markaları için Pazarlama Rehberi](https://baghirovkhalil.com/tr/bloq/azerbaycana-satis-turk-markalari): Türk markaları için Azerbaycan'a online satış rehberi: işe yarayan reklam kanalları, Azerbaycan Türkçesi ve Rusça, manat fiyat, teslimat ve 30 günlük plan.
 - [Azerbaycan'da Facebook ve Instagram reklamları: mesaj ve satış getiren yol haritası](https://baghirovkhalil.com/tr/bloq/facebook-instagram-ads-azerbaijan): Azerbaycan'da Meta reklamları nasıl verilir: kampanya hedefleri, WhatsApp ve DM kampanyaları, Bakü'de hedefleme, iki dilde kreatifler ve ölçümleme.
 - [Azerbaycan'da Google Ads: talep getiren kampanyalar nasıl kurulur?](https://baghirovkhalil.com/tr/bloq/google-ads-azerbaijan): Azerbaycan'da Google Ads nasıl yürütülür: üç dilde anahtar kelimeler, konum ayarları, negatif kelimeler, arama ve WhatsApp takibi.
+- [Azerbaycan Türkçesi ile Reklam Metni: Türk Markalarının 7 Hatası](https://baghirovkhalil.com/tr/bloq/azerbaycan-turkcesi-reklam-metni): Türk markaları Azerbaycan reklamlarında hangi kelimeleri yanlış kullanıyor? Ücretsiz kargo, indirim, fiyat gibi kelimelerin karşılıkları ve kontrol listesi.
 - [Bakü'de dijital pazarlama ajansı veya freelancer nasıl seçilir?](https://baghirovkhalil.com/tr/bloq/hire-digital-marketing-agency-baku): Bakü'de ajansa veya freelancer'a ne sorulmalı: hesap sahipliği, raporlama, ölçümleme, sözleşme ve sonuçları talep ve satışla değerlendirmek.
 - [Ücretsiz pazarlama dersleri](https://baghirovkhalil.com/tr/dersler): Ücretsiz dijital pazarlama dersleri: Meta Pixel, hedef kitle, reklam metni, SEO, UTM ve ChatGPT komutları. Pratik ödevlerle, Azerbaycan dilinde.
 - [Projenizi konuşalım](https://baghirovkhalil.com/tr/elaqe): Khalil Baghirov ile iletişim: WhatsApp, e-posta, Instagram. Ücretsiz pazarlama denetimi ve hizmet teklifi için formu doldurun.
@@ -320,9 +327,3 @@
 - [YouTube Shorts für Unternehmen: lassen Sie Ihre Reels ein zweites Mal arbeiten](https://baghirovkhalil.com/de/bloq/youtube-shorts-biznes): So bringt YouTube Shorts einem Unternehmen Kunden: Kanal einrichten, Titel für die Suche, 30 Ideen, von Shorts zu langen Videos und typische Fehler.
 - [Google Tag Manager: Tracking ohne Entwickler einrichten](https://baghirovkhalil.com/de/bloq/google-tag-manager): GA4-, Meta-Pixel- und Google-Ads-Tags ohne Entwickler verwalten: Tags, Trigger, Variablen, WhatsApp-Klick-Tracking und Vorschaumodus in GTM.
 - [Threads für Unternehmen: kann man mit Text verkaufen?](https://baghirovkhalil.com/de/bloq/threads-biznes-ucun): So nutzen Unternehmen Threads: welche Beitragsformate funktionieren, wie Threads-Werbung läuft, die Verbindung zu Instagram und ein 4-Wochen-Startplan.
-
-
-
-
-
-
