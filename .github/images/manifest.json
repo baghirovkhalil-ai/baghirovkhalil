@@ -1009,5 +1009,55 @@
   ],
   "title": "",
   "og": false
+ },
+ {
+  "name": "olke-turkiye",
+  "query": "istanbul bosphorus city",
+  "alt": [
+   "istanbul city",
+   "istanbul street"
+  ],
+  "title": "Türkiyədə reklam: azərbaycanlı sahibkar üçün Meta və Google",
+  "eyebrow": "Xaricdə reklam"
+ },
+ {
+  "name": "olke-almaniya",
+  "query": "berlin street city",
+  "alt": [
+   "berlin city",
+   "germany city street"
+  ],
+  "title": "Almaniyada reklam: azərbaycanlı biznes üçün Google və Meta",
+  "eyebrow": "Xaricdə reklam"
+ },
+ {
+  "name": "olke-rusiya",
+  "query": "moscow city street",
+  "alt": [
+   "moscow street",
+   "moscow city"
+  ],
+  "title": "Rusiyada reklam: Yandex, VK və reklam markalanması",
+  "eyebrow": "Xaricdə reklam"
+ },
+ {
+  "name": "olke-gurcustan",
+  "query": "tbilisi old town",
+  "alt": [
+   "tbilisi city",
+   "georgia tbilisi"
+  ],
+  "title": "Gürcüstanda reklam: Marneuli, Tbilisi, Borçalı bizneslər üçün",
+  "eyebrow": "Xaricdə reklam"
+ },
+ {
+  "name": "olke-dubay",
+  "query": "dubai skyline",
+  "alt": [
+   "dubai city",
+   "dubai marina"
+  ],
+  "title": "Dubayda reklam: azərbaycanlı biznes, turizm və əmlak üçün",
+  "eyebrow": "Xaricdə reklam"
  }
 ]
