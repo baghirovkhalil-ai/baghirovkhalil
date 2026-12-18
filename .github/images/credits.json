@@ -1,4 +1,12 @@
 {
+ "_istifade-olunmur-olke-qazaxistan-1": {
+  "author": "Rudolph.A.Furtado",
+  "desc": "Traveller Rudolph.A.Furtado on Kok-Tobe mountain amusement park",
+  "id": "7771e420-0244-438a-acbd-ed41207bb94a",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=82761066",
+  "source": "wikimedia"
+ },
  "_rejected-bloq-demand-gen-kampaniyasi": {
   "author": "Startup Stock Photos",
   "desc": "Business Team",
@@ -759,6 +767,14 @@
   "page": "https://commons.wikimedia.org/w/index.php?curid=104949872",
   "source": "wikimedia"
  },
+ "olke-qazaxistan": {
+  "author": "Rok muncher",
+  "desc": "Almaty Skyline.11-7-25",
+  "id": "d57ef01b-4d04-4d4d-9f9f-66f4df9ed8d4",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=169684457",
+  "source": "wikimedia"
+ },
  "olke-rusiya": {
   "author": "Elena Yastrebova",
   "desc": "Yandex.Taxi on Moscow streets",
@@ -886,13 +902,5 @@
   "license": "CC0",
   "page": "https://stocksnap.io/photo/sunset-sky-EV0WQ57LE6",
   "source": "stocksnap"
- },
- "_istifade-olunmur-olke-qazaxistan-1": {
-  "author": "Rudolph.A.Furtado",
-  "desc": "Traveller Rudolph.A.Furtado on Kok-Tobe mountain amusement park",
-  "id": "7771e420-0244-438a-acbd-ed41207bb94a",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/w/index.php?curid=82761066",
-  "source": "wikimedia"
  }
 }
