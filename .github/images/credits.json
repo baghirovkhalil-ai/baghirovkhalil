@@ -759,14 +759,6 @@
   "page": "https://commons.wikimedia.org/w/index.php?curid=104949872",
   "source": "wikimedia"
  },
- "olke-qazaxistan": {
-  "author": "Rudolph.A.Furtado",
-  "desc": "Traveller Rudolph.A.Furtado on Kok-Tobe mountain amusement park",
-  "id": "7771e420-0244-438a-acbd-ed41207bb94a",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/w/index.php?curid=82761066",
-  "source": "wikimedia"
- },
  "olke-rusiya": {
   "author": "Elena Yastrebova",
   "desc": "Yandex.Taxi on Moscow streets",
@@ -894,5 +886,13 @@
   "license": "CC0",
   "page": "https://stocksnap.io/photo/sunset-sky-EV0WQ57LE6",
   "source": "stocksnap"
+ },
+ "_istifade-olunmur-olke-qazaxistan-1": {
+  "author": "Rudolph.A.Furtado",
+  "desc": "Traveller Rudolph.A.Furtado on Kok-Tobe mountain amusement park",
+  "id": "7771e420-0244-438a-acbd-ed41207bb94a",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=82761066",
+  "source": "wikimedia"
  }
 }
