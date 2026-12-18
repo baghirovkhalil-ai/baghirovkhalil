@@ -1062,3 +1062,4 @@ h3,h4{letter-spacing:-.015em;line-height:1.2}
 @keyframes scSheen{from{background-position:120% 0}to{background-position:-120% 0}}
 @media (max-width:560px){.prose .sale-cta .sc-btn,.prose .sale-cta .sc-wa{flex:1 1 100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.prose .sale-cta::before,.prose .sale-cta::after{animation:none}}
+.az-mark{font-size:.72em;opacity:.65;font-weight:600;letter-spacing:.02em}
