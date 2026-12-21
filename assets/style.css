@@ -1070,7 +1070,7 @@ a.btile:hover{border-color:var(--ink);transform:translateY(-2px)}
 .btile[hidden]{display:none}
 .bt-m{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--nar-soft);color:var(--nar-t);font:800 15px/1 var(--f-display);letter-spacing:-.02em}
 .bt-t{display:grid;min-width:0}
-.bt-t b{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-t b{font-size:15px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .bt-t small{font-size:12.5px;color:var(--muted);margin-top:2px}
 .bnote{margin-top:14px;font-size:14px;color:var(--muted)}
 .bempty{margin-top:14px;color:var(--muted)}
