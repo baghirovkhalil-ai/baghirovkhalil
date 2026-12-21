@@ -1075,3 +1075,21 @@ a.btile:hover{border-color:var(--ink);transform:translateY(-2px)}
 .bnote{margin-top:14px;font-size:14px;color:var(--muted)}
 .bempty{margin-top:14px;color:var(--muted)}
 @media (max-width:640px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.btile{padding:10px;gap:9px}.bt-m{width:34px;height:34px;border-radius:10px;font-size:13px}.bt-t b{font-size:14px}}
+/* neticeler (portfolio) */
+.resg{align-items:start}
+.resc{padding:22px;display:grid;gap:16px}
+.resc-h h3{font-size:22px;margin:8px 0 6px}
+.resc-h p{color:var(--muted);font-size:15px;margin:0}
+.resc-k{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:var(--nar-soft)}
+.resc-k b{font:800 clamp(28px,3vw,36px)/1 var(--f-display);letter-spacing:-.03em;color:var(--nar-t)}
+.resc-k small{font-size:14px;color:var(--ink)}
+.rs{list-style:none;margin:0;padding:0;display:grid}
+.rs li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:10px 0;border-top:1px solid var(--line)}
+.rs li em{font-style:normal;font-weight:600;font-size:14px;flex:1 1 100%}
+.rs span{display:inline-flex;align-items:baseline;gap:5px;min-width:96px}
+.rs b{font:700 17px var(--f-display);letter-spacing:-.01em}
+.rs small{font-size:13px;color:var(--muted)}
+.resc-p{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--nar-t);font-weight:600;font-size:14.5px}
+.resc-p img{width:64px;height:88px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line)}
+@media (max-width:900px){.resg.g2{grid-template-columns:1fr}}
+@media (max-width:640px){.resc{padding:18px}.rs span{min-width:0}.rs li{gap:4px 14px}}
