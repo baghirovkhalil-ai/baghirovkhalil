@@ -88,6 +88,8 @@
 - [TikTok Pixel və Events API: nəticəni ölçmək](https://baghirovkhalil.com/dersler/tiktok-pixel): TikTok Pixel və Events API: sayta quraşdırma, Tag Manager ilə qurulum, əsas hadisələr (ViewContent, SubmitForm, CompletePayment), test və tez-tez edilən səhvlər.
 ## Bloq: praktik bələdçilər
 
+- [Sayt yaratmaq: pulsuz və pullu 5 yol, addım-addım](https://baghirovkhalil.com/bloq/sayt-yaratmaq): Necə sayt yaratmaq olar? Google Sites, konstruktor, WordPress, HTML və süni intellekt ilə 5 yolun müqayisəsi, domen və hostinq seçimi, 7 addımlıq plan.
+- [Marketinq ixtisası: keçid balı, maaşı və iş imkanları](https://baghirovkhalil.com/bloq/marketinq-ixtisasi): Marketinq ixtisası nədir, hansı universitetlərdə var, 2026 keçid balları və maaşı nə qədərdir? Diplom, kollec və kurs müqayisəsi, tələbəyə 4 illik plan.
 - [Marketinq nədir: növləri, 4P modeli və sadə nümunələr](https://baghirovkhalil.com/bloq/marketinq-nedir): Marketinq nədir, satışdan və reklamdan nə ilə fərqlənir? Marketinqin növləri, 4P modeli, kiçik biznes üçün addımlar və Azərbaycan bazarından sadə nümunələr.
 - [Marketoloq kimdir, nə iş görür və bu peşəyə necə başlamaq olar?](https://baghirovkhalil.com/bloq/marketoloq-kimdir): Marketoloq kimdir, gündəlik nə iş görür, SMM menecer və targetoloqdan fərqi nədir? Lazım olan bacarıqlar, 90 günlük başlanğıc planı və işə götürərkən suallar.
 - [Onlayn mağaza açmaq: sıfırdan ilk satışa 9 addım](https://baghirovkhalil.com/bloq/onlayn-magaza-acmaq): Onlayn mağaza açmaq üçün nə lazımdır? Məhsul seçimi, Instagram yoxsa sayt, ödəniş, çatdırılma, xərclər və ilk satışı gətirən reklam: 9 addımlıq plan.
