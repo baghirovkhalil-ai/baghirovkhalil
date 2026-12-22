@@ -324,3 +324,4 @@ p{margin:0}
 @media (max-width:900px){.hero-photo{margin-top:44px}.hero-photo .orb{inset:-19% auto auto 50%}}
 @media (max-width:480px){.res-b{gap:5px}.res-b b{font-size:11px;letter-spacing:-.03em}}
 .svc.cta p{color:#fff}.svc.cta .tag{background:rgba(120,8,24,.38)}
+.res-r p{color:#fff}.res-r .res-t{background:rgba(120,8,24,.38)}
