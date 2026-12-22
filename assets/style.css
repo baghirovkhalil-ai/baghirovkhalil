@@ -1111,7 +1111,7 @@ main:has(>.page-hero)::after{content:"";position:absolute;z-index:-1;top:-34px;r
 .lpath .tr-head{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:0 20px}
 .lpath .tr-head>*{grid-column:1}
 .lpath .tr-head::after{content:"";grid-column:2;grid-row:1/span 4;align-self:start;aspect-ratio:16/11;border-radius:14px;background:#EEF1F6 center/cover no-repeat}
-#yol-meta .tr-head::after{background-image:url(img/ph/kurs-meta-ads-kursu.webp)}#yol-google .tr-head::after{background-image:url(img/ph/bloq-google-xeriteye-biznes-elave-etmek.webp)}#yol-tiktok .tr-head::after{background-image:url(img/ph/bloq-tiktok-reklami-nece-verilir.webp)}#yol-seo .tr-head::after{background-image:url(img/svc/seo.webp)}#yol-smm .tr-head::after{background-image:url(img/svc/smm.webp)}
+#yol-meta .tr-head::after{background-image:url(img/ph/instagram-lenti-telefonda.webp)}#yol-google .tr-head::after{background-image:url(img/ph/google-axtaris-sehifesi.webp)}#yol-tiktok .tr-head::after{background-image:url(img/ph/tiktok-telefonda.webp)}#yol-seo .tr-head::after{background-image:url(img/svc/seo.webp)}#yol-smm .tr-head::after{background-image:url(img/svc/smm.webp)}
 .lpath h3{font-size:24px}
 .lpath .tr-list{flex:1}
 .tr-list a{padding:11px 0;font-size:15.5px;transition:color .2s}
