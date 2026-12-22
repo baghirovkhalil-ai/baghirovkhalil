@@ -35,7 +35,7 @@
 
   // header
   var hdr = $('.hdr');
-  function onScroll() { if (hdr) hdr.classList.toggle('scrolled', scrollY > 8); }
+  function onScroll() { if (hdr) hdr.classList.toggle('scrolled', scrollY > 8); d.documentElement.classList.toggle('at-top', scrollY < 420); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // mega menu
