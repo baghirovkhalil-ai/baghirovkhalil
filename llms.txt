@@ -52,7 +52,7 @@
 
 - [Marketinqdə Süni İntellekt](https://baghirovkhalil.com/kurslar/ai-marketinq-kursu): Pulsuz süni intellekt kursu: ChatGPT, Canva AI və digər alətlərlə marketinq kontentini sürətlə hazırlamağı öyrən. 24 dərs.
 - [Google Ads sıfırdan](https://baghirovkhalil.com/kurslar/google-ads-kursu): Google Ads kursu Azərbaycan dilində: açar söz araşdırması, axtarış kampaniyası, Performance Max, YouTube və GA4. 40 dərs.
-- [Meta Ads Pro](https://baghirovkhalil.com/kurslar/meta-ads-kursu): Meta Ads kursu: Facebook və Instagram reklamlarını sıfırdan peşəkar səviyyəyə qədər öyrən. Pixel, auditoriya, kreativ test. 36 dərs.
+- [Meta Ads Pro](https://baghirovkhalil.com/kurslar/meta-ads-kursu): Meta Ads kursu: Facebook və Instagram reklamlarını sıfırdan peşəkar səviyyəyə qədər öyrənin. Pixel, auditoriya, kreativ test. 36 dərs.
 - [SMM kursu: sıfırdan SMM menecer kursu onlayn](https://baghirovkhalil.com/kurslar/smm-kursu): SMM kursu onlayn: sıfırdan SMM menecer olun. Kontent plan, Reels çəkiliş və montaj, Canva dizayn, hesabat və ilk müştərini tapmaq. 5 modul, 48 dərs, 12 ay giriş, sertifikat.
 ## Pulsuz dərslər
 
@@ -65,7 +65,7 @@
 - [AI ilə reklam vizualı: Canva və şəkil generatorları](https://baghirovkhalil.com/dersler/ai-ile-reklam-vizuali): AI ilə reklam vizualı: Canva-da fon silmə və ölçülər, şəkil generatoru üçün prompt şablonu, Meta-nın AI etiketi və müəllif hüququ riskləri. Pulsuz dərs.
 - [Açar söz araşdırması: müştərinizin axtardığı sözləri tapın](https://baghirovkhalil.com/dersler/acar-soz-arasdirmasi): Açar söz araşdırmasını addım-addım öyrənin: axtarış niyyəti, Google təklifləri, Keyword Planner, rəqiblər və hazır qruplaşdırma şablonu. Pulsuz dərs.
 - [Marketoloq üçün ChatGPT promptları](https://baghirovkhalil.com/dersler/chatgpt-prompt-marketinq): ChatGPT marketinq promptları: 5 hissəli formul, biznes kartı, kontent planı, Reels ssenarisi, reklam mətni və DM cavabı üçün hazır şablonlar. Pulsuz dərs.
-- [CTR, CPC, CPM: reklam göstəricilərini oxumağı öyrən](https://baghirovkhalil.com/dersler/ctr-cpc-cpm): CTR, CPC, CPM, CPL və ROAS nədir? Reklam göstəricilərini oxumağı, normal rəqəmləri və problemin harada olduğunu tapmağı öyrədən pulsuz dərs.
+- [CTR, CPC, CPM: reklam göstəricilərini oxumaq](https://baghirovkhalil.com/dersler/ctr-cpc-cpm): CTR, CPC, CPM, CPL və ROAS nədir? Reklam göstəricilərini oxumağı, normal rəqəmləri və problemin harada olduğunu tapmağı öyrədən pulsuz dərs.
 - [Hədəf auditoriyanı necə müəyyənləşdirməli?](https://baghirovkhalil.com/dersler/hedef-auditoriya): Hədəf auditoriyanı müəyyən edin: müştəri portreti şablonu, real satış məlumatı, Meta-da məkan, maraq və Advantage+ auditoriya ayarları. Pulsuz dərs.
 - [Instagram profil optimizasiyası: bio, highlight və link](https://baghirovkhalil.com/dersler/instagram-bio): Instagram bio formulu, ad sahəsində açar söz, 5 link, highlight və bərkidilmiş postlar: profili müraciət gətirən vitrinə çevirin. Pulsuz dərs.
 - [Meta Pixel nədir və necə quraşdırılır?](https://baghirovkhalil.com/dersler/meta-pixel-nedir): Meta Pixel nədir, Events Manager-də necə yaradılır və sayta necə qoşulur: hadisə planı, Lead və Purchase, test və tipik səhvlər. Pulsuz dərs.

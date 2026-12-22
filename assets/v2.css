@@ -262,3 +262,64 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.hero-photo .orb,.fchip,.cta-glow{animation:none}.fb::before,.tl-line i,.tl-card,.tl-node{transition:none!important}.fb::before,.tl-line i{transform:none}.tl-card,.fb span,.fb em{opacity:1;transform:none}}
 .fb span{white-space:nowrap}.fb[style*="42%"]{--w:50%!important}
 .sec.sectors{padding-top:clamp(24px,4vw,56px)}
+
+/* ===== v8: buta, illüstrasiyalar, nəticələr ===== */
+.sec{padding-block:clamp(56px,7.4vw,104px)}
+.kicker{margin-bottom:14px}
+.role{margin-top:22px;font-size:17px;font-weight:600;color:var(--nar)}
+.hero h1{margin-top:8px}
+/* hero: Xəlilin arxasında böyük buta */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(760px 520px at 78% 40%,#FDECEE,transparent 70%)}
+.hero{isolation:isolate}
+.hero-photo .orb{inset:-23% auto auto 50%;width:67%;aspect-ratio:76/116;margin-left:-28%;border-radius:0;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='15 1 76 116'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23F0475D'/%3E%3Cstop offset='.55' stop-color='%23D51D35'/%3E%3Cstop offset='1' stop-color='%23B5152A'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M56 116C33 116 16 99 16 78c0-17 10-30 25-36 10-4 15-12 13-21-2-8-10-12-17-9 8-10 26-11 38 1 15 15 18 41 11 64-5 22-17 38-30 39z'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 90%;animation:buta 11s ease-in-out infinite alternate}
+@keyframes buta{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg) translateY(-6px)}}
+/* xidmətlər: illüstrasiyalı kartlar */
+.bento{grid-auto-rows:minmax(290px,auto)}
+.svc{justify-content:flex-start;min-height:290px;transition:transform .4s var(--ease),box-shadow .4s}
+.svc::before{display:none}
+.svc:hover{transform:translateY(-5px);box-shadow:0 26px 50px -28px rgba(15,22,38,.55)}
+.svc img{position:static;flex:1 1 0;min-height:0;height:0;object-fit:cover;object-position:center}
+.svc:hover img{transform:scale(1.035)}
+.svc .in{position:relative;padding:16px 22px 22px}
+.svc h3{font-size:20px}.svc p{font-size:15px}
+.svc.nv{background:#0F1626}.svc.lt{background:#EEF1F6;color:var(--ink)}.svc.pk{background:#FBE3E6;color:var(--ink)}
+.svc.lt h3,.svc.pk h3{color:var(--ink)}.svc.lt p,.svc.pk p{color:#4C5366}
+.svc .go{top:auto;bottom:20px;right:20px;width:38px;height:38px;background:rgba(255,255,255,.12);backdrop-filter:none;z-index:1}
+.svc.lt .go,.svc.pk .go{background:#fff;color:var(--ink)}
+.svc:hover .go{background:var(--nar);color:#fff}
+.svc:not(.cta) .in{padding-right:72px}
+.svc.cta .go{top:18px;bottom:auto;background:rgba(255,255,255,.18)}.svc.cta:hover .go{background:#fff;color:var(--nar)}
+@media (max-width:1100px){.svc.big{min-height:380px}}
+@media (max-width:600px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:12px}.svc{min-height:0;border-radius:20px}.svc.big,.svc.wide{grid-column:1/-1;min-height:0}.svc img{flex:none;height:auto;aspect-ratio:16/10}.svc .in,.svc:not(.cta) .in{padding:12px 14px 16px}.svc h3{font-size:16.5px}.svc p{font-size:13.5px;line-height:1.4;margin-top:4px}.svc.big h3,.svc.wide h3{font-size:21px}.svc.big p,.svc.wide p{font-size:15px;padding-right:48px}.svc:not(.big):not(.wide) .go{display:none}.svc.cta .go{display:none}.svc.big .go,.svc.wide .go{bottom:16px;right:14px}.svc.cta .in{justify-content:flex-end}.svc.cta h3{margin-top:0}}
+/* nəticələr */
+.res{padding-top:0}
+.res-g{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+.res-c{border-radius:var(--r-l);padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column}
+.res-t{align-self:flex-start;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14)}
+.res-m{grid-row:span 2;background:var(--navy);color:#fff;background-image:radial-gradient(620px 360px at 100% 0,rgba(213,29,53,.34),transparent 70%)}
+.res-m h3{font-size:clamp(23px,2.3vw,30px);margin-top:16px}.res-m .res-h p{margin-top:6px;color:#A9B0C2}
+.res-b{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(6px,1vw,14px);align-items:end;height:clamp(190px,20vw,250px);border-bottom:1px solid rgba(255,255,255,.16)}
+.res-b li{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%}
+.res-b b{font-size:clamp(12px,1.1vw,15px);font-weight:600;font-variant-numeric:tabular-nums}
+.res-b i{flex:none;width:100%;max-width:54px;height:calc((100% - 32px)*var(--v));border-radius:8px 8px 0 0;background:linear-gradient(180deg,#F0475D,#D51D35);transform-origin:bottom}
+.js .res-m i{transform:scaleY(0);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*70ms + .2s)}.js .res-m.in i{transform:none}
+.res-s{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 0}
+.res-s div{display:flex;flex-direction:column-reverse}.res-s dt{font-size:14px;color:#A9B0C2}.res-s dd{margin:0;font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.03em}
+.res-r{background:var(--nar);color:#fff}.res-l{background:#EEF1F6}.res-l .res-t{background:#fff}
+.res-r strong,.res-l strong{font-size:clamp(50px,5.4vw,76px);line-height:1;letter-spacing:-.05em;margin-top:auto;padding-top:26px}
+.res-r b,.res-l b{font-size:18px;font-weight:600;margin-top:8px}
+.res-r p{margin-top:4px;font-size:15px;color:rgba(255,255,255,.88)}.res-l p{margin-top:4px;font-size:15px;color:#4C5366}
+.res-n{margin-top:16px;font-size:14px;color:var(--slate)}
+@media (max-width:900px){.res-g{grid-template-columns:1fr 1fr}.res-m{grid-column:1/-1;grid-row:auto}}
+@media (max-width:560px){.res-g{grid-template-columns:minmax(0,1fr);gap:12px}.res-b{height:180px}}
+@media (prefers-reduced-motion:reduce){.js .res-m i{transform:none}.hero-photo .orb{animation:none}}
+/* satış sistemi: boş künc qalmasın */
+.why{align-items:stretch}.why .points{grid-auto-rows:1fr}
+.why .pt{display:flex;flex-direction:column}.why .pt h3{margin-top:auto;padding-top:24px}
+.fnl{max-width:none}
+.case .ph{transition:box-shadow .4s}.case:hover .ph{box-shadow:0 24px 44px -26px rgba(15,22,38,.5)}
+.sc img{filter:saturate(1.05) contrast(1.03)}
+.faq details{transition:background .2s;border-radius:0}.faq summary:hover{color:var(--nar)}
+.svc.wide img{object-position:center 12%}
+@media (max-width:900px){.hero-photo{margin-top:44px}.hero-photo .orb{inset:-19% auto auto 50%}}
+@media (max-width:480px){.res-b{gap:5px}.res-b b{font-size:11px;letter-spacing:-.03em}}

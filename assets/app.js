@@ -48,16 +48,19 @@
   $$('[data-copy-url]').forEach(function (b) { b.addEventListener('click', function () { copy(b.getAttribute('data-copy-url'), T.link); }); });
 
   // filters (blog, portfolio, lessons)
+  // "acar soz" yazanda da "Açar söz" tapılsın
+  function norm(x) { return String(x).replace(/[İIı]/g, 'i').toLowerCase().replace(/ə/g, 'e').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   $$('[data-filter-group]').forEach(function (g) {
     var target = $(g.getAttribute('data-filter-group'));
     var items = $$('[data-cat]', target);
     var search = $('input[type=search]', g);
     var empty = $('[data-empty]', target.parentNode);
     var cat = 'all';
+    items.forEach(function (it) { it._n = norm(it.textContent); });
     function apply() {
-      var q = (search && search.value || '').toLowerCase().trim(), shown = 0;
+      var q = norm(search && search.value || '').trim().split(/\s+/), shown = 0;
       items.forEach(function (it) {
-        var ok = (cat === 'all' || it.getAttribute('data-cat') === cat) && (!q || it.textContent.toLowerCase().indexOf(q) > -1);
+        var ok = (cat === 'all' || it.getAttribute('data-cat') === cat) && q.every(function (w) { return !w || it._n.indexOf(w) > -1; });
         it.hidden = !ok; if (ok) shown++;
       });
       if (empty) empty.hidden = shown > 0;

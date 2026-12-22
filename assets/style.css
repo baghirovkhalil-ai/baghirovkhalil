@@ -1093,3 +1093,53 @@ a.btile:hover{border-color:var(--ink);transform:translateY(-2px)}
 .resc-p img{width:64px;height:88px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line)}
 @media (max-width:900px){.resg.g2{grid-template-columns:1fr}}
 @media (max-width:640px){.resc{padding:18px}.rs span{min-width:0}.rs li{gap:4px 14px}}
+
+/* ===== v20261222: naviqasiya yolu, dərslər, buta ===== */
+body .hdr .wrap,body .ftr .wrap{padding-inline:0;width:min(100% - 40px,calc(var(--max) - 40px))}
+.author-line img{flex:none}
+.crumbs{padding-top:20px;font-size:14px;line-height:1.4}
+.crumbs a{padding-block:4px}.crumbs [aria-current]{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(52ch,100%)}
+.crumbs+.page-hero,.crumbs+article .article-hero,.crumbs+.detail-hero{padding-top:18px}
+/* bölmə başlıqlarının arxasında buta xətti */
+main{position:relative;isolation:isolate}
+main:has(>.page-hero)::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:min(560px,70vh);background:radial-gradient(820px 460px at 88% 0,var(--nar-soft),transparent 72%)}
+main:has(>.page-hero)::after{content:"";position:absolute;z-index:-1;top:-34px;right:max(12px,calc((100vw - var(--max))/2 + 20px));width:270px;height:410px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='12 -2 82 122' fill='none' stroke='%23D51D35'%3E%3Cpath stroke-width='1' d='M56 116C33 116 16 99 16 78c0-17 10-30 25-36 10-4 15-12 13-21-2-8-10-12-17-9 8-10 26-11 38 1 15 15 18 41 11 64-5 22-17 38-30 39z'/%3E%3Cpath stroke-width='1.4' transform='translate(14.500 25) scale(.74)' d='M56 116C33 116 16 99 16 78c0-17 10-30 25-36 10-4 15-12 13-21-2-8-10-12-17-9 8-10 26-11 38 1 15 15 18 41 11 64-5 22-17 38-30 39z'/%3E%3Cpath fill='%23D51D35' stroke='none' transform='translate(29.500 53) scale(.46)' d='M56 116C33 116 16 99 16 78c0-17 10-30 25-36 10-4 15-12 13-21-2-8-10-12-17-9 8-10 26-11 38 1 15 15 18 41 11 64-5 22-17 38-30 39z'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.5;pointer-events:none}
+@media (max-width:900px){main:has(>.page-hero)::after{width:92px;height:140px;top:10px;right:12px;opacity:.2}}
+/* dərslər: yollar */
+.tracks{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.lpath{position:relative;padding:26px;gap:18px;border-radius:var(--r-l)}
+.lpath .tr-head{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:0 20px}
+.lpath .tr-head>*{grid-column:1}
+.lpath .tr-head::after{content:"";grid-column:2;grid-row:1/span 4;align-self:start;aspect-ratio:16/11;border-radius:14px;background:#EEF1F6 center/cover no-repeat}
+#yol-meta .tr-head::after{background-image:url(img/svc/meta.svg)}#yol-google .tr-head::after{background-image:url(img/svc/google-ads.svg)}#yol-tiktok .tr-head::after{background-image:url(img/svc/tiktok.svg)}#yol-seo .tr-head::after{background-image:url(img/svc/seo.svg)}#yol-smm .tr-head::after{background-image:url(img/svc/smm.svg)}
+.lpath h3{font-size:24px}
+.lpath .tr-list{flex:1}
+.tr-list a{padding:11px 0;font-size:15.5px;transition:color .2s}
+.lpath>.tr-go,.lpath>.btn{align-self:auto;margin:0;min-height:50px}
+.lpath:has(>.tr-go){display:grid;grid-template-columns:auto auto 1fr;grid-template-rows:auto 1fr auto;align-items:center;gap:18px 12px}
+.lpath>.tr-head,.lpath>.tr-list{grid-column:1/-1}.lpath>.tr-list{align-self:start;width:100%}
+.lpath>.tr-ck{justify-self:end;text-align:right}
+@media (min-width:1001px){#yol-meta{grid-column:1/-1}#yol-meta .tr-head{grid-template-columns:minmax(0,1fr) 240px}#yol-meta .tr-list{columns:2;column-gap:44px;border-top:0}#yol-meta .tr-list li{break-inside:avoid;border-bottom:0;border-top:1px solid var(--line)}}
+@media (max-width:1000px){.tracks{grid-template-columns:1fr}}
+@media (max-width:640px){.lpath{padding:20px 18px}.lpath .tr-head{grid-template-columns:1fr}.lpath .tr-head::after{grid-column:1;grid-row:1;aspect-ratio:16/9;margin-bottom:16px}.lpath:has(>.tr-go){grid-template-columns:1fr 1fr}.lpath>.tr-go,.lpath>.btn{white-space:normal;padding-inline:12px;text-align:center}.lpath>.tr-ck{grid-column:1/-1;justify-self:start;text-align:left}}
+/* dərslər: siyahı */
+#lesson-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:860px){#lesson-list{grid-template-columns:1fr}}
+.lesson-row{transition:border-color .2s,transform .3s var(--ease),box-shadow .3s}
+.lesson-row:hover{border-color:var(--nar);transform:translateY(-2px);box-shadow:var(--sh)}
+.lesson-row .n{transition:background .25s,color .25s}.lesson-row:hover .n{background:var(--nar);color:#fff}
+/* dərs səhifəsi: başlıq */
+@media (min-width:1001px){.article-hero:has(.ah-ill){display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:56px;align-items:start}.article-hero:has(.ah-ill)>*{grid-column:1;justify-self:start}.article-hero .ah-ill{grid-column:2;grid-row:1/span 6;align-self:center;width:100%;height:auto;border-radius:var(--r-l)}.article-hero:has(.ah-ill) h1{font-size:clamp(32px,4vw,52px)}}
+@media (max-width:1000px){.article-hero .ah-ill{width:100%;height:auto;border-radius:18px;margin-top:20px}}
+/* oxu rahatlığı */
+.prose li:has(>input){list-style:none}
+.prose .tbl{box-shadow:inset -14px 0 14px -14px rgba(18,26,47,.18)}
+.prose .tbl th:first-child,.prose .tbl td:first-child{font-weight:600}
+.task h2+ol{margin-top:14px}
+.svc.pc .pc-img{background:#EEF1F6}
+@media (max-width:560px){.lesson-row .meta>span:nth-child(2){display:none}}
+.svc.pc .pc-img+.ic{display:none}
+.svc.pc-cta .arr{color:var(--nar)}
+.nb{white-space:nowrap}
+.lpath .tr-quiz{margin:0}
+@media (max-width:640px){.lpath .tr-quiz,.lpath .tr-quiz .btn{width:100%}}
