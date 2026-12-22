@@ -1,0 +1,18 @@
+name: Foto secimi (muveqqeti)
+on:
+  push:
+    branches: [foto-secim]
+    paths: ['.github/foto/**']
+permissions:
+  contents: write
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow==11.0.0
+      - run: if [ -f .github/foto/final.py ]; then python .github/foto/final.py; else python .github/foto/sheet.py; fi
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .github/foto && git commit -m "foto [skip ci]" && git push origin HEAD:foto-secim
