@@ -1157,3 +1157,6 @@ thead td{background:var(--sunk)}
 #brand-list::-webkit-scrollbar,#case-list::-webkit-scrollbar{display:none}#brand-list>*,#case-list>*{scroll-snap-align:center}
 }
 .case .hd{flex-wrap:wrap}
+/* kontekst linkləri */
+.prose .ctx{margin-top:28px;padding:16px 18px;border-left:3px solid var(--nar);background:var(--sunk);border-radius:0 12px 12px 0;font-size:16px}
+@media (max-width:640px){.tbl table{min-width:0}.tbl td,.tbl th{white-space:normal!important;padding:11px 12px;font-size:15px;overflow-wrap:break-word}.tbl tr>:first-child{min-width:92px}}
