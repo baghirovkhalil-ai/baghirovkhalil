@@ -41,6 +41,7 @@
 - [Onlayn mağaza üçün reklam](https://baghirovkhalil.com/reklam/onlayn-magaza): Saytı, Instagram səhifəsi və ya marketplace-də mağazası olan bizneslər üçün satış və ROAS üzrə reklam. Kanallar, reklam ideyaları, hazırlıq siyahısı və pulsuz audit.
 - [Mağaza və butiklər üçün reklam](https://baghirovkhalil.com/reklam/magaza): Geyim, ayaqqabı, aksesuar və hədiyyə mağazaları üçün Instagram, TikTok və Google-da satış gətirən reklam.
 - [Kurs mərkəzi və təhsil üçün reklam](https://baghirovkhalil.com/reklam/kurs-merkezi): Dil, IT, hazırlıq, uşaq inkişafı və peşə kursları üçün qeydiyyat və sınaq dərsi gətirən reklam. Kanallar, reklam ideyaları, hazırlıq siyahısı və pulsuz audit.
+- [Onlayn müəllim və kurslar üçün reklam](https://baghirovkhalil.com/reklam/onlayn-muellim): Onlayn müəllimlər və kurslar üçün reklam: sayt, Instagram və valideynə yönəlmiş kampaniya bir sistemdə. 30 günlük iş planı, hazırlıq siyahısı, pulsuz audit.
 - [Klinika və stomatologiya üçün reklam](https://baghirovkhalil.com/reklam/klinika): Stomatologiya, estetik və tibbi klinikalar üçün qəbula yazılış gətirən, qaydalara uyğun reklam. Kanallar, reklam ideyaları, hazırlıq siyahısı və pulsuz audit.
 - [Kənd təsərrüfatı şirkəti üçün reklam](https://baghirovkhalil.com/reklam/kend-teserrufati): Toxum, gübrə, texnika, suvarma sistemləri və ferma məhsulları satan şirkətlər üçün regionlara reklam. Kanallar, reklam ideyaları, hazırlıq siyahısı və pulsuz audit.
 - [Gözəllik salonu üçün reklam](https://baghirovkhalil.com/reklam/gozellik-salonu): Kirpik, manikür, saç, kosmetologiya və SPA xidmətləri üçün qeydiyyat gətirən reklam. Kanallar, reklam ideyaları, hazırlıq siyahısı və pulsuz audit.
@@ -88,6 +89,7 @@
 - [TikTok Pixel və Events API: nəticəni ölçmək](https://baghirovkhalil.com/dersler/tiktok-pixel): TikTok Pixel və Events API: sayta quraşdırma, Tag Manager ilə qurulum, əsas hadisələr (ViewContent, SubmitForm, CompletePayment), test və tez-tez edilən səhvlər.
 ## Bloq: praktik bələdçilər
 
+- [Onlayn dərs keçmək: hansı proqram lazımdır və tələbəni necə tapmalı?](https://baghirovkhalil.com/bloq/onlayn-ders-kecmek): Onlayn dərs keçmək üçün proqramlar: Zoom, Google Meet və Teams-in pulsuz limitləri, lazım olan avadanlıq, dərs qiymətinin hesablanması və ilk 10 tələbə planı.
 - [Sayt yaratmaq: pulsuz və pullu 5 yol, addım-addım](https://baghirovkhalil.com/bloq/sayt-yaratmaq): Necə sayt yaratmaq olar? Google Sites, konstruktor, WordPress, HTML və süni intellekt ilə 5 yolun müqayisəsi, domen və hostinq seçimi, 7 addımlıq plan.
 - [Marketinq ixtisası: keçid balı, maaşı və iş imkanları](https://baghirovkhalil.com/bloq/marketinq-ixtisasi): Marketinq ixtisası nədir, hansı universitetlərdə var, 2026 keçid balları və maaşı nə qədərdir? Diplom, kollec və kurs müqayisəsi, tələbəyə 4 illik plan.
 - [Marketinq nədir: növləri, 4P modeli və sadə nümunələr](https://baghirovkhalil.com/bloq/marketinq-nedir): Marketinq nədir, satışdan və reklamdan nə ilə fərqlənir? Marketinqin növləri, 4P modeli, kiçik biznes üçün addımlar və Azərbaycan bazarından sadə nümunələr.
