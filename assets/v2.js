@@ -268,4 +268,24 @@
     e.preventDefault(); e.stopPropagation();
     courseDialog(crs, a.href);
   }, true);
+
+  // ---------- AI köməkçi: düymə hər səhifədə, pəncərə (chat.js, chat.css) yalnız basılanda yüklənir ----------
+  if (window.fetch) {
+    var cb = d.createElement('button'), cl = false; cb.type = 'button'; cb.className = 'ai-fab';
+    cb.setAttribute('aria-haspopup', 'dialog');
+    cb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/></svg><span>' + esc(t('AI-dan soruş', 'Ask AI', 'Спросить AI')) + '</span>';
+    var openChat = function () {
+      if (window.BK_CHAT) { window.BK_CHAT.open(); return; }
+      if (cl) return; cl = true; cb.setAttribute('aria-busy', 'true');
+      var st = d.createElement('link'), sc = d.createElement('script'), n = 0;
+      var rdy = function () { if (++n < 2) return; cl = false; cb.removeAttribute('aria-busy'); if (window.BK_CHAT) window.BK_CHAT.open(); };
+      st.rel = 'stylesheet'; st.href = BASE + 'assets/chat.css?v=1'; st.onload = rdy;
+      sc.src = BASE + 'assets/chat.js?v=1'; sc.onload = rdy;
+      st.onerror = sc.onerror = function () { cl = false; st.remove(); sc.remove(); cb.removeAttribute('aria-busy'); window.open(WA, '_blank', 'noopener'); };
+      d.head.appendChild(st); d.body.appendChild(sc);
+    };
+    cb.addEventListener('click', openChat);
+    $$('[data-chat]').forEach(function (b) { b.addEventListener('click', openChat); });
+    var wf = $('.wa-fab'); if (wf) wf.parentNode.insertBefore(cb, wf); else d.body.appendChild(cb);
+  }
 })();

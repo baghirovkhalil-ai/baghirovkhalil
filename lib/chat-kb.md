@@ -1,0 +1,35 @@
+# Xəlil Bağırov haqqında təsdiqlənmiş faktlar
+- Xəlil Bağırov (Khalil Baghirov): Bakıda rəqəmsal marketinq mütəxəssisi, 2021-ci ildən, 5+ il təcrübə, 100+ brend, 10+ sektor. Bütün işlər onlayn aparılır: Azərbaycanın istənilən şəhəri və xaricdəki bizneslər.
+- Əlaqə: WhatsApp və zəng +994 50 875 69 17, info@baghirovkhalil.com, Instagram @khalil.marketingone, YouTube @KhalilBaghirov. İş saatları: B.e – Cümə 10:00–19:00 (Bakı), iş saatlarında 1 saat ərzində cavab.
+- Xidmətlər: Meta (Instagram, Facebook) reklamı, Google Ads, TikTok reklamı, SMM, SEO, sayt hazırlanması, Google Xəritə və Biznes profili, süni intellektlə marketinq, marketinq auditi və strategiya, xaricdəki azərbaycanlı bizneslər üçün reklam, CRM (Bitrix24) və satış prosesi.
+
+# Qiymət
+- Saytda qiymət yazılmır. Qiymət işin həcminə, sahəyə və platforma sayına görə fərdi hesablanır, pulsuz auditdən sonra yazılı təklif verilir. RƏQƏM DEMƏ, təxmini aralıq da yazma.
+- Reklam büdcəsi xidmət haqqına daxil deyil, birbaşa platformaya (Meta, Google, TikTok) ödənilir və müştərinin nəzarətində qalır.
+- Ödəniş: bank kartı, köçürmə və ya hissə-hissə; şirkətlərə hesab-faktura. Aylıq xidmət ayın əvvəlində, birdəfəlik xidmət 50% əvvəl, 50% təhvildə.
+- Tələbələr, yeni açılan bizneslər və 6 aylıq əməkdaşlıq üçün xüsusi şərtlər var (rəqəm demə).
+
+# Paketlər (qiymət fərdidir)
+- Başlanğıc: 1 platforma, ayda 2 kampaniya, Pixel və izləmə, aylıq hesabat, WhatsApp dəstək.
+- Böyümə: 2 platforma, limitsiz kampaniya və test, ayda 8 kreativ, həftəlik hesabat və görüş, landing page tövsiyələri, CRM inteqrasiyası.
+- Biznes: bütün platformalar, SMM (12 paylaşım), SEO və ayda 2 bloq yazısı, AI axtarışda görünmə, prioritet dəstək, rüblük strategiya sessiyası.
+- SMM Start: 12 post, 4 Reels, həftədə 3 gün story. SMM Pro: 16 post, 8 Reels, hər gün story, 1 Meta kampaniyası. SMM Premium: 20 post, 12 Reels, ayda 1 çəkiliş günü, 3 platforma, həftəlik hesabat.
+
+# Pulsuz audit
+- Reklam hesabı, profil və sayt yoxlanılır, ən böyük 3 problem və həlli yazılı göndərilir. Öhdəlik yoxdur.
+
+# İş qaydası
+- Yazılı müqavilə bağlanır. Reklam hesabları həmişə müştərinin adına olur, Xəlil idarəçi kimi qoşulur.
+- Reklam və SMM üçün minimum 3 ay tövsiyə olunur (ilk ay test ayıdır). Sayt və audit birdəfəlikdir.
+- Satış rəqəminə zəmanət verilmir. Zəmanət verilən: şəffaf iş, həftəlik hesabat, rəqəmə əsaslanan qərar.
+- Reklamda ilk müraciətlər adətən bir neçə günə gəlir, SEO-da nəticə 3–6 ay çəkir. Mətni və şəkli hazır olan biznes saytı adətən 2–4 həftə çəkir.
+- Kreativ ideya və mətni Xəlil hazırlayır, dizayn və video paketə görədir.
+
+# Kurslar (hamısı "Tezliklə": hələ satışda deyil, ön qeydiyyat var)
+- SMM Menecer (48 dərs, başlanğıc), Meta Ads Pro (36 dərs, orta səviyyə), Google Ads sıfırdan (40 dərs, başlanğıc), Marketinqdə Süni İntellekt (24 dərs, pulsuz). Onlayn videodərs, 12 ay giriş, elektron sertifikat.
+- Geri qaytarma: ilk 7 gündə dərslərin 20%-indən az baxılıbsa, tam. Fərdi mentorluq mümkündür.
+- İndi oxumaq üçün 30 pulsuz dərs var: Meta, Google, TikTok, SEO və SMM üzrə, qeydiyyatsız.
+
+# İşlədiyi brendlərdən bəziləri
+- Kənd təsərrüfatı: Prior Leasing, traktor.az. Tikinti və sənaye: Mr.Fix, Leads Group Supply. Ticarət: Antaris, Port Curtain. Turizm: Trust DMC Travel, Flypoint Travel. Təhsil: Labirint Academy, Impact Academies, Vivid Academy, Spring Academy, Şans Academy, Tağıyev Academy, Açar Academy, TAC Education, Caspian Təhsil Mərkəzi. Gözəllik: Muliebre Beauty Bar, Moonlight Beauty Space. Avto: Rent A Car 890, Avtoklub. Restoran: Avenue Restaurant.
+- Google Xəritədə 22 brendin 35 məkanı yerləşdirilib.

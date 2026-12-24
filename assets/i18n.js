@@ -1,6 +1,7 @@
 /* Türk və alman dilləri üçün v2.js mətnləri (açar: ingiliscə variant) */
 window.BK_I18N={
 "tr": {
+"Ask AI": "Yapay zekâya sor",
 "For example: “Meta ads budget”, “SEO”, “Google Ads”": "Örneğin: “reklam bütçesi”, “SEO”, “Google Ads”",
 "Nothing found. Try another word.": "Sonuç bulunamadı. Başka bir kelime deneyin.",
 "Send": "Gönder",
@@ -95,6 +96,7 @@ window.BK_I18N={
 "Cookie settings": "Çerez ayarları"
 },
 "de": {
+"Ask AI": "KI fragen",
 "For example: “Meta ads budget”, “SEO”, “Google Ads”": "Zum Beispiel: „Werbebudget“, „SEO“, „Google Ads“",
 "Nothing found. Try another word.": "Nichts gefunden. Versuchen Sie ein anderes Wort.",
 "Send": "Senden",

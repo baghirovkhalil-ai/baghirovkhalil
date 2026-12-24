@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/auth.php';
 
-const LEAD_TYPES = ['brief' => 'Layihə müraciəti', 'test' => 'Marketinq testi', 'course' => 'Kurs qeydiyyatı', 'contact' => 'Əlaqə'];
+const LEAD_TYPES = ['brief' => 'Layihə müraciəti', 'test' => 'Marketinq testi', 'course' => 'Kurs qeydiyyatı', 'contact' => 'Əlaqə', 'chat' => 'AI köməkçi'];
 const LEAD_STATUS = ['new' => 'Yeni', 'contacted' => 'Əlaqə saxlanılıb', 'qualified' => 'Danışıqda', 'won' => 'Müştəri oldu', 'lost' => 'Alınmadı'];
 const LANGS = ['az' => 'AZ', 'en' => 'EN', 'ru' => 'RU', 'tr' => 'TR', 'de' => 'DE'];
 
@@ -10,6 +10,7 @@ function ico(string $n): string {
     $p = [
         'home' => '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
         'inbox' => '<path d="M4 4h16v10h-5l-1 3h-4l-1-3H4z"/><path d="M4 14v6h16v-6"/>',
+        'chat' => '<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/>',
         'cap' => '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
         'doc' => '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/>',
         'type' => '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
@@ -29,6 +30,7 @@ function admin_header(string $title, string $active = ''): void {
     $nav = [
         ['index', 'home', 'Panel'],
         ['leads', 'inbox', 'Müraciətlər'],
+        ['chats', 'chat', 'AI köməkçi'],
         ['courses', 'cap', 'Kurs qeydiyyatları'],
         ['posts', 'doc', 'Bloq və dərslər'],
         ['texts', 'type', 'Sayt mətnləri'],
