@@ -22,6 +22,10 @@
     if (!utm.utm_source && qs.get('fbclid')) { utm.utm_source = 'facebook'; utm.utm_medium = 'paid'; }
     if (!utm.utm_source && qs.get('gclid')) { utm.utm_source = 'google'; utm.utm_medium = 'cpc'; }
     var ref = d.referrer && d.referrer.indexOf(location.host) < 0 ? d.referrer.slice(0, 250) : '';
+    // AI cavabından gələn ziyarətçi: müraciətin mənbəyi admin paneldə görünsün
+    var ai = /^https?:\/\/(?:www\.)?(chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|meta\.ai|grok\.com|chat\.deepseek\.com)/i.exec(ref);
+    if (!utm.utm_source && ai) utm.utm_source = ai[1].toLowerCase();
+    if (/^(chatgpt\.com|perplexity)/i.test(utm.utm_source || '') || ai) utm.utm_medium = utm.utm_medium || 'ai';
     if (utm.utm_source || !st || (st.t && Date.now() - st.t > 30 * 864e5)) {
       if (utm.utm_source || ref || !st) { st = Object.assign({ referrer: ref, t: Date.now() }, utm); try { localStorage.setItem(k, JSON.stringify(st)); } catch (e) {} }
     }

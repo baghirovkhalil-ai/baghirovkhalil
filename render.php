@@ -46,6 +46,7 @@ if ($html === null) {
 header('Content-Type: text/html; charset=UTF-8');
 header(!empty($_GET['preview']) ? 'Cache-Control: no-store' : 'Cache-Control: public, max-age=120');
 echo $html;
+if (bk_installed() && empty($_GET['preview'])) { require_once __DIR__ . '/lib/ai.php'; ai_log($page); }
 
 function preview_allowed(): bool {
     // Qaralamalara yalnız admin girişi olan brauzer baxa bilər (girişdə qoyulan bk_prev kukisi)

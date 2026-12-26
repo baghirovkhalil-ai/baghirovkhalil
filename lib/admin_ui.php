@@ -10,6 +10,7 @@ function ico(string $n): string {
     $p = [
         'home' => '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
         'inbox' => '<path d="M4 4h16v10h-5l-1 3h-4l-1-3H4z"/><path d="M4 14v6h16v-6"/>',
+        'eye' => '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
         'chat' => '<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/>',
         'cap' => '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
         'doc' => '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/>',
@@ -31,6 +32,7 @@ function admin_header(string $title, string $active = ''): void {
         ['index', 'home', 'Panel'],
         ['leads', 'inbox', 'Müraciətlər'],
         ['chats', 'chat', 'AI köməkçi'],
+        ['ai-gorunme', 'eye', 'AI-da görünmə'],
         ['courses', 'cap', 'Kurs qeydiyyatları'],
         ['posts', 'doc', 'Bloq və dərslər'],
         ['texts', 'type', 'Sayt mətnləri'],

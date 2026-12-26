@@ -264,6 +264,7 @@ function render_edited_static(string $html, array $p): string {
         $html = preg_replace('~(<meta content=")[^"]*("\s+(?:property|name)="' . $k . '")~', '${1}' . rx($desc) . '$2', $html, 1);
     }
     $html = preg_replace('~(<header class="wrap article-hero"><span class="tag">).*?(</span><h1>).*?(</h1>)~s', '${1}' . rx(h($p['tag'])) . '${2}' . rx($title) . '$3', $html, 1);
+    $html = preg_replace('~(<p class="lead dek">).*?(</p>)~s', '${1}' . rx($desc) . '$2', $html, 1);
     if ($p['cover']) $html = preg_replace('~(<figure class="cover"[^>]*><img[^>]*?src=")[^"]*(")~', '${1}' . rx(h(asset_abs($p['cover']))) . '$2', $html, 1);
     $html = preg_replace('~(<div class="author-line">.*?<small>).*?(</small>)~s', '${1}' . rx(post_meta_line($p)) . '$2', $html, 1);
     $content = (string)$p['content'];

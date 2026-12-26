@@ -1129,7 +1129,7 @@ main:has(>.page-hero)::after{content:"";position:absolute;z-index:-1;top:-34px;r
 .lesson-row:hover{border-color:var(--nar);transform:translateY(-2px);box-shadow:var(--sh)}
 .lesson-row .n{transition:background .25s,color .25s}.lesson-row:hover .n{background:var(--nar);color:#fff}
 /* dərs səhifəsi: başlıq */
-@media (min-width:1001px){.article-hero:has(.ah-ill){display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:56px;align-items:start}.article-hero:has(.ah-ill)>*{grid-column:1;justify-self:start}.article-hero .ah-ill{grid-column:2;grid-row:1/span 6;align-self:center;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-l)}.article-hero:has(.ah-ill) h1{font-size:clamp(32px,4vw,52px)}}
+@media (min-width:1001px){.article-hero:has(.ah-ill){display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:56px;align-items:start}.article-hero:has(.ah-ill)>*{grid-column:1;justify-self:start}.article-hero .ah-ill{grid-column:2;grid-row:1/span 8;align-self:center;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-l)}.article-hero:has(.ah-ill) h1{font-size:clamp(32px,4vw,52px)}}
 @media (max-width:1000px){.article-hero .ah-ill{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin-top:20px}}
 /* oxu rahatlığı */
 .prose li:has(>input){list-style:none}
