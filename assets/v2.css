@@ -239,7 +239,7 @@ p{margin:0}
 .sc-nav{display:flex;gap:10px}
 .sc-b{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .sc-b svg{width:20px;height:20px}.sc-b:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.sc-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.sc-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scroll-behavior:smooth;padding:4px 2px 18px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .sc-row::-webkit-scrollbar{height:6px}.sc-row::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
 .sc{position:relative;flex:0 0 clamp(220px,24vw,280px);aspect-ratio:4/5;border-radius:var(--r-l);overflow:hidden;scroll-snap-align:start;text-decoration:none;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;isolation:isolate;background:var(--navy)}
 .sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s var(--ease)}
