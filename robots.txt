@@ -28,5 +28,8 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+# Yandex: reklam və izləmə parametrləri olan ünvanlar eyni səhifədir (dublikat yaranmasın)
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&gclid&fbclid&yclid
+
 Sitemap: https://baghirovkhalil.com/sitemap.xml
 Sitemap: https://baghirovkhalil.com/sitemap-posts.xml
