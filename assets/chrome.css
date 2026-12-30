@@ -171,3 +171,20 @@ kbd{font:600 11px var(--f);border:1px solid var(--line);border-radius:6px;paddin
 .who h2{margin:0 0 12px}.who p{max-width:72ch}.who ul{margin:14px 0 0;padding-left:20px;max-width:72ch}.who li+li{margin-top:6px}
 .who-l{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px}.who-l a{font-weight:600;color:var(--nar-d);text-decoration:underline;text-underline-offset:4px;padding-block:6px}
 @media (max-width:640px){.who{grid-template-columns:1fr;gap:16px}.who>img{width:72px;height:72px}}
+
+/* Xəritə (Google Maps) */
+.gmap{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:center}
+.gm-t h2{font-size:clamp(30px,3.6vw,44px);margin-top:14px}
+.gm-t address{font-style:normal;display:grid;gap:8px;margin:20px 0 24px;color:var(--slate)}
+.gm-t address b{color:var(--ink);font-size:20px;font-weight:600}
+.gm-t address a{color:var(--ink);text-decoration:none;justify-self:start}
+.gm-a{display:flex;flex-wrap:wrap;gap:10px}
+.gm-r{display:inline-block;margin-top:18px;color:var(--ink);text-underline-offset:4px}
+.gm-f{position:relative;height:420px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#EAECF1}
+.gm-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}
+.gm-f.on iframe{visibility:visible}
+.gm-c{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center}
+.gm-c small{color:var(--slate)}
+.gm-f.on .gm-c{display:none}
+@media (max-width:900px){.gmap{grid-template-columns:1fr;gap:24px}.gm-f{height:340px}}
+@media (max-width:560px){.gm-a .cbtn{flex:1 1 100%}}
