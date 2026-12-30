@@ -7,7 +7,9 @@ const AI_BOTS = [
     'ChatGPT axtarış indeksi' => 'OAI-SearchBot',
     'ChatGPT öyrənmə' => 'GPTBot',
     'Perplexity' => 'PerplexityBot|Perplexity-User',
-    'Claude' => 'Claude-User|Claude-SearchBot|ClaudeBot',
+    'Claude (istifadəçi soruşanda)' => 'Claude-User',
+    'Claude axtarış indeksi' => 'Claude-SearchBot',
+    'Claude öyrənmə' => 'ClaudeBot',
     'Google (Gemini, AI cavabları)' => 'Googlebot|Google-Extended|GoogleOther',
     'Bing (Copilot)' => 'bingbot',
     'Meta AI' => 'meta-externalagent|meta-externalfetcher|meta-webindexer',
@@ -15,7 +17,7 @@ const AI_BOTS = [
     'Yandex' => 'YandexBot|YandexAdditional',
 ];
 const AI_REFS = [
-    'ChatGPT' => 'chatgpt.com|chat.openai.com', 'Perplexity' => 'perplexity.ai', 'Gemini' => 'gemini.google.com',
+    'ChatGPT' => 'chatgpt.com|chat.openai.com', 'Perplexity' => 'perplexity.ai|perplexity', 'Gemini' => 'gemini.google.com',
     'Copilot' => 'copilot.microsoft.com', 'Claude' => 'claude.ai', 'Meta AI' => 'meta.ai', 'Grok' => 'grok.com', 'DeepSeek' => 'chat.deepseek.com',
 ];
 
@@ -35,11 +37,16 @@ function ai_log(string $page): void {
         $kind = 'visit';
     }
     if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
-    $sql = 'INSERT INTO ai_hits (d, kind, name, page, n, last_at) VALUES (CURDATE(),?,?,?,1,NOW()) ON DUPLICATE KEY UPDATE n=n+1, last_at=NOW()';
+    ai_count($kind, $name, $page);
+    if (random_int(1, 500) === 1) { try { q('DELETE FROM ai_hits WHERE d < (CURDATE() - INTERVAL 400 DAY)'); } catch (Throwable $e) {} }
+}
+
+/** Gündəlik sayğac. kind: bot, visit, wa (WhatsApp kliki), call (zəng kliki). */
+function ai_count(string $kind, string $name, string $page): void {
+    $sql = 'INSERT INTO ai_hits (d, kind, name, page, n, last_at) VALUES (CURDATE(),?,?,?,1,NOW()) ON DUPLICATE KEY UPDATE n=LEAST(n+1, 100000), last_at=NOW()';
     $a = [$kind, $name, mb_substr($page, 0, 120)];
     try { q($sql, $a); }
     catch (Throwable $e) { try { ai_schema(); q($sql, $a); } catch (Throwable $e) { error_log('ai_log: ' . $e->getMessage()); } }
-    if (random_int(1, 500) === 1) { try { q('DELETE FROM ai_hits WHERE d < (CURDATE() - INTERVAL 400 DAY)'); } catch (Throwable $e) {} }
 }
 
 function ai_schema(): void {

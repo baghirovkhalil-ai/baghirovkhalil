@@ -27,15 +27,25 @@
     if (!utm.utm_source && ai) utm.utm_source = ai[1].toLowerCase();
     if (/^(chatgpt\.com|perplexity)/i.test(utm.utm_source || '') || ai) utm.utm_medium = utm.utm_medium || 'ai';
     if (utm.utm_source || !st || (st.t && Date.now() - st.t > 30 * 864e5)) {
-      if (utm.utm_source || ref || !st) { st = Object.assign({ referrer: ref, t: Date.now() }, utm); try { localStorage.setItem(k, JSON.stringify(st)); } catch (e) {} }
+      if (utm.utm_source || ref || !st) { st = Object.assign({ referrer: ref, t: Date.now(), land: location.pathname.slice(0, 120) }, utm); try { localStorage.setItem(k, JSON.stringify(st)); } catch (e) {} }
     }
     return st || {};
   })();
   function saveLead(o) {
     var body = Object.assign({ lang: LG, page: location.href.split('#')[0].slice(0, 250) }, SRC, o);
-    delete body.t;
+    delete body.t; delete body.land;
     try { return fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true, credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
   }
+
+  // AI cavabından gələn ziyarətçi WhatsApp-a və ya zəngə basanda: yalnız say yazılır, şəxsi məlumat yox
+  var AI_SRC = /(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity(\.ai)?|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|meta\.ai|grok\.com|chat\.deepseek\.com)$/i;
+  if (AI_SRC.test(SRC.utm_source || '')) d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var act = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(a.href) ? 'wa' : /^tel:/.test(a.href) ? 'call' : ''; if (!act) return;
+    var k = 'bk_ai_' + act; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (x) {}
+    track('ai_contact', { ai_source: SRC.utm_source, contact: act });
+    try { fetch('/api/ai-hit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ act: act, src: SRC.utm_source, page: SRC.land || location.pathname }), keepalive: true, credentials: 'same-origin' }).catch(function () {}); } catch (x) {}
+  }, true);
 
   // header
   var hdr = $('.hdr');
