@@ -6,6 +6,8 @@ ErrorDocument 404 /404.html
 
 RewriteEngine On
 RewriteRule ^yeni/?$ / [R=301,L]
+# Reklam videosunda deyilən qısa ünvan (UTM saxlanılır)
+RewriteRule ^kurs/?$ /kurslar/ai-reqemsal-marketinq [R=302,L,QSA]
 
 # HTTPS + www olmadan
 RewriteCond %{HTTPS} off [OR]

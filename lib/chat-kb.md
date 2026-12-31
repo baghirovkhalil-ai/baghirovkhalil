@@ -25,7 +25,12 @@
 - Reklamda ilk müraciətlər adətən bir neçə günə gəlir, SEO-da nəticə 3–6 ay çəkir. Mətni və şəkli hazır olan biznes saytı adətən 2–4 həftə çəkir.
 - Kreativ ideya və mətni Xəlil hazırlayır, dizayn və video paketə görədir.
 
-# Kurslar (hamısı "Tezliklə": hələ satışda deyil, ön qeydiyyat var)
+# Canlı qrup: AI + rəqəmsal marketinq (qeydiyyat açıqdır)
+- Onlayn canlı axşam dərsi, sıfırdan. 8 həftə, 16 dərs, çərşənbə axşamı və cümə axşamı 20:00–21:30, 12 yer. Pulsuz açıq dərs: 14 yanvar 2027, 20:00. Başlanğıc: 21 yanvar 2027.
+- Proqram: marketinqin təməli, AI ilə araşdırma, kontent, Meta reklamı, analitika, Google və TikTok, sayt və SEO, frilans. Dərslər yazılır, tapşırıqları bitirənə elektron sertifikat verilir.
+- Qiymət WhatsApp-da yazılır. İş və qazanc zəmanəti verilmir. Səhifə və qeydiyyat: https://baghirovkhalil.com/kurslar/ai-reqemsal-marketinq
+
+# Videokurslar (hamısı "Tezliklə": hələ satışda deyil, ön qeydiyyat var)
 - SMM Menecer (48 dərs, başlanğıc), Meta Ads Pro (36 dərs, orta səviyyə), Google Ads sıfırdan (40 dərs, başlanğıc), Marketinqdə Süni İntellekt (24 dərs, pulsuz). Onlayn videodərs, 12 ay giriş, elektron sertifikat.
 - Geri qaytarma: ilk 7 gündə dərslərin 20%-indən az baxılıbsa, tam. Fərdi mentorluq mümkündür.
 - İndi oxumaq üçün 30 pulsuz dərs var: Meta, Google, TikTok, SEO və SMM üzrə, qeydiyyatsız.
