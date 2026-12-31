@@ -45,6 +45,8 @@ if ($html === null) {
 
 header('Content-Type: text/html; charset=UTF-8');
 header(!empty($_GET['preview']) ? 'Cache-Control: no-store' : 'Cache-Control: public, max-age=120');
+// Səhifənin altındakı il hər yanvar özü yenilənir (Bakı vaxtı)
+$html = preg_replace('~© 20\d\d (?=Khalil|Xəlil|Халил)~u', '© ' . (new DateTime('now', new DateTimeZone('Asia/Baku')))->format('Y') . ' ', $html) ?? $html;
 echo $html;
 if (bk_installed() && empty($_GET['preview'])) { require_once __DIR__ . '/lib/ai.php'; ai_log($page); }
 
