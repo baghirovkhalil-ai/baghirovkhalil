@@ -305,6 +305,27 @@
     setTimeout(show, innerWidth < 761 ? 6000 : 2500);
   })();
 
+  // ---------- canlı qrup səhifəsi: səhifənin içindəki qeydiyyat forması ----------
+  $$('[data-group-form]').forEach(function (f) {
+    var er = $('.err', f), bt = $('button[type=submit]', f), done = f.parentNode.querySelector('.ok');
+    function fail(m, el) { er.textContent = m; er.hidden = false; if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); } }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); er.hidden = true;
+      var n = f.elements.name, ph = f.elements.phone, g = $('input[name=goal]:checked', f);
+      [n, ph].forEach(function (x) { x.removeAttribute('aria-invalid'); });
+      if (!n.value.trim()) return fail('Adınızı yazın.', n);
+      if ((ph.value.match(/\d/g) || []).length < 9) return fail('WhatsApp nömrənizi tam yazın, məsələn 050 123 45 67.', ph);
+      bt.disabled = true;
+      var crs = f.getAttribute('data-course');
+      Promise.resolve(saveLead({ type: 'course', course: crs, name: n.value.trim(), phone: ph.value.trim(), goal: g ? g.value : '', message: g ? 'Məqsəd: ' + g.value : '', website: f.elements.website.value })).then(function (r) {
+        bt.disabled = false;
+        if (!r || !r.ok) return fail('Forma göndərilmədi. Aşağıdakı düymə ilə WhatsApp-a yazın, yerinizi oradan saxlayım.');
+        track('generate_lead', { method: 'group_registration', course: crs });
+        f.hidden = true; done.hidden = false; done.focus();
+      });
+    });
+  });
+
   // ---------- AI köməkçi: düymə hər səhifədə, pəncərə (chat.js, chat.css) yalnız basılanda yüklənir ----------
   if (window.fetch) {
     var cb = d.createElement('button'), cl = false; cb.type = 'button'; cb.className = 'ai-fab';
