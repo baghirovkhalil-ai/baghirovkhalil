@@ -246,7 +246,7 @@
 
   // ---------- kurs ön qeydiyyatı: əvvəl ad və telefon, sonra WhatsApp ----------
   var cd = null;
-  function courseDialog(course, href) {
+  function courseDialog(course, href, note) {
     if (!cd) {
       cd = d.createElement('dialog'); cd.className = 'md'; cd.id = 'dlg-course';
       cd.innerHTML = '<form method="dialog" class="brief"><div class="md-h"><b></b><button class="ibtn" type="button" data-close aria-label="' + t('Bağla', 'Close', 'Закрыть') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
@@ -273,6 +273,7 @@
     var txt = ''; try { txt = new URL(href).searchParams.get('text') || ''; } catch (e) {}
     cd._course = course; cd._text = txt;
     $('.md-h b', cd).textContent = course;
+    var cp = cd.querySelectorAll('.md-b p')[1]; if (!cd._def) cd._def = cp.textContent; cp.textContent = note || cd._def;
     open(cd);
     setTimeout(function () { $('#c-name', cd).focus(); }, 30);
   }
@@ -284,7 +285,7 @@
     var crs = a.getAttribute('data-course') || (m && m[1]);
     if (!crs) return;
     e.preventDefault(); e.stopPropagation();
-    courseDialog(crs, a.href);
+    courseDialog(crs, a.href, a.getAttribute('data-note'));
   }, true);
 
   // ---------- AI cavabından gələn ziyarətçiyə qısa seçim: nə lazımdır -> hazır WhatsApp mesajı ----------
