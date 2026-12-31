@@ -188,3 +188,16 @@ kbd{font:600 11px var(--f);border:1px solid var(--line);border-radius:6px;paddin
 .gm-f.on .gm-c{display:none}
 @media (max-width:900px){.gmap{grid-template-columns:1fr;gap:24px}.gm-f{height:340px}}
 @media (max-width:560px){.gm-a .cbtn{flex:1 1 100%}}
+
+/* AI cavabından gələn ziyarətçi üçün qısa seçim */
+.aiw{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:min(400px,calc(100vw - 32px));padding:18px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px -16px rgba(18,26,47,.4);font:400 15px/1.5 var(--f);animation:aiw .3s ease-out}
+.aiw b{display:block;font-size:17px;line-height:1.35;padding-right:34px}.aiw p{margin:6px 0 14px;color:var(--slate)}
+.aiw div{display:flex;flex-wrap:wrap;gap:8px}.aiw a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.aiw a:hover{border-color:var(--ink)}.aiw a:first-child{background:var(--nar);border-color:var(--nar);color:#fff}
+.aiw-x{position:absolute;top:8px;right:8px;width:42px;height:42px;border:0;background:none;font:400 24px/1 var(--f);color:var(--slate);cursor:pointer}
+@keyframes aiw{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.aiw{animation:none}}
+.aiw-on .wa-fab,.aiw-on .ai-fab{opacity:0;visibility:hidden}
+@media (min-width:761px){.aiw{left:auto;right:18px;bottom:18px}}
+@media (max-width:760px){.aiw p{display:none}.aiw div{margin-top:12px}}
+@media print{.aiw{display:none}}

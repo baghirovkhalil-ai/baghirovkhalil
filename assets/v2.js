@@ -39,9 +39,13 @@
 
   // AI cavabından gələn ziyarətçi WhatsApp-a və ya zəngə basanda: yalnız say yazılır, şəxsi məlumat yox
   var AI_SRC = /(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity(\.ai)?|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|meta\.ai|grok\.com|chat\.deepseek\.com)$/i;
-  if (AI_SRC.test(SRC.utm_source || '')) d.addEventListener('click', function (e) {
+  var AI_ON = AI_SRC.test(SRC.utm_source || ''), AI_NAME = !AI_ON ? '' : [['chatgpt|openai', 'ChatGPT'], ['gemini', 'Gemini'], ['perplexity', 'Perplexity'], ['copilot', 'Copilot'], ['claude', 'Claude'], ['meta', 'Meta AI'], ['grok', 'Grok'], ['deepseek', 'DeepSeek']].filter(function (x) { return new RegExp(x[0], 'i').test(SRC.utm_source); })[0][1];
+  function aiFrom() { return t('Sizi %s vasitəsilə tapdım.', 'I found you via %s.', 'О вас подсказал %s.').replace('%s', AI_NAME); }
+  if (AI_ON) d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var act = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(a.href) ? 'wa' : /^tel:/.test(a.href) ? 'call' : ''; if (!act) return;
+    // hazır WhatsApp mesajında mənbə görünsün: Xəlil müraciətin hansı AI-dan gəldiyini bilsin
+    if (act === 'wa') try { var wu = new URL(a.href), wt = wu.searchParams.get('text') || ''; if (/994508756917/.test(wu.pathname) && wt.indexOf(AI_NAME) < 0) a.href = WA + encodeURIComponent((wt ? wt + '\n' : '') + aiFrom()); } catch (x) {}
     var k = 'bk_ai_' + act; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (x) {}
     track('ai_contact', { ai_source: SRC.utm_source, contact: act });
     try { fetch('/api/ai-hit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ act: act, src: SRC.utm_source, page: SRC.land || location.pathname }), keepalive: true, credentials: 'same-origin' }).catch(function () {}); } catch (x) {}
@@ -282,6 +286,24 @@
     e.preventDefault(); e.stopPropagation();
     courseDialog(crs, a.href);
   }, true);
+
+  // ---------- AI cavabından gələn ziyarətçiyə qısa seçim: nə lazımdır -> hazır WhatsApp mesajı ----------
+  (function () {
+    var K = 'bk_aiw'; try { if (!AI_ON || !SRC.t || Date.now() - SRC.t > 864e5 || localStorage.getItem(K)) return; } catch (e) { return; }
+    function done() { try { localStorage.setItem(K, '1'); } catch (e) {} d.documentElement.classList.remove('aiw-on'); if (b) b.remove(); }
+    var b, items = [t('Instagram və Facebook reklamı', 'Instagram and Facebook ads', 'Реклама в Instagram и Facebook'), t('Google reklamı', 'Google Ads', 'Реклама в Google'), 'SEO', t('Sayt', 'Website', 'Сайт'), 'SMM', t('Hələ bilmirəm', 'Not sure yet', 'Пока не знаю')];
+    function show() {
+      if ($('#ck') || $('dialog[open]') || d.documentElement.classList.contains('bkc-on')) { setTimeout(show, 3000); return; }
+      b = d.createElement('div'); b.className = 'aiw'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', t('Sürətli müraciət', 'Quick request', 'Быстрая заявка'));
+      b.innerHTML = '<button type="button" class="aiw-x" aria-label="' + esc(t('Bağla', 'Close', 'Закрыть')) + '">×</button><b>' + esc(t('%s-dən gəlmisiniz? Sizə nə lazımdır?', 'Coming from %s? What do you need?', 'Вы из %s? Что вам нужно?').replace('%s-dən', AI_NAME + (/Copilot|Claude|Meta AI|Grok/.test(AI_NAME) ? '-dan' : '-dən')).replace('%s', AI_NAME)) + '</b><p>' + esc(t('Seçin, WhatsApp mesajı hazır açılsın. Cavabı Xəlil özü yazır.', 'Pick one and a WhatsApp message opens ready to send. Khalil replies himself.', 'Выберите, и откроется готовое сообщение в WhatsApp. Отвечает сам Халил.')) + '</p><div>' + items.map(function (x, i) {
+        var m = t('Salam Xəlil!', 'Hi Khalil!', 'Здравствуйте, Халил!') + ' ' + aiFrom() + '\n' + t('Mənə lazımdır', 'I need', 'Мне нужно') + ': ' + (i === 5 ? t('məsləhət', 'advice', 'консультация') : x) + '\n' + t('Biznesim', 'My business', 'Мой бизнес') + ': ';
+        return '<a href="' + WA + encodeURIComponent(m) + '" target="_blank" rel="noopener" data-i="' + i + '">' + esc(x) + '</a>'; }).join('') + '</div>';
+      d.body.appendChild(b); d.documentElement.classList.add('aiw-on'); track('ai_card_view', { ai_source: SRC.utm_source });
+      $('.aiw-x', b).addEventListener('click', done);
+      $$('a', b).forEach(function (a) { a.addEventListener('click', function () { track('ai_card_click', { ai_source: SRC.utm_source, topic: ['meta', 'google', 'seo', 'site', 'smm', 'advice'][+a.getAttribute('data-i')] }); setTimeout(done, 400); }); });
+    }
+    setTimeout(show, innerWidth < 761 ? 6000 : 2500);
+  })();
 
   // ---------- AI köməkçi: düymə hər səhifədə, pəncərə (chat.js, chat.css) yalnız basılanda yüklənir ----------
   if (window.fetch) {

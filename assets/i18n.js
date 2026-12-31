@@ -1,6 +1,16 @@
 /* Türk və alman dilləri üçün v2.js mətnləri (açar: ingiliscə variant) */
 window.BK_I18N={
 "tr": {
+"I found you via %s.": "Sizi %s üzerinden buldum.",
+"Instagram and Facebook ads": "Instagram ve Facebook reklamı",
+"Quick request": "Hızlı başvuru",
+"Coming from %s? What do you need?": "%s üzerinden mi geldiniz? Neye ihtiyacınız var?",
+"Pick one and a WhatsApp message opens ready to send. Khalil replies himself.": "Seçin, WhatsApp mesajı hazır açılsın. Yanıtı Khalil kendisi yazar.",
+"Hi Khalil!": "Merhaba Khalil Bey!",
+"I need": "İhtiyacım",
+"advice": "danışmanlık",
+"My business": "İşletmem",
+"Google Ads": "Google reklamları",
 "Ask AI": "Yapay zekâya sor",
 "For example: “Meta ads budget”, “SEO”, “Google Ads”": "Örneğin: “reklam bütçesi”, “SEO”, “Google Ads”",
 "Nothing found. Try another word.": "Sonuç bulunamadı. Başka bir kelime deneyin.",
@@ -96,6 +106,16 @@ window.BK_I18N={
 "Cookie settings": "Çerez ayarları"
 },
 "de": {
+"I found you via %s.": "Ich habe Sie über %s gefunden.",
+"Instagram and Facebook ads": "Instagram- und Facebook-Werbung",
+"Quick request": "Schnellanfrage",
+"Coming from %s? What do you need?": "Sie kommen von %s? Was brauchen Sie?",
+"Pick one and a WhatsApp message opens ready to send. Khalil replies himself.": "Wählen Sie aus, und eine fertige WhatsApp-Nachricht öffnet sich. Khalil antwortet selbst.",
+"Hi Khalil!": "Hallo Khalil!",
+"I need": "Ich brauche",
+"advice": "Beratung",
+"My business": "Mein Unternehmen",
+"Google Ads": "Google Ads",
 "Ask AI": "KI fragen",
 "For example: “Meta ads budget”, “SEO”, “Google Ads”": "Zum Beispiel: „Werbebudget“, „SEO“, „Google Ads“",
 "Nothing found. Try another word.": "Nichts gefunden. Versuchen Sie ein anderes Wort.",
