@@ -26,6 +26,7 @@
 - Kreativ ideya və mətni Xəlil hazırlayır, dizayn və video paketə görədir.
 
 # Kurslar (hamısı "Tezliklə": hələ satışda deyil, ön qeydiyyat var)
+- Yeni: rəqəmsal marketinq və AI kursu, onlayn axşam qrupu, 2027-ci ilin yanvarında başlayır. Qeydiyyat açıqdır: /kurslar/reqemsal-marketinq-ve-ai-kursu. Dəqiq gün, saat və qiymət WhatsApp-da verilir. İş və ya gəlir zəmanəti yoxdur.
 - SMM Menecer (48 dərs, başlanğıc), Meta Ads Pro (36 dərs, orta səviyyə), Google Ads sıfırdan (40 dərs, başlanğıc), Marketinqdə Süni İntellekt (24 dərs, pulsuz). Onlayn videodərs, 12 ay giriş, elektron sertifikat.
 - Geri qaytarma: ilk 7 gündə dərslərin 20%-indən az baxılıbsa, tam. Fərdi mentorluq mümkündür.
 - İndi oxumaq üçün 30 pulsuz dərs var: Meta, Google, TikTok, SEO və SMM üzrə, qeydiyyatsız.
