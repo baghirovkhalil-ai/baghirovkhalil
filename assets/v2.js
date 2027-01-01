@@ -224,7 +224,7 @@
     ];
     var A = t(['Bəli', 'Qismən', 'Xeyr'], ['Yes', 'Partly', 'No'], ['Да', 'Частично', 'Нет']), PTS = {}; PTS[A[0]] = 2; PTS[A[1]] = 1; PTS[A[2]] = 0;
     var TS = Q.map(function (q, i) { return { id: 'q' + i, q: q[0], sub: t('Sual ', 'Question ', 'Вопрос ') + (i + 1) + ' / ' + Q.length, opts: A }; });
-    TS.push({ id: 'res', q: t('Nəticəniz', 'Your result', 'Ваш результат'), last: true, cta: t('Pulsuz audit istə', 'Request a free audit', 'Запросить бесплатный аудит'), html: function (a) {
+    TS.push({ id: 'res', q: t('Nəticəniz', 'Your result', 'Ваш результат'), last: true, cta: t('Audit istə', 'Request an audit', 'Запросить аудит'), html: function (a) {
       var sum = 0; Q.forEach(function (_, i) { sum += PTS[a['q' + i]] || 0; });
       var p = Math.round(sum / (Q.length * 2) * 100);
       var lvl = p >= 70 ? t('Güclü təməl: indi böyüməyə fokuslanmaq olar.', 'Strong foundation: you can focus on growth now.', 'Крепкая база: можно сосредоточиться на росте.') : p >= 40 ? t('Orta: təməl var, amma pul itən yerlər var.', 'Average: there is a foundation, but money is leaking.', 'Средне: база есть, но деньги где-то теряются.') : t('Zəif təməl: reklama pul xərcləmədən əvvəl sistemi qurmaq lazımdır.', 'Weak foundation: build the system before spending on ads.', 'Слабая база: сначала выстройте систему, потом тратьте на рекламу.');
@@ -233,12 +233,12 @@
       track('quiz_complete', { score: p });
       return '<div class="score" style="margin-top:16px"><div class="ring" style="--p:' + p + '"><b>' + p + '%</b></div><p><strong>' + esc(lvl) + '</strong></p></div>' +
         (recs.length ? '<p style="margin-top:18px;font-weight:600">' + t('İlk növbədə bunlarla başlayın:', 'Start with these first:', 'Начните с этого:') + '</p><ol class="recs">' + recs.map(function (r) { return (DICT ? '<li>' + esc(r[1][1]) + '</li>' : '<li><a href="' + BASE + r[1][2] + '">' + esc(r[1][1]) + '</a></li>'); }).join('') + '</ol>' : '<p style="margin-top:16px">' + t('Bütün əsas addımlar qurulub. Növbəti addım: miqyası artırmaq.', 'All the basics are in place. Next step: scale.', 'Все основы на месте. Следующий шаг — масштабирование.') + '</p>') +
-        '<p class="sum">' + t('Hesabınıza baxıb ən vacib 3 düzəlişi yazılı göndərə bilərəm. Bu pulsuzdur.', 'I can review your accounts and send the 3 most important fixes in writing, for free.', 'Могу посмотреть ваши кабинеты и бесплатно прислать 3 главные правки письменно.') + '</p>';
+        '<p class="sum">' + t('Hesabınıza baxıb ən vacib 3 düzəlişi yazılı göndərə bilərəm.', 'I can review your accounts and send the 3 most important fixes in writing.', 'Могу посмотреть ваши кабинеты и прислать 3 главные правки письменно.') + '</p>';
     } });
     var tw = stepper(td, TS, function (a, dl) {
       track('generate_lead', { method: 'marketing_test', score: td._score });
       saveLead({ type: 'test', score: td._score });
-      window.open(WA + encodeURIComponent(t('Salam Xəlil! Marketinq testində ' + td._score + '% nəticə aldım. Pulsuz audit istəyirəm.', 'Hi Khalil! I scored ' + td._score + '% on the marketing test. I’d like a free audit.', 'Здравствуйте, Халил! В маркетинговом тесте у меня ' + td._score + '%. Хочу бесплатный аудит.')), '_blank', 'noopener');
+      window.open(WA + encodeURIComponent(t('Salam Xəlil! Marketinq testində ' + td._score + '% nəticə aldım. Audit istəyirəm.', 'Hi Khalil! I scored ' + td._score + '% on the marketing test. I’d like an audit.', 'Здравствуйте, Халил! В маркетинговом тесте у меня ' + td._score + '%. Хочу аудит.')), '_blank', 'noopener');
       dl.close();
     });
     $$('[data-test]').forEach(function (b) { b.addEventListener('click', function () { tw.reset(); open(td); track('quiz_open'); }); });
@@ -317,7 +317,7 @@
       var st = d.createElement('link'), sc = d.createElement('script'), n = 0;
       var rdy = function () { if (++n < 2) return; cl = false; cb.removeAttribute('aria-busy'); if (window.BK_CHAT) window.BK_CHAT.open(); };
       st.rel = 'stylesheet'; st.href = BASE + 'assets/chat.css?v=1'; st.onload = rdy;
-      sc.src = BASE + 'assets/chat.js?v=1'; sc.onload = rdy;
+      sc.src = BASE + 'assets/chat.js?v=2'; sc.onload = rdy;
       st.onerror = sc.onerror = function () { cl = false; st.remove(); sc.remove(); cb.removeAttribute('aria-busy'); window.open(WA, '_blank', 'noopener'); };
       d.head.appendChild(st); d.body.appendChild(sc);
     };
