@@ -130,7 +130,7 @@ function chat_search(string $q, string $lang, string $page, int $max = 5): array
 function chat_system(string $lang, string $page, array $ctx, bool $hasLead): string {
     $pre = $lang === 'az' ? '' : '/' . $lang;
     $links = [];
-    foreach (['qiymetler' => 'Paketlər', 'xidmetler' => 'Bütün xidmətlər', 'xidmetler/meta-reklam' => 'Meta reklamı', 'xidmetler/google-ads' => 'Google Ads', 'xidmetler/tiktok-reklam' => 'TikTok reklamı', 'xidmetler/smm' => 'SMM', 'xidmetler/seo' => 'SEO', 'xidmetler/google-xerite' => 'Google Xəritədə yerləşdirmə', 'xidmetler/veb-sayt' => 'Sayt hazırlanması', 'xidmetler/xaricde-reklam' => 'Xaricdə reklam', 'reklam' => 'Sahələr üzrə reklam', 'reklam/onlayn-muellim' => 'Onlayn müəllimlər üçün', 'portfolio' => 'Portfolio', 'kurslar' => 'Kurslar', 'dersler' => 'Pulsuz dərslər', 'bloq' => 'Bloq', 'elaqe' => 'Əlaqə'] as $u => $t)
+    foreach (['qiymetler' => 'Paketlər', 'xidmetler' => 'Bütün xidmətlər', 'xidmetler/meta-reklam' => 'Meta reklamı', 'xidmetler/google-ads' => 'Google Ads', 'xidmetler/tiktok-reklam' => 'TikTok reklamı', 'xidmetler/smm' => 'SMM', 'xidmetler/seo' => 'SEO', 'xidmetler/chatgpt-reklami' => 'ChatGPT reklamı', 'xidmetler/google-xerite' => 'Google Xəritədə yerləşdirmə', 'xidmetler/veb-sayt' => 'Sayt hazırlanması', 'xidmetler/xaricde-reklam' => 'Xaricdə reklam', 'reklam' => 'Sahələr üzrə reklam', 'reklam/onlayn-muellim' => 'Onlayn müəllimlər üçün', 'portfolio' => 'Portfolio', 'kurslar' => 'Kurslar', 'dersler' => 'Pulsuz dərslər', 'bloq' => 'Bloq', 'elaqe' => 'Əlaqə'] as $u => $t)
         if (is_file(BK_ROOT . $pre . '/' . $u . '.html')) $links[] = "- $t: $pre/$u";
     $c = '';
     foreach ($ctx as $x) $c .= "\n[Mənbə: {$x['u']}]\n{$x['x']}\n";

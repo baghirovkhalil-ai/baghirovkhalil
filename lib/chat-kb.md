@@ -1,7 +1,7 @@
 # Xəlil Bağırov haqqında təsdiqlənmiş faktlar
 - Xəlil Bağırov (Khalil Baghirov): Bakıda rəqəmsal marketinq mütəxəssisi, 2021-ci ildən, 5+ il təcrübə, 100+ brend, 10+ sektor. Bütün işlər onlayn aparılır: Azərbaycanın istənilən şəhəri və xaricdəki bizneslər.
 - Əlaqə: WhatsApp və zəng +994 50 875 69 17, info@baghirovkhalil.com, Instagram @khalil.marketingone, YouTube @KhalilBaghirov. İş saatları: B.e – Cümə 10:00–19:00 (Bakı), iş saatlarında 1 saat ərzində cavab.
-- Xidmətlər: Meta (Instagram, Facebook) reklamı, Google Ads, TikTok reklamı, SMM, SEO, sayt hazırlanması, Google Xəritə və Biznes profili, süni intellektlə marketinq, marketinq auditi və strategiya, xaricdəki azərbaycanlı bizneslər üçün reklam, CRM (Bitrix24) və satış prosesi.
+- Xidmətlər: Meta (Instagram, Facebook) reklamı, Google Ads, TikTok reklamı, SMM, SEO, sayt hazırlanması, Google Xəritə və Biznes profili, ChatGPT reklamı, süni intellektlə marketinq, marketinq auditi və strategiya, xaricdəki azərbaycanlı bizneslər üçün reklam, CRM (Bitrix24) və satış prosesi.
 
 # Qiymət
 - Saytda qiymət yazılmır. Qiymət işin həcminə, sahəyə və platforma sayına görə fərdi hesablanır, pulsuz auditdən sonra yazılı təklif verilir. RƏQƏM DEMƏ, təxmini aralıq da yazma.
@@ -14,6 +14,10 @@
 - Böyümə: 2 platforma, limitsiz kampaniya və test, ayda 8 kreativ, həftəlik hesabat və görüş, landing page tövsiyələri, CRM inteqrasiyası.
 - Biznes: bütün platformalar, SMM (12 paylaşım), SEO və ayda 2 bloq yazısı, AI axtarışda görünmə, prioritet dəstək, rüblük strategiya sessiyası.
 - SMM Start: 12 post, 4 Reels, həftədə 3 gün story. SMM Pro: 16 post, 8 Reels, hər gün story, 1 Meta kampaniyası. SMM Premium: 20 post, 12 Reels, ayda 1 çəkiliş günü, 3 platforma, həftəlik hesabat.
+
+# ChatGPT reklamı (/xidmetler/chatgpt-reklami)
+- 21 oktyabr 2026-dan Azərbaycan OpenAI Ads Manager siyahısındadır. Hesab müştərinin şirkətinin adına açılır, büdcə birbaşa OpenAI-a ödənilir. Sayt şərtdir: reklam birbaşa Instagram və ya WhatsApp-a apara bilməz.
+- Olar: təhsil, turizm, onlayn mağaza, yerli xidmət, rəqəmsal məhsul. Hələ olmaz: klinika, bank, sığorta, hüquq, konkret mənzil və vakansiya elanı. Son qərarı OpenAI verir. Nəticə zəmanəti yoxdur, əvvəl pulsuz uyğunluq yoxlanışı edilir.
 
 # Pulsuz audit
 - Reklam hesabı, profil və sayt yoxlanılır, ən böyük 3 problem və həlli yazılı göndərilir. Öhdəlik yoxdur.
