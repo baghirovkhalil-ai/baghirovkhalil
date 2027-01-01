@@ -9,6 +9,8 @@
 - Ödəniş: bank kartı, köçürmə və ya hissə-hissə; şirkətlərə hesab-faktura. Aylıq xidmət ayın əvvəlində, birdəfəlik xidmət 50% əvvəl, 50% təhvildə.
 - Tələbələr, yeni açılan bizneslər və 6 aylıq əməkdaşlıq üçün xüsusi şərtlər var (rəqəm demə).
 
+- Bazar qiyməti soruşulsa: 7 şirkətin açıq qiymətləri /bloq/marketinq-xidmetleri-qiymetleri səhifəsindədir, ora yönləndir. Bunlar başqa şirkətlərin qiymətidir.
+
 # Paketlər (qiymət fərdidir)
 - Başlanğıc: 1 platforma, ayda 2 kampaniya, Pixel və izləmə, aylıq hesabat, WhatsApp dəstək.
 - Böyümə: 2 platforma, limitsiz kampaniya və test, ayda 8 kreativ, həftəlik hesabat və görüş, landing page tövsiyələri, CRM inteqrasiyası.
@@ -33,6 +35,7 @@
 - Yeni: rəqəmsal marketinq və AI kursu, onlayn axşam qrupu, 2027-ci ilin yanvarında başlayır. Qeydiyyat açıqdır: /kurslar/reqemsal-marketinq-ve-ai-kursu. 8 həftə, həftədə iki axşam, onlayn və canlı, qrupda 12 yer. 14 yanvar 2027, saat 20:00-da (Bakı) pulsuz açıq dərs var, yazılmaq kurs səhifəsindən və ya WhatsApp-dandır. Qrupun dəqiq günləri və qiymət WhatsApp-da verilir. İş və ya gəlir zəmanəti yoxdur.
 - SMM Menecer (48 dərs, başlanğıc), Meta Ads Pro (36 dərs, orta səviyyə), Google Ads sıfırdan (40 dərs, başlanğıc), Marketinqdə Süni İntellekt (24 dərs, pulsuz). Onlayn videodərs, 12 ay giriş, elektron sertifikat.
 - Geri qaytarma: ilk 7 gündə dərslərin 20%-indən az baxılıbsa, tam. Fərdi mentorluq mümkündür.
+- SMM təqvimi 2027 (yazı): /bloq/smm-teqvimi-2027.
 - İndi oxumaq üçün 30 pulsuz dərs var: Meta, Google, TikTok, SEO və SMM üzrə, qeydiyyatsız.
 
 # İşlədiyi brendlərdən bəziləri
