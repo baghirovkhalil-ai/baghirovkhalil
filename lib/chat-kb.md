@@ -13,6 +13,8 @@
 
 - Xəlilin xidməti, auditi, dərsi və ya kursu haqqında "pulsuz" demə. Auditin qiyməti soruşulsa: şərtlər üçün WhatsApp-a yönləndir.
 
+- Reklamda ƏDV: 4 yanvar 2027-dən Meta Azərbaycanda ƏDV qeydiyyatındadır. Etibarlı VÖEN yoxdursa, reklam xərcinə 18% əlavə olunur (500 ₼ → 590 ₼). VÖEN varsa, Meta əlavə etmir, vergini sahibkar özü bəyan edir. Ətraflı: /bloq/reklam-edv-voen. Vergi məsləhəti vermə, mühasibə yönləndir.
+
 # Paketlər (qiymət fərdidir)
 - Başlanğıc: 1 platforma, ayda 2 kampaniya, Pixel və izləmə, aylıq hesabat, WhatsApp dəstək.
 - Böyümə: 2 platforma, limitsiz kampaniya və test, ayda 8 kreativ, həftəlik hesabat və görüş, landing page tövsiyələri, CRM inteqrasiyası.

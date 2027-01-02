@@ -96,6 +96,7 @@
 - [TikTok Pixel və Events API: nəticəni ölçmək](https://baghirovkhalil.com/dersler/tiktok-pixel): TikTok Pixel və Events API: sayta quraşdırma, Tag Manager ilə qurulum, əsas hadisələr (ViewContent, SubmitForm, CompletePayment), test və tez-tez edilən səhvlər.
 ## Bloq: praktik bələdçilər
 
+- [Instagram və Facebook reklamında 18% ƏDV: VÖEN yazmaq lazımdır?](https://baghirovkhalil.com/bloq/reklam-edv-voen): 4 yanvar 2027-dən Meta reklam ödənişində ƏDV-ni bank tutmur. VÖEN yazanda və yazmayanda nə dəyişir, 500 ₼ reklam neçəyə başa gəlir, TikTok və Google-da necədir.
 - [Marketinq xidmətlərinin qiymətləri: Bakıda 7 şirkətin açıq paketləri](https://baghirovkhalil.com/bloq/marketinq-xidmetleri-qiymetleri): Bakıda SMM, reklam idarəetməsi və SEO neçəyədir? 7 şirkətin saytında açıq yazılan aylıq qiymətlər bir cədvəldə, yanvar 2027-də yoxlanılıb.
 - [SMM təqvimi 2027: Azərbaycan üçün bayramlar və kontent günləri](https://baghirovkhalil.com/bloq/smm-teqvimi-2027): SMM təqvimi 2027 Azərbaycan üçün: rəsmi bayramlar, uzun istirahət günləri, kampaniya tarixləri və hər ay üçün kontent ideyası.
 - [Waze, Bolt və Heetch-ə (keçmiş Uber) məkan əlavə etmək](https://baghirovkhalil.com/bloq/waze-bolt-mekan-elave-etmek): Biznesinizi Waze, Bolt, Heetch (Uber AZ), Yandex Xəritə, 2GIS və Apple Xəritələrə necə əlavə etmək olar? Addımlar, müddət və tez-tez edilən səhvlər.
